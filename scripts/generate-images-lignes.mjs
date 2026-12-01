@@ -343,7 +343,12 @@ async function main() {
     // La clé n'est écrite dans le manifeste qu'une fois le fichier réellement sur le disque
     // (généré à l'instant, ou déjà présent d'un run précédent) — jamais en cas d'échec, pour ne
     // jamais pointer vers une image qui n'existe pas.
-    if (!DRY_RUN && !FORCE && existsSync(outPath)) { manifest[key] = hash; skipped++; continue; }
+    if (!DRY_RUN && !FORCE && existsSync(outPath)) {
+      manifest[key] = hash;
+      writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+      skipped++;
+      continue;
+    }
     const prompt = buildPrompt(l, chapter.title, hash);
     if (DRY_RUN) {
       console.log(`\n--- [${l.who}${l.interlocutor ? ' → ' + l.interlocutor : ''}] ${l.dayTitle} / ${l.part}#${l.index} ---`);
@@ -355,6 +360,7 @@ async function main() {
       const image = await callImagesEdit(apiKey, prompt, [chapterImg, refPortrait]);
       writeFileSync(outPath, image);
       manifest[key] = hash;
+      writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
       done++;
       console.log(`  ✓ [${l.who}] ${l.text.slice(0, 50)}…`);
       await new Promise((r) => setTimeout(r, 250));
