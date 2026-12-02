@@ -216,3 +216,18 @@ export function Dialogue({
     </div>
   );
 }
+
+/**
+ * Image agrandie plein écran, fermée au clic n'importe où ou sur la croix (pas de zone morte).
+ * Utilisée par la carte du voyage et le Codex pour laisser voir le détail d'une petite vignette.
+ */
+export function ImageAgrandie({ src, alt, onClose }: { src: string; alt: string; onClose: () => void }) {
+  return (
+    <div class="ui-modal ui-image-zoom" role="dialog" aria-modal="true" aria-label={alt} onClick={onClose}>
+      <img src={src} alt={alt} />
+      <button class="ui-btn ui-btn-icon ui-image-zoom-fermer" onClick={onClose} aria-label="Fermer">
+        ✕
+      </button>
+    </div>
+  );
+}
