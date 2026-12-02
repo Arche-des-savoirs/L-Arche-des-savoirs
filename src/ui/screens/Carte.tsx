@@ -2,10 +2,11 @@
 // scripts/generate-extras.mjs, 02/12) — pure consultation, aucun impact sur la partie.
 // Les bornes des Actes viennent du champ `act` de chaque chapitre (content/chapters/*.yaml),
 // pas d'un découpage éditorial arbitraire.
+import { useState } from 'preact/hooks';
 import { carteImage, acteImage } from '../../content/images';
 import { CHAPTERS, chapterOf } from '../../content/chapters';
 import { route, save } from '../store';
-import { Card, roman } from '../parts/Common';
+import { Card, ImageAgrandie, roman } from '../parts/Common';
 
 type ActeInfo = { n: 1 | 2 | 3; de: number; a: number; pos: number };
 
@@ -28,6 +29,7 @@ function statutActe(acte: ActeInfo, chapitreActuel: number): 'fait' | 'en-cours'
 export function Carte() {
   const chapitre = save.value.game.position.chapter;
   const ch = chapterOf(chapitre);
+  const [agrandi, setAgrandi] = useState<1 | 2 | 3 | null>(null);
   return (
     <main class="ui-page ui-carte">
       <img class="ui-backdrop" src={carteImage()} alt="" aria-hidden="true" />
@@ -41,14 +43,21 @@ export function Carte() {
       <div class="ui-carte-chemin">
         {ACTES.map((acte) => {
           const statut = statutActe(acte, chapitre);
+          const debloque = statut !== 'a-venir';
           return (
             <div key={acte.n} class={`ui-carte-etape ui-carte-${statut}`} style={{ left: `${acte.pos}%` }}>
-              {statut === 'a-venir' ? (
+              {debloque ? (
+                <button
+                  class="ui-carte-vignette-btn"
+                  onClick={() => setAgrandi(acte.n)}
+                  aria-label={`Agrandir l'illustration de l'Acte ${roman(acte.n)}`}
+                >
+                  <img class="ui-carte-vignette" src={acteImage(acte.n)} alt="" aria-hidden="true" />
+                </button>
+              ) : (
                 <div class="ui-carte-vignette ui-carte-vignette-inconnue" aria-hidden="true">
                   ?
                 </div>
-              ) : (
-                <img class="ui-carte-vignette" src={acteImage(acte.n)} alt="" aria-hidden="true" />
               )}
               <span class="ui-carte-label">
                 Acte {roman(acte.n)}
@@ -61,6 +70,13 @@ export function Carte() {
       <Card title={`Chapitre ${roman(chapitre)} sur ${roman(CHAPTERS.length)}`}>
         <p class="ui-line">{ch ? ch.title : 'Aventure à venir.'}</p>
       </Card>
+      {agrandi !== null && (
+        <ImageAgrandie
+          src={acteImage(agrandi)}
+          alt={`Illustration de l'Acte ${roman(agrandi)}`}
+          onClose={() => setAgrandi(null)}
+        />
+      )}
     </main>
   );
 }

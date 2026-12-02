@@ -1,9 +1,10 @@
 // Codex des personnages : galerie des portraits de référence (voir scripts/generate-extras.mjs,
 // 02/12), accessible librement depuis l'accueil — pure consultation, aucun impact sur la partie.
+import { useState } from 'preact/hooks';
 import { NAMES } from '../../engine/profile';
 import { PORTRAIT_PEOPLE, portraitImage } from '../../content/images';
 import { route, save } from '../store';
-import { Card } from '../parts/Common';
+import { Card, ImageAgrandie } from '../parts/Common';
 
 const NOMS_AFFICHES: Record<string, string> = {
   axelle: NAMES.axelle,
@@ -35,6 +36,7 @@ const PREMIERE_APPARITION: Record<string, number> = {
 
 export function Codex() {
   const chapitre = save.value.game.position.chapter;
+  const [agrandi, setAgrandi] = useState<string | null>(null);
   return (
     <main class="ui-page">
       <header class="ui-session-bar">
@@ -50,7 +52,13 @@ export function Codex() {
             return (
               <figure class="ui-codex-card" key={who}>
                 {decouvert ? (
-                  <img src={portraitImage(who)} alt="" />
+                  <button
+                    class="ui-codex-portrait-btn"
+                    onClick={() => setAgrandi(who)}
+                    aria-label={`Agrandir le portrait de ${NOMS_AFFICHES[who]}`}
+                  >
+                    <img src={portraitImage(who)} alt="" />
+                  </button>
                 ) : (
                   <div class="ui-codex-silhouette" aria-hidden="true">
                     ?
@@ -62,6 +70,9 @@ export function Codex() {
           })}
         </div>
       </Card>
+      {agrandi !== null && (
+        <ImageAgrandie src={portraitImage(agrandi)} alt={NOMS_AFFICHES[agrandi]!} onClose={() => setAgrandi(null)} />
+      )}
     </main>
   );
 }
