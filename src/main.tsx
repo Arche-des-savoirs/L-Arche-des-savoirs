@@ -16,4 +16,8 @@ import '@fontsource/parisienne/latin-400.css';
 import './styles.css';
 
 setupPWA();
-render(<App />, document.getElementById('app')!);
+const root = document.getElementById('app')!;
+// Preact ne vide pas le conteneur avant de monter : sans ça, le balisage de chargement statique
+// (index.html) reste affiché au-dessus de l'app réelle au lieu d'être remplacé par elle.
+root.innerHTML = '';
+render(<App />, root);
