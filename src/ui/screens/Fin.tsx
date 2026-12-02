@@ -6,7 +6,7 @@ import type { Ending } from '../../engine/types';
 import { finOf } from '../../content/fins';
 import type { Fin as FinEntry } from '../../content/schema';
 import { chapterOf } from '../../content/chapters';
-import { epilogueImage } from '../../content/images';
+import { epilogueImage, finBadgeImage } from '../../content/images';
 import { dispatch, finishFinalSession, route, save } from '../store';
 import { Card, Dialogue, roman } from '../parts/Common';
 import { VoteFinal } from '../parts/VoteFinal';
@@ -33,7 +33,12 @@ function Recit({ fin, onDone }: { fin: FinEntry; onDone: () => void }) {
         <Card wide fill>
           <Dialogue
             key={part}
-            header={<h2 class="ui-card-title">{fin.title}</h2>}
+            header={
+              <div class="ui-fin-header">
+                <img class="ui-fin-badge" src={finBadgeImage(fin.id)} alt="" aria-hidden="true" />
+                <h2 class="ui-card-title">{fin.title}</h2>
+              </div>
+            }
             lines={part === 'opening' ? fin.opening : fin.closing}
             onDone={() => (part === 'opening' ? setPart('closing') : onDone())}
             images={(part === 'opening' ? fin.opening : fin.closing).map(() => epilogueImage())}

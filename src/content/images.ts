@@ -28,3 +28,19 @@ export function lineImages(chapter: number, dayN: number | string, part: string,
 export const bustImage = (player: string, bust: number) => `${base()}images/avatars/${player}-${bust}.webp`;
 /** Portrait illustré du compagnon (généré par IA), voir COMPANION_IMAGE_READY dans profile.ts. */
 export const companionImage = (player: string) => `${base()}images/avatars/companion-${player}.webp`;
+
+/** Portraits de référence par personnage (voir scripts/generate-extras.mjs, 02/12), consultables
+ * dans le Codex (src/ui/screens/Codex.tsx) et aussi lus par scripts/generate-images-lignes.mjs
+ * comme ancrage de cohérence visuelle pour les futures régénérations. */
+export const PORTRAIT_PEOPLE = ['axelle', 'maelle', 'rafaelle', 'plume', 'thessaly', 'cartea', 'chrono', 'alambic', 'architecte', 'solen'] as const;
+export const portraitImage = (who: string) => `${base()}images/personnages/${who}.webp`;
+
+/** Médaillons des 5 fins (chapitre 30), affichés dans src/ui/screens/Fin.tsx. */
+export const finBadgeImage = (id: string) => `${base()}images/fins/${id}.webp`;
+
+/** Carte illustrée du voyage (3 Actes), backdrop de src/ui/screens/Carte.tsx. */
+export const carteImage = () => `${base()}images/carte.webp`;
+
+/** Bannières d'ouverture d'Acte (1, 2 ou 3), voir scripts/generate-extras.mjs (02/12, après-midi)
+ * et src/ui/screens/Session.tsx (ChapterIntro) / src/ui/screens/Carte.tsx. */
+export const acteImage = (n: 1 | 2 | 3) => `${base()}images/actes/acte${n}.webp`;

@@ -4,12 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1a2145" />
-    <link rel="icon" href="/L-Arche-des-savoirs/icons/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/L-Arche-des-savoirs/icons/icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="/L-Arche-des-savoirs/icons/icon-192.png" />
     <title>L'Arche des Savoirs</title>
+    <style>
+      /* Écran de chargement statique, affiché avant même que le JS ait démarré (pas de FOUC
+         ni d'écran blanc à l'installation sur la tablette). Preact remplace #app à l'hydratation,
+         donc rien à retirer en JS : ce balisage disparaît tout seul au premier rendu. */
+      html, body { margin: 0; height: 100%; background: #1a2145; }
+      /* Classes dédiées (pas #app img / #app p : #app est la racine que Preact réutilise pour
+         toute l'app, un sélecteur non scopé s'appliquerait à toutes les images et paragraphes
+         du jeu en continu, pas qu'à ce balisage de chargement). */
+      .ui-chargement { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: Georgia, serif; }
+      .ui-chargement-icone { width: 72px; height: 72px; animation: ui-chargement-pulse 1.6s ease-in-out infinite; }
+      .ui-chargement-texte { margin: 0; color: #d8b968; font-size: 1.1rem; letter-spacing: .08em; }
+      @keyframes ui-chargement-pulse { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.02); } }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div class="ui-chargement">
+        <img class="ui-chargement-icone" src="/L-Arche-des-savoirs/icons/icon-192.png" alt="" aria-hidden="true" />
+        <p class="ui-chargement-texte">L'Arche des Savoirs</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

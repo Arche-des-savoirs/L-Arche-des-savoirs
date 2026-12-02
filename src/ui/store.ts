@@ -11,7 +11,7 @@ import type { Subject } from '../content/schema';
 import { emptySave, loadSave, wipeSave, writeSave, type SaveData } from '../storage/save';
 import { decide } from '../engine/parent';
 
-export type Route = 'chargement' | 'accueil' | 'diagnostic' | 'parent' | 'avatars' | 'dedicace' | 'seance' | 'a-demain' | 'bientot' | 'fin';
+export type Route = 'chargement' | 'accueil' | 'diagnostic' | 'parent' | 'avatars' | 'dedicace' | 'seance' | 'a-demain' | 'bientot' | 'fin' | 'codex' | 'carte';
 export const route = signal<Route>('chargement');
 export const save = signal<SaveData>(emptySave());
 export const lastError = signal<string | null>(null);
