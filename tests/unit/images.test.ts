@@ -1,7 +1,8 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { IMAGE_FILES, chapterImage } from '../../src/content/images';
+import { IMAGE_FILES, PORTRAIT_PEOPLE, chapterImage } from '../../src/content/images';
 import { CHAPTERS } from '../../src/content/chapters';
+import { FINS } from '../../src/content/fins';
 
 describe('illustrations des chapitres', () => {
   it('les 31 images existent en WebP, chacune sous 500 Ko', () => {
@@ -14,5 +15,26 @@ describe('illustrations des chapitres', () => {
   });
   it('chaque chapitre écrit pointe vers son image', () => {
     for (const ch of CHAPTERS) expect(chapterImage(ch.number)).toMatch(new RegExp(`ch${String(ch.number).padStart(2, '0')}\\.webp$`));
+  });
+});
+
+describe('illustrations bonus (portraits, fins, carte — 02/12)', () => {
+  it('un portrait de référence existe pour chaque personnage du Codex, sous 500 Ko', () => {
+    for (const who of PORTRAIT_PEOPLE) {
+      const path = `public/images/personnages/${who}.webp`;
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size).toBeLessThan(500_000);
+    }
+  });
+  it('un médaillon existe pour chacune des 5 fins, sous 500 Ko', () => {
+    for (const fin of FINS) {
+      const path = `public/images/fins/${fin.id}.webp`;
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size).toBeLessThan(500_000);
+    }
+  });
+  it('la carte du voyage existe en WebP, sous 500 Ko', () => {
+    expect(existsSync('public/images/carte.webp')).toBe(true);
+    expect(statSync('public/images/carte.webp').size).toBeLessThan(500_000);
   });
 });

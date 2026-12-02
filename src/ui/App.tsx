@@ -10,6 +10,8 @@ import { Avatars } from './screens/Avatars';
 import { Dedicace } from './screens/Dedicace';
 import { ADemain, Bientot } from './screens/ADemain';
 import { Fin } from './screens/Fin';
+import { Codex } from './screens/Codex';
+import { Carte } from './screens/Carte';
 
 export const wakeLockState = signal<WakeLockState>('released');
 
@@ -44,6 +46,10 @@ export function App() {
       return <Session />;
     case 'fin':
       return <Fin />;
+    case 'codex':
+      return <Codex />;
+    case 'carte':
+      return <Carte />;
     case 'a-demain':
       return <ADemain />;
     case 'parent':

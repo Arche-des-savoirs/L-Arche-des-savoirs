@@ -256,3 +256,22 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-input-pin.ui-input { letter-spacing: .1em; }
 .ui-check { display: flex; gap: 14px; align-items: center; margin: 10px 0; cursor: pointer; }
 .ui-check input[type='checkbox'] { flex: none; width: 28px; height: 28px; accent-color: var(--gold); }
+
+/* Codex des personnages (galerie de portraits de référence, voir Codex.tsx, 02/12). */
+.ui-codex-grid { display: flex; flex-wrap: wrap; gap: 20px; }
+.ui-codex-card { margin: 0; width: 140px; text-align: center; }
+.ui-codex-card img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; border: 3px solid var(--gold); display: block; }
+.ui-codex-card figcaption { margin-top: 8px; font-size: .95rem; color: var(--ink); }
+
+/* Carte du voyage (3 Actes, voir Carte.tsx, 02/12). */
+.ui-carte { justify-content: flex-end; }
+.ui-carte-chemin { position: relative; flex: 1; width: 100%; }
+.ui-carte-etape { position: absolute; top: 45%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.ui-carte-point { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--gold); background: #10152f; }
+.ui-carte-fait .ui-carte-point { background: var(--gold); }
+.ui-carte-en-cours .ui-carte-point { box-shadow: 0 0 0 6px rgba(244, 201, 93, .35); }
+.ui-carte-label { font-weight: 700; color: var(--gold); text-shadow: 0 1px 4px #10152f; }
+
+/* Médaillon de fin (voir Fin.tsx, 02/12). */
+.ui-fin-header { display: flex; align-items: center; gap: 16px; }
+.ui-fin-badge { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }

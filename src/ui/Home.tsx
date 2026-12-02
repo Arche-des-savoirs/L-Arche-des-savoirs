@@ -45,6 +45,12 @@ export function Home() {
         <button class="ui-btn ui-btn-main" onClick={() => startOrResume()}>
           {label}
         </button>
+        <button class="ui-btn" onClick={() => (route.value = 'carte')}>
+          Carte du voyage
+        </button>
+        <button class="ui-btn" onClick={() => (route.value = 'codex')}>
+          Codex
+        </button>
         <button class="ui-btn" onClick={() => (route.value = 'diagnostic')}>
           Diagnostic
         </button>
