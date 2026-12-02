@@ -43,7 +43,7 @@ export function Codex() {
         <button class="ui-btn ui-btn-small" onClick={() => (route.value = 'accueil')}>
           ⌂ Accueil
         </button>
-        <span>Codex des personnages</span>
+        <span>Les personnages</span>
       </header>
       <Card title="Ceux et celles croisés en chemin" wide>
         <div class="ui-codex-grid">
