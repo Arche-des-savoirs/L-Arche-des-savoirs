@@ -44,14 +44,38 @@ const CHAPITRE_ARG = (() => {
 const STYLE_GLOBAL =
   "Style : illustration numérique façon livre jeunesse, semi-réaliste, couleurs chaudes et " +
   "lumineuses, ambiance magique et chaleureuse, dans la continuité visuelle exacte de l'image " +
-  "de référence du chapitre fournie en entrée (même univers, mêmes matières, même lumière). " +
-  "Tous les personnages présents dans la scène sont actifs et en mouvement (gestes, posture " +
-  "dynamique, regard engagé, interaction avec le décor) : jamais de pose statique, bras ballants, " +
-  "debout immobile. Ne place jamais systématiquement le même personnage, animal ou objet au centre " +
-  "géométrique de l'image d'une illustration à l'autre : varie à chaque fois la position, l'échelle " +
-  "et l'angle de vue, en cohérence avec le texte de la réplique, pour que chaque image soit unique. " +
-  "Aucun texte, lettre, mot ou légende dans l'image : uniquement l'illustration, le texte de la " +
-  "réplique est déjà affiché séparément par l'application.";
+  "de référence du chapitre fournie en entrée pour l'ambiance, les matières et la lumière " +
+  "uniquement — pas pour son contenu : cette image de référence montre un moment plus avancé de " +
+  "l'histoire (personnages déjà réunis, équipés, accompagnés) et ne doit JAMAIS être copiée telle " +
+  "quelle. Ne représente que les personnages, vêtements, objets (cape, lanterne, compagnon animal) " +
+  "et éléments explicitement mentionnés ou impliqués par le texte de CETTE réplique précise : si " +
+  "un personnage, une cape, une lanterne ou un compagnon n'existe pas encore à ce moment du récit, " +
+  "ne le fais pas apparaître, même si l'image de référence le montre. Tous les personnages présents " +
+  "dans la scène sont actifs et en mouvement (gestes, posture dynamique, regard engagé, interaction " +
+  "avec le décor) : jamais de pose statique, bras ballants, debout immobile. Ne place jamais " +
+  "systématiquement le même personnage, animal ou objet au centre géométrique de l'image d'une " +
+  "illustration à l'autre : varie à chaque fois la position, l'échelle et l'angle de vue, en " +
+  "cohérence avec le texte de la réplique, pour que chaque image soit unique. Aucun texte, lettre, " +
+  "mot ou légende dans l'image : uniquement l'illustration, le texte de la réplique est déjà " +
+  "affiché séparément par l'application.";
+
+/** Contre-balance le rendu en qualité « low » de l'API (demande de Hasina du 01/12) : à cette
+ * qualité, un excès de petits détails se brouille en basse résolution, donc la consigne ne
+ * demande pas « plus de détails » en vrac mais une précision ciblée sur ce qui reste lisible à
+ * petite taille — formes nettes, contraste fort, un éclairage directionnel identifiable, et
+ * quelques détails bien choisis (visage, matière principale) plutôt qu'une surcharge uniforme. */
+const DETAIL_PRECISION =
+  "Précision maximale du rendu malgré la qualité basse-résolution demandée (image affichée en " +
+  "petit format, ~340×255px) : choisis des formes nettes et des silhouettes bien lisibles plutôt " +
+  "qu'une accumulation de petits détails qui se brouilleraient à cette taille. Concentre le détail " +
+  "sur ce qui compte le plus visuellement : l'expression du visage (regard, sourcils, bouche) des " +
+  "personnages au premier plan, la matière principale en jeu dans la scène (tissu brodé d'une cape, " +
+  "éclat métallique ou doré d'une lanterne, reflet sur l'eau, grain du bois ou de la pierre), et une " +
+  "source de lumière unique et clairement identifiable (lanterne, fenêtre, ciel, feu) projetant des " +
+  "ombres nettes et cohérentes qui donnent du volume à la scène. Contrastes marqués entre les zones " +
+  "de lumière et d'ombre, couleurs franches et bien séparées plutôt que des dégradés subtils qui " +
+  "disparaîtraient en basse résolution. Premier plan net ; arrière-plan plus simple et moins " +
+  "détaillé pour ne pas distraire du sujet principal.";
 
 /** Pool de consignes de cadrage, choisies de façon déterministe (hash de la réplique) pour que
  * deux répliques différentes ne tombent jamais sur la même composition par défaut (le modèle
@@ -83,9 +107,9 @@ function compositionFor(hash) {
  * texte déjà écrit dans les chapitres (voir content/chapters/*.yaml) pour ne rien inventer qui
  * contredise ce qui existe déjà. */
 const PERSONNAGES = {
-  axelle: "Axelle : jeune fille, cheveux noirs longs jusqu'aux épaules et lisses, cape dorée chatoyante, lanterne dorée, accompagnée d'un lionceau.",
-  maelle: "Maelle : jeune fille, cheveux noirs longs jusqu'aux épaules et bouclés, cape blanche brodée d'étoiles dorées, lanterne blanche, accompagnée d'un louveteau.",
-  rafaelle: "Rafaelle : jeune fille, cheveux noirs longs jusqu'au bas du dos et lisses, cape rose brodée d'étoiles dorées, lanterne rose, accompagnée d'un fauconneau.",
+  axelle: "Axelle : 7 ans, la benjamine des trois sœurs, la plus petite par la taille et la carrure, cheveux noirs longs jusqu'aux épaules et lisses, cape dorée chatoyante, lanterne dorée, accompagnée d'un lionceau.",
+  maelle: "Maelle : 9 ans, la cadette des trois sœurs, taille et carrure intermédiaires entre ses deux sœurs, cheveux noirs longs jusqu'aux épaules et bouclés, cape blanche brodée d'étoiles dorées, lanterne blanche, accompagnée d'un louveteau.",
+  rafaelle: "Rafaelle : 11 ans, l'aînée des trois sœurs, la plus grande par la taille et la silhouette la plus longiligne, cheveux noirs longs jusqu'au bas du dos et lisses, cape rose brodée d'étoiles dorées, lanterne rose, accompagnée d'un fauconneau.",
   // Répliques génériques de « Plume » (hors scène centrée sur une sœur précise) : les trois
   // compagnons ensemble, tels qu'établis dans l'illustration du chapitre 1.
   plume: "Plume (le compagnon magique) sous ses trois formes réunies : un lionceau, un louveteau et un fauconneau, jouant ensemble.",
@@ -145,14 +169,82 @@ function buildPrompt(l, chapterTitle, hash) {
   const fiche = PERSONNAGES[who];
   const contexte = `Chapitre « ${chapterTitle} », scène : « ${dayTitle} ».`;
   const cadrage = compositionFor(hash);
+  const avant = noteDeScene(l);
   if (SANS_PERSONNAGE.has(who) || !fiche) {
-    return `${contexte} Illustre cette scène (sans personnage nommé si narrateur) : ${text}\n${cadrage}\n${STYLE_GLOBAL}`;
+    return `${contexte} Illustre cette scène (sans personnage nommé si narrateur) : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
   }
   const ficheInterlocuteur = interlocutor && interlocutor !== who ? PERSONNAGES[interlocutor] : null;
   const duo = ficheInterlocuteur
     ? `\n${ficheInterlocuteur}\nScène de dialogue entre ${who} et ${interlocutor} : montre les deux personnages ensemble, tous deux visibles et actifs dans l'échange (regards, gestes, postures vivantes) — ne cadre pas uniquement celui qui parle, aucun des deux relégué à l'arrière-plan.`
     : '';
-  return `${contexte} ${fiche}${duo}\nIllustre cette scène avec ce(s) personnage(s), dans la situation suivante : ${text}\n${cadrage}\n${STYLE_GLOBAL}`;
+  return `${contexte} ${fiche}${duo}\nIllustre cette scène avec ce(s) personnage(s), dans la situation suivante : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
+}
+
+/** Notes de scène par réplique précise du chapitre 1, jour 1, ouverture : corrige la chronologie
+ * visuelle de l'entrée dans l'aventure (demande de Hasina du 22/11, affinée le 22/11 après
+ * constat sur les images générées) —
+ *   - index 0-3 : les trois sœurs n'ont pas encore de cape, de lanterne ni de compagnon, et
+ *     portent leurs vêtements modernes du monde réel (2026), y compris une fois à bord de l'Arche ;
+ *   - index 1 (texte : « trois maisons, trois livres... ») : scène spécifique voulue — d'abord les
+ *     trois sœurs qui jouent dans une chambre d'enfant du monde moderne, puis happées par le
+ *     tourbillon de pages lumineuses vers l'Arche ;
+ *   - index 4, 5, 6 : Thessaly transforme les sœurs une par une (Axelle, puis Maelle, puis
+ *     Rafaelle) — chacune ne reçoit sa cape et sa lanterne qu'à l'instant précis de sa propre
+ *     réplique, pas de compagnon animal à ce stade (il arrive plus tard, à l'index 9).
+ * L'image de référence du chapitre (scène finale, déjà équipée) biaise sinon systématiquement le
+ * rendu vers un état trop avancé de l'histoire. */
+const ECART_AGES =
+  "Écart d'âge et de taille entre les sœurs, toujours visible : Axelle (7 ans) est la benjamine " +
+  "et la plus petite des trois, Maelle (9 ans) a une taille intermédiaire, Rafaelle (11 ans) est " +
+  "l'aînée et la plus grande.";
+
+const SCENE_NOTES = {
+  1: {
+    day: 1,
+    part: 'opening',
+    parDefaut: (i) =>
+      i < 4
+        ? "Précision importante sur l'état du récit à cet instant précis : les trois sœurs n'ont " +
+          "pas encore de cape, de lanterne ni de compagnon animal — montre-les en vêtements " +
+          "modernes et ordinaires du monde réel de 2026 (pas de tenue fantastique, pas d'objet " +
+          "magique), même une fois à bord de l'Arche, même si l'image de référence du chapitre les " +
+          `montre déjà transformées. ${ECART_AGES}`
+        : null,
+    parIndex: {
+      1:
+        "Consigne de mise en scène précise pour cette image : montre d'abord les trois sœurs en " +
+        "train de jouer ensemble dans une chambre d'enfant du monde moderne (2026 : vêtements, " +
+        "jouets, lit, décor contemporains, aucun élément fantastique), au moment où elles sont " +
+        "happées par un tourbillon de pages lumineuses dorées, blanches et roses qui les emporte " +
+        "vers l'Arche des Savoirs — une seule image réunissant la chambre moderne et ce tourbillon " +
+        "qui les arrache à leur monde. Pas de cape, de lanterne ni de compagnon animal : elles sont " +
+        `encore en vêtements modernes du monde réel. ${ECART_AGES}`,
+      4:
+        "Consigne de mise en scène précise pour cette image : c'est l'instant exact où Thessaly " +
+        "remet à Axelle sa cape dorée et sa lanterne dorée — montre cette transformation en train " +
+        "de se produire (cape qui apparaît ou scintille sur ses épaules, lanterne qu'on lui tend). " +
+        "Axelle porte encore ses vêtements modernes en dessous ; pas de compagnon animal à ce " +
+        "stade (il arrive plus tard dans l'histoire).",
+      5:
+        "Consigne de mise en scène précise pour cette image : c'est l'instant exact où Thessaly " +
+        "remet à Maelle sa cape blanche et sa lanterne blanche — montre cette transformation en " +
+        "train de se produire. Axelle, déjà transformée à l'instant précédent, peut apparaître avec " +
+        "sa cape et sa lanterne dorées. Pas de compagnon animal à ce stade (il arrive plus tard " +
+        "dans l'histoire).",
+      6:
+        "Consigne de mise en scène précise pour cette image : c'est l'instant exact où Thessaly " +
+        "remet à Rafaelle sa cape rose et sa lanterne rose — montre cette transformation en train " +
+        "de se produire. Axelle et Maelle, déjà transformées, peuvent apparaître avec leur cape et " +
+        "leur lanterne. Pas de compagnon animal à ce stade (il arrive plus tard dans l'histoire)."
+    }
+  }
+};
+
+function noteDeScene(l) {
+  const conf = SCENE_NOTES[CHAPITRE_ARG];
+  if (!conf || l.dayN !== conf.day || l.part !== conf.part) return '';
+  const note = conf.parIndex[l.index] ?? conf.parDefaut(l.index);
+  return note ? `\n${note}` : '';
 }
 
 /** Associe à chaque réplique son interlocuteur : le champ `to` du YAML quand il est renseigné,
@@ -251,7 +343,12 @@ async function main() {
     // La clé n'est écrite dans le manifeste qu'une fois le fichier réellement sur le disque
     // (généré à l'instant, ou déjà présent d'un run précédent) — jamais en cas d'échec, pour ne
     // jamais pointer vers une image qui n'existe pas.
-    if (!DRY_RUN && !FORCE && existsSync(outPath)) { manifest[key] = hash; skipped++; continue; }
+    if (!DRY_RUN && !FORCE && existsSync(outPath)) {
+      manifest[key] = hash;
+      writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+      skipped++;
+      continue;
+    }
     const prompt = buildPrompt(l, chapter.title, hash);
     if (DRY_RUN) {
       console.log(`\n--- [${l.who}${l.interlocutor ? ' → ' + l.interlocutor : ''}] ${l.dayTitle} / ${l.part}#${l.index} ---`);
@@ -263,6 +360,7 @@ async function main() {
       const image = await callImagesEdit(apiKey, prompt, [chapterImg, refPortrait]);
       writeFileSync(outPath, image);
       manifest[key] = hash;
+      writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
       done++;
       console.log(`  ✓ [${l.who}] ${l.text.slice(0, 50)}…`);
       await new Promise((r) => setTimeout(r, 250));
