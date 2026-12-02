@@ -49,7 +49,7 @@ export function Home() {
           Carte du voyage
         </button>
         <button class="ui-btn" onClick={() => (route.value = 'codex')}>
-          Codex
+          Les personnages
         </button>
         <button class="ui-btn" onClick={() => (route.value = 'diagnostic')}>
           Diagnostic
