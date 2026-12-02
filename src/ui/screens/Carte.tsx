@@ -43,7 +43,13 @@ export function Carte() {
           const statut = statutActe(acte, chapitre);
           return (
             <div key={acte.n} class={`ui-carte-etape ui-carte-${statut}`} style={{ left: `${acte.pos}%` }}>
-              <img class="ui-carte-vignette" src={acteImage(acte.n)} alt="" aria-hidden="true" />
+              {statut === 'a-venir' ? (
+                <div class="ui-carte-vignette ui-carte-vignette-inconnue" aria-hidden="true">
+                  ?
+                </div>
+              ) : (
+                <img class="ui-carte-vignette" src={acteImage(acte.n)} alt="" aria-hidden="true" />
+              )}
               <span class="ui-carte-label">
                 Acte {roman(acte.n)}
                 {statut === 'fait' && ' ✓'}
