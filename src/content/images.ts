@@ -40,3 +40,7 @@ export const finBadgeImage = (id: string) => `${base()}images/fins/${id}.webp`;
 
 /** Carte illustrée du voyage (3 Actes), backdrop de src/ui/screens/Carte.tsx. */
 export const carteImage = () => `${base()}images/carte.webp`;
+
+/** Bannières d'ouverture d'Acte (1, 2 ou 3), voir scripts/generate-extras.mjs (02/12, après-midi)
+ * et src/ui/screens/Session.tsx (ChapterIntro) / src/ui/screens/Carte.tsx. */
+export const acteImage = (n: 1 | 2 | 3) => `${base()}images/actes/acte${n}.webp`;

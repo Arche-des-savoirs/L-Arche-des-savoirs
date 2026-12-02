@@ -1,6 +1,6 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { IMAGE_FILES, PORTRAIT_PEOPLE, chapterImage } from '../../src/content/images';
+import { IMAGE_FILES, PORTRAIT_PEOPLE, acteImage, chapterImage } from '../../src/content/images';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
 
@@ -36,5 +36,18 @@ describe('illustrations bonus (portraits, fins, carte — 02/12)', () => {
   it('la carte du voyage existe en WebP, sous 500 Ko', () => {
     expect(existsSync('public/images/carte.webp')).toBe(true);
     expect(statSync('public/images/carte.webp').size).toBeLessThan(500_000);
+  });
+  it('une bannière existe pour chacun des 3 Actes, sous 500 Ko', () => {
+    for (const n of [1, 2, 3] as const) {
+      const path = `public/images/actes/acte${n}.webp`;
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size).toBeLessThan(500_000);
+      expect(acteImage(n)).toMatch(new RegExp(`acte${n}\\.webp$`));
+    }
+  });
+  it("l'icône de l'app existe dans les 3 tailles attendues du manifeste PWA", () => {
+    for (const f of ['icon-192.png', 'icon-512.png', 'icon-512-maskable.png']) {
+      expect(existsSync(`public/icons/${f}`), f).toBe(true);
+    }
   });
 });

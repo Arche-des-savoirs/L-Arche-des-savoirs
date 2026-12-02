@@ -1,20 +1,25 @@
 // Carte du voyage : repère visuel de progression à travers les 3 Actes (voir
 // scripts/generate-extras.mjs, 02/12) — pure consultation, aucun impact sur la partie.
-// Découpage éditorial des Actes (pas de champ dédié dans le contenu) : Acte I = chapitres 1-9
-// (cf. l'en-tête de content/chapters/ch10.yaml : « Ouverture de l'Acte II »), Acte II = 10-20,
-// Acte III = 21-30.
-import { carteImage } from '../../content/images';
-import { chapterOf } from '../../content/chapters';
+// Les bornes des Actes viennent du champ `act` de chaque chapitre (content/chapters/*.yaml),
+// pas d'un découpage éditorial arbitraire.
+import { carteImage, acteImage } from '../../content/images';
+import { CHAPTERS, chapterOf } from '../../content/chapters';
 import { route, save } from '../store';
 import { Card, roman } from '../parts/Common';
 
-const ACTES = [
-  { n: 1, label: 'Acte I', de: 1, a: 9, pos: '15%' },
-  { n: 2, label: 'Acte II', de: 10, a: 20, pos: '50%' },
-  { n: 3, label: 'Acte III', de: 21, a: 30, pos: '85%' }
-];
+type ActeInfo = { n: 1 | 2 | 3; de: number; a: number; pos: number };
 
-function statutActe(acte: (typeof ACTES)[number], chapitreActuel: number): 'fait' | 'en-cours' | 'a-venir' {
+const ACTES: ActeInfo[] = ([1, 2, 3] as const).map((n) => {
+  const chs = CHAPTERS.filter((c) => c.act === n).map((c) => c.number);
+  const de = Math.min(...chs);
+  const a = Math.max(...chs);
+  const milieu = (de + a) / 2;
+  // Position horizontale proportionnelle à l'avancement dans les 30 chapitres (10 % à 90 %).
+  const pos = 10 + ((milieu - 1) / (CHAPTERS.length - 1)) * 80;
+  return { n, de, a, pos };
+});
+
+function statutActe(acte: ActeInfo, chapitreActuel: number): 'fait' | 'en-cours' | 'a-venir' {
   if (chapitreActuel > acte.a) return 'fait';
   if (chapitreActuel >= acte.de) return 'en-cours';
   return 'a-venir';
@@ -31,20 +36,23 @@ export function Carte() {
         <button class="ui-btn ui-btn-small" onClick={() => (route.value = 'accueil')}>
           ⌂ Accueil
         </button>
-        <span>Carte du voyage</span>
+        <span class="ui-carte-titre-ecran">Carte du voyage</span>
       </header>
       <div class="ui-carte-chemin">
         {ACTES.map((acte) => {
           const statut = statutActe(acte, chapitre);
           return (
-            <div key={acte.n} class={`ui-carte-etape ui-carte-${statut}`} style={{ left: acte.pos }}>
-              <span class="ui-carte-point" aria-hidden="true" />
-              <span class="ui-carte-label">{acte.label}</span>
+            <div key={acte.n} class={`ui-carte-etape ui-carte-${statut}`} style={{ left: `${acte.pos}%` }}>
+              <img class="ui-carte-vignette" src={acteImage(acte.n)} alt="" aria-hidden="true" />
+              <span class="ui-carte-label">
+                Acte {roman(acte.n)}
+                {statut === 'fait' && ' ✓'}
+              </span>
             </div>
           );
         })}
       </div>
-      <Card title={`Chapitre ${roman(chapitre)} sur ${roman(30)}`}>
+      <Card title={`Chapitre ${roman(chapitre)} sur ${roman(CHAPTERS.length)}`}>
         <p class="ui-line">{ch ? ch.title : 'Aventure à venir.'}</p>
       </Card>
     </main>
