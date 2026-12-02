@@ -2,7 +2,7 @@
 // 02/12), accessible librement depuis l'accueil — pure consultation, aucun impact sur la partie.
 import { NAMES } from '../../engine/profile';
 import { PORTRAIT_PEOPLE, portraitImage } from '../../content/images';
-import { route } from '../store';
+import { route, save } from '../store';
 import { Card } from '../parts/Common';
 
 const NOMS_AFFICHES: Record<string, string> = {
@@ -18,7 +18,23 @@ const NOMS_AFFICHES: Record<string, string> = {
   solen: 'Solen, le Barde'
 };
 
+// Chapitre de première apparition (voir `who:` dans content/chapters/*.yaml) ; les trois filles
+// sont connues dès le départ. Tant que ce chapitre n'est pas atteint, le portrait reste masqué.
+const PREMIERE_APPARITION: Record<string, number> = {
+  axelle: 0,
+  maelle: 0,
+  rafaelle: 0,
+  plume: 1,
+  thessaly: 1,
+  cartea: 10,
+  chrono: 21,
+  alambic: 27,
+  architecte: 28,
+  solen: 29
+};
+
 export function Codex() {
+  const chapitre = save.value.game.position.chapter;
   return (
     <main class="ui-page">
       <header class="ui-session-bar">
@@ -29,12 +45,21 @@ export function Codex() {
       </header>
       <Card title="Ceux et celles croisés en chemin" wide>
         <div class="ui-codex-grid">
-          {PORTRAIT_PEOPLE.map((who) => (
-            <figure class="ui-codex-card" key={who}>
-              <img src={portraitImage(who)} alt="" />
-              <figcaption>{NOMS_AFFICHES[who]}</figcaption>
-            </figure>
-          ))}
+          {PORTRAIT_PEOPLE.map((who) => {
+            const decouvert = chapitre >= (PREMIERE_APPARITION[who] ?? 0);
+            return (
+              <figure class="ui-codex-card" key={who}>
+                {decouvert ? (
+                  <img src={portraitImage(who)} alt="" />
+                ) : (
+                  <div class="ui-codex-silhouette" aria-hidden="true">
+                    ?
+                  </div>
+                )}
+                <figcaption>{decouvert ? NOMS_AFFICHES[who] : '???'}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </Card>
     </main>
