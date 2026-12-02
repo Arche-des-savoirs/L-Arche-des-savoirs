@@ -226,7 +226,7 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-dialogue-split { flex: 1; min-height: 0; display: flex; gap: 20px; }
 .ui-dialogue-split.ui-dialogue-inverse { flex-direction: row-reverse; }
 .ui-dialogue-image { flex: 0 0 50%; position: relative; height: 100%; border-radius: 18px; overflow: hidden; background: #000; }
-.ui-dialogue-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ui-dialogue-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .ui-dialogue-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(10, 13, 30, .55) 100%); }
 .ui-dialogue-text { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-right: 4px; }
 .ui-dialogue-actions { padding-top: 10px; }
