@@ -1,0 +1,28 @@
+# Prologue — récit d'« avant », montré une seule fois avant la création des avatars (voir
+# src/ui/store.ts startOrResume(), nouveau drapeau prologueSeen). Il plante le décor de l'Arche
+# intacte avant l'arrivée du Brouillard d'Oubli, pour que les filles ne découvrent pas le jour 1
+# du chapitre 1 sans contexte. Volontairement sans Orvane ni le Veilleur, dont la révélation
+# n'arrive que beaucoup plus tard dans l'histoire (chapitre 17 et au-delà — voir
+# content/chapters/ch17.yaml et content/fins.yaml).
+#
+# Ouvert par Pataplouf (voir PERSONNAGES dans scripts/generate-images-lignes.mjs et SPEAKERS dans
+# src/ui/parts/Common.tsx) : le conteur qui s'adresse aux vraies filles qui jouent (quatrième mur
+# assumé, demande de Hasina du 03/12), avant de laisser place au récit porté par le narrateur
+# (aucun personnage nommé, voir SANS_PERSONNAGE dans scripts/generate-images-lignes.mjs). Le récit
+# du narrateur enchaîne directement, sans le répéter, sur la première ligne du jour 1 du
+# chapitre 1 (« Écoutez. Il existe, quelque part... »).
+
+ambiance: mer
+lines:
+  - { who: pataplouf, text: "Bonjour les filles ! Vous allez bien ?" }
+  - { who: pataplouf, text: "Je suis Pataplouf, le créateur d'aventures magiques." }
+  - { who: pataplouf, text: "Pendant les prochains mois, vous allez vivre une de mes créations : une aventure qui vous emmènera dans un monde magique, imaginé rien que pour vous." }
+  - { who: pataplouf, text: "Un monde où le savoir est le cœur de l'univers tout entier…" }
+  - { who: pataplouf, text: "Laissez-moi vous raconter comment tout a commencé, bien avant que vous n'y posiez le pied." }
+  - { who: narrateur, text: "Avant que le Brouillard ne vienne, l'Arche des Savoirs voguait depuis si longtemps sur la Mer des Jours que plus personne ne se souvenait d'un temps sans elle. Ses tours de bibliothèques montaient si haut qu'on y croisait parfois des nuages, et chaque soir, ses mille lanternes s'allumaient comme des étoiles tombées du ciel." }
+  - { who: narrateur, text: "Thessaly, la Grande Archiviste, veillait sur ce navire de savoirs comme on veille sur un berceau. Elle connaissait chaque rayonnage, chaque reliure, chaque secret glissé entre deux pages — et chaque soir, elle racontait aux livres les histoires qu'ils avaient fini par oublier." }
+  - { who: narrateur, text: "On raconte même que les enfants du monde entier, en s'endormant, laissaient échapper un petit rêve oublié — et que ce rêve voguait jusqu'à l'Arche pour y devenir, un jour, un livre de plus sur ses étagères sans fin." }
+  - { who: narrateur, text: "Puis, une nuit, un Brouillard d'Oubli est monté de la mer sans prévenir personne. Partout où il passait, les pages blanchissaient, les mots glissaient hors des phrases, et un sable gris et froid recouvrait les plus vieux souvenirs." }
+  - { who: narrateur, text: "Thessaly a cherché, dans tous les livres de l'Arche, un remède à ce mal silencieux. Elle n'a rien trouvé — sinon une très vieille légende, à moitié effacée, que plus personne n'osait vraiment croire." }
+  - { who: narrateur, text: "Cette légende parlait de trois lueurs, nées le même soir, quelque part sur la terre — et d'une porte, tout au cœur de l'Arche, qui n'attendait qu'elles pour s'ouvrir." }
+  - { who: narrateur, text: "Ce soir-là, pourtant, quelque chose change." }

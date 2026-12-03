@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { IMAGE_FILES, PORTRAIT_PEOPLE, acteImage, chapterImage } from '../../src/content/images';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
+import { PROLOGUE } from '../../src/content/prologue';
 import imageManifest from '../../src/content/imageManifest.json';
 
 describe('illustrations des chapitres', () => {
@@ -51,6 +52,17 @@ describe('illustrations bonus (portraits, fins, carte — 02/12)', () => {
         });
       }
     }
+  });
+  it('chaque réplique du prologue a sa propre illustration (pas de repli sur ch01.webp), sous 500 Ko', () => {
+    const manifest: Record<string, string> = imageManifest;
+    PROLOGUE.lines.forEach((_, i) => {
+      const key = `prologue\u0000${i}`;
+      const hash = manifest[key];
+      expect(hash, `clé manquante : ${key}`).toBeTruthy();
+      const path = `public/images/lignes/${hash}.webp`;
+      expect(existsSync(path), path).toBe(true);
+      expect(statSync(path).size).toBeLessThan(500_000);
+    });
   });
   it('la carte du voyage existe en WebP, sous 500 Ko', () => {
     expect(existsSync('public/images/carte.webp')).toBe(true);

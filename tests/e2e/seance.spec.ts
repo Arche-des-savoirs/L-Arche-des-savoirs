@@ -38,16 +38,21 @@ async function seed(page: Page, patch: (data: Record<string, any>) => void, chap
 
 async function createAvatars(page: Page) {
   await page.getByRole('button', { name: "Commencer l'aventure" }).click();
+  // Prologue (récit d'« avant »), montré une seule fois avant les avatars sur la toute première partie.
+  await expect(page.getByRole('heading', { name: "L'Arche des Savoirs" })).toBeVisible();
+  await cap(page, 'prologue');
+  while (await page.getByRole('button', { name: 'Suivant →' }).isVisible()) await page.getByRole('button', { name: 'Suivant →' }).click();
+  await page.getByRole('button', { name: 'Continuer' }).click();
   await page.getByRole('button', { name: 'Visage 3' }).click();
   await expect(page.getByRole('img', { name: "Avatar d'Axelle" }).or(page.getByRole('img', { name: 'Avatar de Axelle' }))).toBeVisible();
   await cap(page, 'avatar-creation');
   await page.getByRole('button', { name: "C'est moi !" }).click();
-  await expect(page.getByText("Plume prend la forme d'")).toBeVisible();
+  await expect(page.getByText('Une petite étincelle de lumière')).toBeVisible();
   await cap(page, 'avatar-compagnon');
-  await page.getByRole('button', { name: /^Bienvenue/ }).click();
+  await page.getByRole('button', { name: "C'est parti !" }).click();
   for (let i = 0; i < 2; i++) {
     await page.getByRole('button', { name: "C'est moi !" }).click();
-    await page.getByRole('button', { name: /^Bienvenue/ }).click();
+    await page.getByRole('button', { name: "C'est parti !" }).click();
   }
   // Dédicace montrée une seule fois, juste avant le chapitre I, jour I.
   await page.getByRole('button', { name: 'Continuer' }).click();

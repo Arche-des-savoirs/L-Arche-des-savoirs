@@ -6,6 +6,7 @@ import { Home } from './Home';
 import { Diagnostic } from './Diagnostic';
 import { init, route } from './store';
 import { Session } from './screens/Session';
+import { Prologue } from './screens/Prologue';
 import { Avatars } from './screens/Avatars';
 import { Dedicace } from './screens/Dedicace';
 import { ADemain, Bientot } from './screens/ADemain';
@@ -38,6 +39,8 @@ export function App() {
       return <main class="ui-page" aria-busy="true" />;
     case 'diagnostic':
       return <Diagnostic onBack={() => (route.value = 'accueil')} />;
+    case 'prologue':
+      return <Prologue />;
     case 'avatars':
       return <Avatars />;
     case 'dedicace':

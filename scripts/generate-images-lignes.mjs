@@ -13,8 +13,9 @@
 // Usage : node scripts/generate-images-lignes.mjs --chapitre 1 [--force]
 //      ou node scripts/generate-images-lignes.mjs --fin F1 [--force]   (une seule fin)
 //      ou node scripts/generate-images-lignes.mjs --fin all [--force] (les 5 fins)
-// (Pilote volontairement limité à un chapitre — ou une fin — à la fois tant que le rendu n'est
-// pas validé.)
+//      ou node scripts/generate-images-lignes.mjs --prologue [--force] (récit d'« avant »)
+// (Pilote volontairement limité à un chapitre — une fin, ou le prologue — à la fois tant que le
+// rendu n'est pas validé.)
 
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -44,6 +45,7 @@ const FIN_ARG = (() => {
   const i = process.argv.indexOf('--fin');
   return i >= 0 ? process.argv[i + 1] : undefined;
 })(); // 'F1'..'F5', ou 'all' pour les 5 d'affilée
+const PROLOGUE_ARG = process.argv.includes('--prologue');
 
 // Style global, répété à chaque appel pour ancrer le rendu sur celui des 31 illustrations de
 // chapitre déjà produites par Hasina (voir public/images/chapitres/*.webp) : dessin numérique
@@ -121,6 +123,10 @@ const PERSONNAGES = {
   // compagnons ensemble, tels qu'établis dans l'illustration du chapitre 1.
   plume: "Plume (le compagnon magique) sous ses trois formes réunies : un lionceau, un louveteau et un fauconneau, jouant ensemble.",
   thessaly: "Thessaly : femme âgée, cheveux argentés relevés en chignon, robe et cape mauve brodées de motifs dorés, bijoux dorés, sourire chaleureux, posture de Grande Archiviste de l'Arche.",
+  // Pataplouf : le conteur qui s'adresse directement aux filles qui jouent, avant même l'entrée
+  // dans le récit (voir content/prologue.yaml). Apparence volontairement mystérieuse — on ne doit
+  // jamais voir nettement qui il est (demande de Hasina du 03/12).
+  pataplouf: "Pataplouf : conteur énigmatique, silhouette mi-visible faite d'encre tourbillonnante et de lumière dorée, contour changeant qui scintille comme une page en train de s'écrire, jamais de visage net ni de traits précis, un sourire à peine esquissé qu'on devine plus qu'on ne le voit.",
 
   mouf: "Mouf : petite créature ronde de brouillard gris (un « Oublion »), un épi de blé dans la bouche, grands yeux étonnés.",
   nilo: "Nilo : jeune garçon conteur de légendes, une carte vivante roulée sous le bras, un renard-lanterne à ses côtés.",
@@ -171,10 +177,12 @@ function hashOf(key, text) {
  * Quand la réplique a un destinataire (`to` dans le YAML, ou déduit du voisinage immédiat dans le
  * même échange), les deux personnages sont décrits et mis en avant ensemble — demande de Hasina du
  * 22/11 : quand un personnage parle à un autre, l'accent doit être mis sur les deux. */
-function buildPrompt(l, chapterTitle, hash, finNote) {
+function buildPrompt(l, chapterTitle, hash, finNote, contextOverride) {
   const { who, text, dayTitle, interlocutor } = l;
   const fiche = PERSONNAGES[who];
-  const contexte = finNote
+  const contexte = contextOverride
+    ? contextOverride
+    : finNote
     ? `Épilogue « ${dayTitle} », scène finale de toute l'aventure (chapitre 30 déjà terminé). ${finNote}`
     : `Chapitre « ${chapterTitle} », scène : « ${dayTitle} ».`;
   const cadrage = compositionFor(hash);
@@ -285,6 +293,36 @@ function finNoteFor(finId) {
 
 function manifestKeyFin(finId, part, index) {
   return `fin${finId}\u0000${part}\u0000${index}`;
+}
+
+/** Contexte fixe pour le prologue (récit d'« avant », avant même la création des avatars — voir
+ * content/prologue.yaml et src/ui/screens/Prologue.tsx) : l'Arche intacte, avant l'arrivée du
+ * Brouillard d'Oubli et avant l'arrivée des trois sœurs elles-mêmes. Volontairement sans Orvane ni
+ * le Veilleur (révélés bien plus tard, voir content/chapters/ch17.yaml et au-delà) : ne jamais les
+ * ajouter ici même si l'image de référence du chapitre 1 les laissait deviner. Pataplouf, le
+ * conteur qui ouvre le prologue en s'adressant aux filles qui jouent (quatrième mur assumé), est
+ * la seule exception : voir sa fiche dans PERSONNAGES. */
+const PROLOGUE_NOTE =
+  "Prologue : récit d'« avant », qui se déroule avant même l'arrivée des trois sœurs sur l'Arche " +
+  "des Savoirs et avant le chapitre 1. L'Arche est encore intacte et lumineuse, ses étagères " +
+  "pleines, sans trace de sable gris ni de Brouillard d'Oubli (sauf pour les répliques qui " +
+  "décrivent explicitement l'arrivée de ce Brouillard). Aucune des trois sœurs n'apparaît dans ces " +
+  "images : ni Axelle, ni Maelle, ni Rafaelle, ni leur compagnon animal, ni Orvane, ni le Veilleur " +
+  "— seule Thessaly (voir sa fiche ci-dessous quand la réplique le mentionne) peut y figurer. " +
+  "Les répliques de Pataplouf, lui, s'adressent directement aux vraies filles qui jouent, hors de " +
+  "l'histoire elle-même : pas de décor de l'Arche pour ces répliques-là, seulement sa silhouette " +
+  "mystérieuse (voir sa fiche) sur un fond neutre et chaleureux, comme les pages d'un grimoire " +
+  "qui s'ouvre.";
+
+function manifestKeyPrologue(index) {
+  return `prologue\u0000${index}`;
+}
+
+/** Même forme que extractLinesForFin(), pour le prologue (pas de notion de jour ni d'ouverture/
+ * clôture : un seul récit plat, voir content/prologue.yaml). */
+function extractLinesForPrologue(prologueEntry) {
+  const lines = withInterlocutors(prologueEntry.lines ?? []);
+  return lines.map((l, i) => ({ who: l.who, text: l.text, interlocutor: l.interlocutor, dayTitle: 'Avant', part: 'prologue', index: i }));
 }
 
 /** Même forme que extractLines(), pour une seule fin de content/fins.yaml (pas de notion de
@@ -436,8 +474,8 @@ async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
 }
 
 async function main() {
-  if (!CHAPITRE_ARG && !FIN_ARG) {
-    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> [--force]');
+  if (!CHAPITRE_ARG && !FIN_ARG && !PROLOGUE_ARG) {
+    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> | --prologue [--force]');
     process.exit(1);
   }
   mkdirSync(LINE_IMG_DIR, { recursive: true });
@@ -469,6 +507,22 @@ async function main() {
     writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
     console.log(`\nTerminé : ${totalDone} généré(s), ${totalSkipped} déjà présent(s), ${totalFailed} échec(s).`);
     if (totalFailed > 0) process.exitCode = 1;
+    return;
+  }
+
+  if (PROLOGUE_ARG) {
+    const prologueEntry = parse(readFileSync(join(ROOT, 'content', 'prologue.yaml'), 'utf8'));
+    const lines = extractLinesForPrologue(prologueEntry);
+    console.log(`Prologue — ${lines.length} image(s) à produire.`);
+    // Ancrage de style/palette : l'illustration du chapitre 1, l'Arche encore intacte au tout
+    // début de l'histoire — pas le chapitre 30 (bien trop avancé dans le récit).
+    const refImg = chapterImageBuffer(1);
+    const keyFn = (l) => manifestKeyPrologue(l.index);
+    const promptFn = (l, hash) => buildPrompt(l, undefined, hash, undefined, PROLOGUE_NOTE);
+    const { done, skipped, failed } = await processLines(lines, keyFn, promptFn, refImg, apiKey, manifest);
+    writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+    console.log(`\nTerminé : ${done} généré(s), ${skipped} déjà présent(s), ${failed} échec(s).`);
+    if (failed > 0) process.exitCode = 1;
     return;
   }
 

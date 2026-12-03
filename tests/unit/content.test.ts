@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
+import { PROLOGUE } from '../../src/content/prologue';
 import { GRADE_OF, resolveTour, type PlayerId } from '../../src/content/picker';
 import { question, type Question } from '../../src/content/schema';
 import { checkAnswer } from '../../src/engine/answers';
@@ -22,7 +23,7 @@ function selfCheck(q: Question) {
   for (const alt of q.accept ?? []) expect(checkAnswer(q, alt), `${q.id} accepte « ${alt} »`).toBe('juste');
 }
 
-const KNOWN_SPEAKERS = ['narrateur', 'thessaly', 'plume', 'gardien', 'nilo', 'mouf', 'epouvantail', 'veilleur', 'habitant', 'passeur', 'pigeon', 'fil', 'reine', 'scribe', 'devoreuse', 'trame', 'cartea', 'albin', 'marchand', 'peseur', 'rouage', 'chrono', 'capitaine', 'vera', 'alambic', 'architecte', 'solen', 'axelle', 'maelle', 'rafaelle'];
+const KNOWN_SPEAKERS = ['narrateur', 'pataplouf', 'thessaly', 'plume', 'gardien', 'nilo', 'mouf', 'epouvantail', 'veilleur', 'habitant', 'passeur', 'pigeon', 'fil', 'reine', 'scribe', 'devoreuse', 'trame', 'cartea', 'albin', 'marchand', 'peseur', 'rouage', 'chrono', 'capitaine', 'vera', 'alambic', 'architecte', 'solen', 'axelle', 'maelle', 'rafaelle'];
 
 describe.each(CHAPTERS.map((c) => [c.number, c] as const))('chapitre %i (tous les chapitres écrits)', (_n, ch) => {
   it('a 5 jours, 3 à 4 manches par jour et un tour par fille dans chaque manche', () => {
@@ -70,6 +71,22 @@ describe('les 5 fins (jour 6, chapitre 30)', () => {
   });
   it('chaque fin ne fait parler que des personnages connus', () => {
     for (const f of FINS) for (const l of [...f.opening, ...f.closing]) expect(KNOWN_SPEAKERS, l.text).toContain(l.who);
+  });
+});
+
+describe('prologue (récit d\'« avant », avant la création des avatars)', () => {
+  it('ne fait parler que Pataplouf (ouverture) puis le narrateur (récit), dans cet ordre, sans retour à Pataplouf', () => {
+    const speakers = PROLOGUE.lines.map((l) => l.who);
+    const premierNarrateur = speakers.indexOf('narrateur');
+    expect(premierNarrateur, 'le narrateur doit prendre la suite').toBeGreaterThan(0);
+    expect(speakers.slice(0, premierNarrateur), 'Pataplouf ouvre le prologue').toEqual(speakers.slice(0, premierNarrateur).map(() => 'pataplouf'));
+    expect(speakers.slice(premierNarrateur), 'puis seul le narrateur raconte').toEqual(speakers.slice(premierNarrateur).map(() => 'narrateur'));
+  });
+  it('ne révèle ni Orvane ni le Veilleur, dont l\'arrivée dans l\'histoire est volontairement tardive (chapitre 17 et au-delà)', () => {
+    for (const l of PROLOGUE.lines) {
+      expect(l.text.toLowerCase(), l.text).not.toContain('orvane');
+      expect(l.text.toLowerCase(), l.text).not.toContain('veilleur');
+    }
   });
 });
 

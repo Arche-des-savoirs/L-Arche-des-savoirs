@@ -2,8 +2,8 @@
 // L'avatar est un buste illustré par IA (voir docs/prompts-avatars-bustes.md), choisi parmi
 // plusieurs variantes par sœur (BUST_COUNT) — plus de personnalisation procédurale.
 import { useState } from 'preact/hooks';
-import { bustImage, companionImage } from '../../content/images';
-import { BUST_COUNT, COMPANION_IMAGE_READY, COMPANIONS, DEFAULT_PROFILE, NAMES, ROLES, type Profile } from '../../engine/profile';
+import { bustImage } from '../../content/images';
+import { BUST_COUNT, DEFAULT_PROFILE, NAMES, ROLES, type Profile } from '../../engine/profile';
 import { PLAYERS, type PlayerId } from '../../engine/types';
 import { route, save, saveProfiles, startOrResume } from '../store';
 import { Avatar } from '../parts/Avatar';
@@ -69,26 +69,24 @@ export function Avatars() {
           </div>
         </Card>
       ) : (
-        <Card title={`${NAMES[p]}, voici ton compagnon`}>
+        // Le compagnon lui-même (espèce, nom, image) n'est volontairement pas révélé ici : c'est
+        // l'ouverture du chapitre 1 (jour 1) qui met en scène la séparation de Plume en trois
+        // compagnons — révéler l'espèce avant gâcherait ce moment du récit (demande de Hasina du
+        // 03/12 : retarder la révélation du compagnon).
+        <Card title={`${NAMES[p]}, une étincelle t'attend`}>
           <div class="ui-handover">
             <Avatar player={p} profile={prof} size={110} label={`Avatar de ${NAMES[p]}`} />
-            {COMPANION_IMAGE_READY[p] ? (
-              <img src={companionImage(p)} alt={COMPANIONS[p].name} class="ui-companion-img" />
-            ) : (
-              <p class="ui-companion" aria-hidden="true">
-                {COMPANIONS[p].emoji}
-              </p>
-            )}
+            <p class="ui-companion" aria-hidden="true">
+              ✨
+            </p>
             <div>
-              <p class="ui-line">
-                Plume prend la forme d'<strong>{COMPANIONS[p].indef}</strong>. Il t'accompagnera dans toute l'aventure.
-              </p>
+              <p class="ui-line">Une petite étincelle de lumière se pose sur ton épaule et t'accompagnera dans toute l'aventure. Tu découvriras bientôt ce qu'elle deviendra…</p>
               <div class="ui-row">
                 <button class="ui-btn" onClick={() => setPhase('look')}>
                   ← Modifier l'avatar
                 </button>
                 <button class="ui-btn ui-btn-main" onClick={confirm}>
-                  Bienvenue, {COMPANIONS[p].name} !
+                  C'est parti !
                 </button>
               </div>
             </div>
