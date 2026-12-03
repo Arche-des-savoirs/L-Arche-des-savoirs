@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { frenchVoices, loadFrenchVoices, loadVoices } from '../../src/platform/voices';
+import { forSpeech, frenchVoices, loadFrenchVoices, loadVoices } from '../../src/platform/voices';
 
 const v = (name: string, lang: string, localService: boolean) => ({ name, lang, localService }) as SpeechSynthesisVoice;
 const all = [
@@ -61,5 +61,31 @@ describe('préférence fr-FR', () => {
   it('met le français de France avant le Canada, même écrit fr_FR', () => {
     const list = [v('français Canada', 'fr_CA', true), v('français France', 'fr_FR', true)];
     expect(frenchVoices(list).map((x) => x.name)).toEqual(['français France', 'français Canada']);
+  });
+});
+
+describe('forSpeech (soudure des élisions pour la synthèse)', () => {
+  it('soude le préfixe élidé au mot suivant, sans apostrophe', () => {
+    expect(forSpeech("d'étagères")).toBe('détagères');
+    expect(forSpeech("n'était")).toBe('nétait');
+    expect(forSpeech("t'échappe")).toBe('téchappe');
+    expect(forSpeech("qu'est-ce")).toBe('quest-ce');
+    expect(forSpeech("aujourd'hui")).toBe('aujourdhui');
+  });
+
+  it("gère aussi l'apostrophe typographique (’)", () => {
+    expect(forSpeech('n’était')).toBe('nétait');
+  });
+
+  it('met en minuscule la lettre du préfixe élidé (ex. début de phrase)', () => {
+    expect(forSpeech("L'Arche")).toBe('lArche');
+  });
+
+  it('ne touche pas au texte sans apostrophe', () => {
+    expect(forSpeech('Bonjour tout le monde.')).toBe('Bonjour tout le monde.');
+  });
+
+  it('gère plusieurs élisions dans la même phrase', () => {
+    expect(forSpeech("C'est l'histoire qu'il m'a racontée")).toBe('cest lhistoire quil ma racontée');
   });
 });
