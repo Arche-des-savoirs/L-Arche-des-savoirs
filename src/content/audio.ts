@@ -1,7 +1,7 @@
 // Voix pré-générées (narrateur + personnages principaux, Google Cloud TTS Chirp3-HD),
 // précachées par le service worker pour une lecture 100 % hors ligne en jeu.
 import manifest from './voiceManifest.json';
-import type { Chapter, Fin, Question, TourItem } from './schema';
+import type { Chapter, Fin, Prologue, Question, TourItem } from './schema';
 
 const base = () => import.meta.env.BASE_URL;
 export const manifestKey = (who: string, text: string) => `${who}\u0000${text}`;
@@ -66,4 +66,13 @@ export function extractVoicedLinesQuestions(chapter: Chapter): Array<{ who: stri
  */
 export function extractVoicedLinesFin(fin: Fin): Array<{ who: string; text: string }> {
   return [...fin.opening, ...fin.closing].map((l) => ({ who: l.who, text: l.text }));
+}
+
+/**
+ * Répliques lues à voix haute pour le prologue (récit d'« avant », voir
+ * src/ui/screens/Prologue.tsx) : un seul récit plat, pas d'ouverture/clôture. Doit rester
+ * synchronisé avec scripts/generate-voices.mjs (extractPrologueLines).
+ */
+export function extractVoicedLinesPrologue(prologue: Prologue): Array<{ who: string; text: string }> {
+  return prologue.lines.map((l) => ({ who: l.who, text: l.text }));
 }

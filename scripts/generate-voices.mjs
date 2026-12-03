@@ -2,13 +2,14 @@
 // Génère les fichiers audio pré-calculés (narrateur + personnages principaux) via Google Cloud
 // Text-to-Speech (voix Chirp3-HD), pour une lecture 100 % hors ligne en jeu.
 //
-// Portée exacte (voir src/ui/parts/Common.tsx, src/ui/screens/Session.tsx et
-// src/ui/screens/Fin.tsx) : seules les répliques jouées via le composant <Dialogue> sont
+// Portée exacte (voir src/ui/parts/Common.tsx, src/ui/screens/Session.tsx, src/ui/screens/Fin.tsx
+// et src/ui/screens/Prologue.tsx) : seules les répliques jouées via le composant <Dialogue> sont
 // concernées, c'est-à-dire :
 //   - day.opening (ouverture de chaque jour)
 //   - day.closing (clôture de chaque jour)
 //   - decision.options.{A,B,C}.scene (jouée comme le narrateur) + .line (le personnage choisi)
 //   - content/fins.yaml : opening et closing de chacune des 5 fins (jour 6, chapitre 30)
+//   - content/prologue.yaml : lines (récit d'« avant », montré avant les avatars)
 //   - les questions d'exercice rédigées à la main (manche.tours[joueuse][].prompt), lues par la
 //     voix dédiée EXERCICE_WHO ('exercice')
 // Les répliques absurdes (Maelle), le prompt du vote, les phrases espagnoles de Rafaelle, et les
@@ -47,6 +48,7 @@ import { parse } from 'yaml';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHAPTERS_DIR = join(ROOT, 'content', 'chapters');
 const FINS_PATH = join(ROOT, 'content', 'fins.yaml');
+const PROLOGUE_PATH = join(ROOT, 'content', 'prologue.yaml');
 const AUDIO_DIR = join(ROOT, 'public', 'audio', 'voix');
 const MANIFEST_PATH = join(ROOT, 'src', 'content', 'voiceManifest.json');
 // Cache interne (non lu par le jeu, non committé) : signature de la config de voix utilisée pour
@@ -79,6 +81,9 @@ function getVertexAuth() {
 // de style par prompt texte — utilisé ici pour les 3 filles (voix d'enfants, cf. voiceConfigFor).
 const VOICES = {
   narrateur: 'Charon',
+  // Pataplouf (conteur du prologue, voir content/prologue.yaml) : personnage à part dans le récit
+  // (nom affiché, apparence), mais même voix que le narrateur (demande de Hasina du 03/12).
+  pataplouf: 'Charon',
   thessaly: 'Despina',
   nilo: 'Fenrir',
   scribe: 'Rasalgethi',
@@ -224,6 +229,16 @@ function loadFins() {
   return existsSync(FINS_PATH) ? parse(readFileSync(FINS_PATH, 'utf8')) : [];
 }
 
+/** Extrait les répliques du prologue (récit d'« avant », avant même la création des avatars —
+ * voir content/prologue.yaml) : un seul récit plat, pas d'ouverture/clôture. */
+function extractPrologueLines(prologue) {
+  return (prologue?.lines ?? []).map((l) => ({ who: l.who, text: l.text }));
+}
+
+function loadPrologue() {
+  return existsSync(PROLOGUE_PATH) ? parse(readFileSync(PROLOGUE_PATH, 'utf8')) : null;
+}
+
 /** Historique : on avait cru les voix Chirp3-HD incapables de lier correctement les contractions
  * françaises (n'est, j'ai, l'Arche, d'étagères, qu'est-ce, t'échappe…), et on soudait le préfixe
  * élidé au mot suivant, sans apostrophe. Vérification poussée le 03/12 (transcription Whisper en
@@ -291,6 +306,7 @@ async function main() {
   const apiKey = readApiKey();
   const chapters = loadChapters();
   const fins = loadFins();
+  const prologue = loadPrologue();
 
   const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
   const sigCache = existsSync(SIG_CACHE_PATH) ? JSON.parse(readFileSync(SIG_CACHE_PATH, 'utf8')) : {};
@@ -299,7 +315,12 @@ async function main() {
   let toGenerate = 0;
   let totalChars = 0;
 
-  const allLines = [...chapters.flatMap(extractLines), ...chapters.flatMap(extractQuestionLines), ...fins.flatMap(extractFinLines)];
+  const allLines = [
+    ...chapters.flatMap(extractLines),
+    ...chapters.flatMap(extractQuestionLines),
+    ...fins.flatMap(extractFinLines),
+    ...extractPrologueLines(prologue)
+  ];
   for (const { who, text } of allLines) {
     const key = manifestKey(who, text);
     if (seen.has(key)) continue;
@@ -336,7 +357,12 @@ async function main() {
     const hash = manifest[key];
     const currentSig = voiceSig(who, text);
     const file = join(AUDIO_DIR, `${hash}.ogg`);
-    const upToDate = sigCache[key] === currentSig && existsSync(file);
+    // Même repli de migration qu'au premier passage ci-dessus : sans lui, un .cache/voice-sig.json
+    // vide ou incomplet (ex. worktree neuf, qui ne committe jamais ce cache interne) faisait relire
+    // « pas de signature connue » pour tout le corpus déjà généré, et donc TOUT resynthétiser (bug
+    // constaté le 03/12 : 506 fichiers déjà corrects régénérés sans raison avant d'être repérés).
+    const knownSig = sigCache[key] ?? (manifest[key] === hash && existsSync(file) ? currentSig : undefined);
+    const upToDate = knownSig === currentSig && existsSync(file);
     if (!FORCE && upToDate) continue;
     try {
       const audio = await synthesize(apiKey, who, text);
