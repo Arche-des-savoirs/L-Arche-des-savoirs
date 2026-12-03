@@ -64,21 +64,25 @@ describe('préférence fr-FR', () => {
   });
 });
 
-describe('forSpeech (soudure des élisions pour la synthèse)', () => {
-  it('soude le préfixe élidé au mot suivant, sans apostrophe', () => {
-    expect(forSpeech("d'étagères")).toBe('détagères');
-    expect(forSpeech("n'était")).toBe('nétait');
-    expect(forSpeech("t'échappe")).toBe('téchappe');
-    expect(forSpeech("qu'est-ce")).toBe('quest-ce');
-    expect(forSpeech("aujourd'hui")).toBe('aujourdhui');
+describe('forSpeech (apostrophe typographique pour la synthèse)', () => {
+  // Vérifié le 03/12 par transcription Whisper en aveugle sur la voix Chirp3-HD/Despina : souder le
+  // préfixe élidé au mot suivant (ancienne approche) casse la prononciation dès que la soudure forme
+  // une syllabe identique au nom d'une lettre de l'alphabet (t'échappe -> "téchappe" lu "T, E accent,
+  // chappe"), alors que l'apostrophe d'origine est lue correctement. On ne la retire donc plus.
+  it("garde l'apostrophe (convertie en apostrophe typographique)", () => {
+    expect(forSpeech("d'étagères")).toBe('d’étagères');
+    expect(forSpeech("n'était")).toBe('n’était');
+    expect(forSpeech("t'échappe")).toBe('t’échappe');
+    expect(forSpeech("qu'est-ce")).toBe('qu’est-ce');
+    expect(forSpeech("aujourd'hui")).toBe('aujourd’hui');
   });
 
-  it("gère aussi l'apostrophe typographique (’)", () => {
-    expect(forSpeech('n’était')).toBe('nétait');
+  it("ne touche pas à l'apostrophe déjà typographique (’)", () => {
+    expect(forSpeech('n’était')).toBe('n’était');
   });
 
-  it('met en minuscule la lettre du préfixe élidé (ex. début de phrase)', () => {
-    expect(forSpeech("L'Arche")).toBe('lArche');
+  it("ne touche pas à la casse (ex. début de phrase)", () => {
+    expect(forSpeech("L'Arche")).toBe('L’Arche');
   });
 
   it('ne touche pas au texte sans apostrophe', () => {
@@ -86,6 +90,6 @@ describe('forSpeech (soudure des élisions pour la synthèse)', () => {
   });
 
   it('gère plusieurs élisions dans la même phrase', () => {
-    expect(forSpeech("C'est l'histoire qu'il m'a racontée")).toBe('cest lhistoire quil ma racontée');
+    expect(forSpeech("C'est l'histoire qu'il m'a racontée")).toBe('C’est l’histoire qu’il m’a racontée');
   });
 });
