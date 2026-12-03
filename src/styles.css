@@ -271,21 +271,32 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-codex-portrait-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .ui-codex-silhouette { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #4a4a52; background: #15151a; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; font-weight: 700; color: #6a6a74; }
 
-/* Carte du voyage (3 Actes, voir Carte.tsx, 02/12 — revu l'après-midi pour la lisibilité). */
-.ui-carte { justify-content: flex-end; }
+/* Carte du voyage : les 30 chapitres posés comme des pastilles le long du chemin doré dessiné
+ * dans public/images/carte.webp (voir Carte.tsx, src/content/cartePositions.ts, 03/12). */
+.ui-carte { justify-content: flex-start; }
 .ui-carte-titre-ecran { font-weight: 700; }
-.ui-carte-chemin { flex: 1; width: 100%; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; padding: 8px 4px; }
-.ui-carte-acte { display: flex; flex-direction: column; gap: 10px; }
-.ui-carte-acte-titre { margin: 0; font-size: 1.05rem; color: var(--gold); text-align: left; }
-.ui-carte-chapitres { display: flex; flex-wrap: wrap; gap: 12px; }
-.ui-carte-etape { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.ui-carte-vignette { width: 72px; height: 48px; object-fit: cover; border-radius: 10px; border: 2px solid #5a6aa8; box-shadow: 0 4px 12px rgba(0, 0, 0, .5); filter: saturate(.55) brightness(.75); }
-.ui-carte-vignette-inconnue { display: flex; align-items: center; justify-content: center; background: #10152f; border-style: dashed; font-size: 1.3rem; font-weight: 700; color: #5a6aa8; filter: none; }
-.ui-carte-vignette-btn { padding: 0; border: none; background: none; cursor: zoom-in; display: block; border-radius: 10px; }
-.ui-carte-vignette-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.ui-carte-fait .ui-carte-vignette { border-color: var(--gold); filter: none; }
-.ui-carte-en-cours .ui-carte-vignette { border-color: var(--gold); filter: none; box-shadow: 0 0 0 4px rgba(244, 201, 93, .4), 0 4px 12px rgba(0, 0, 0, .5); }
-.ui-carte-label { font-weight: 700; font-size: .8rem; color: #fff; background: rgba(16, 21, 47, .85); border: 1px solid rgba(244, 201, 93, .5); border-radius: 999px; padding: 2px 10px; white-space: nowrap; }
+.ui-carte-chemin { position: relative; z-index: 1; flex: 1; width: 100%; min-height: 0; overflow: auto; display: flex; align-items: center; justify-content: center; padding: 8px 4px; }
+/* Boîte dont le ratio (3/2) colle exactement à celui de carte.webp (1536×1024) : les pastilles,
+ * positionnées en % à l'intérieur, tombent alors toujours pile sur le chemin de l'image, quel que
+ * soit le ratio réel de l'écran (pas de recadrage object-fit qui décalerait les % calculés).
+ * Dimensionnée par la hauteur disponible d'abord (height: 100%), avec max-width en filet de
+ * sécurité si jamais la hauteur disponible donnait une largeur plus grande que l'écran. */
+.ui-carte-art { position: relative; height: 100%; width: auto; max-width: 100%; aspect-ratio: 3 / 2; flex: none; }
+.ui-carte-fond { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: 18px; pointer-events: none; }
+/* pointer-events: none sur la zone : seule la pastille (bouton ou « ? ») doit intercepter le clic.
+ * Sans ça, la boîte invisible de la zone (qui inclut l'étiquette de numéro et, pour certains
+ * chapitres, l'étiquette d'Acte) déborde sur la pastille voisine dans les tronçons les plus
+ * resserrés du chemin et vole son clic — bug constaté avec Playwright (« intercepts pointer
+ * events »), pas seulement théorique. */
+.ui-carte-pastille-zone { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; }
+.ui-carte-acte-etiquette { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 700; font-size: .85rem; color: var(--gold); text-shadow: 0 1px 4px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .7); }
+.ui-carte-pastille { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid #5a6aa8; box-shadow: 0 3px 10px rgba(0, 0, 0, .6); filter: saturate(.55) brightness(.75); pointer-events: auto; }
+.ui-carte-pastille-inconnue { display: flex; align-items: center; justify-content: center; background: rgba(16, 21, 47, .88); border-style: dashed; font-size: .95rem; font-weight: 700; color: #8f9bd6; filter: none; }
+.ui-carte-pastille-btn { padding: 0; border: none; background: none; cursor: zoom-in; display: block; border-radius: 50%; pointer-events: auto; }
+.ui-carte-pastille-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ui-carte-fait .ui-carte-pastille { border-color: var(--gold); filter: none; }
+.ui-carte-en-cours .ui-carte-pastille { border-color: var(--gold); filter: none; box-shadow: 0 0 0 4px rgba(244, 201, 93, .5), 0 3px 10px rgba(0, 0, 0, .6); }
+.ui-carte-label { font-weight: 700; font-size: .68rem; color: #fff; background: rgba(16, 21, 47, .88); border: 1px solid rgba(244, 201, 93, .5); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
 .ui-carte-fait .ui-carte-label, .ui-carte-en-cours .ui-carte-label { color: var(--gold); }
 
 /* Médaillon de fin (voir Fin.tsx, 02/12). */

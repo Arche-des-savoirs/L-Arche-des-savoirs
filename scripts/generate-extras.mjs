@@ -157,19 +157,69 @@ async function generateFins(apiKey, chapterImg) {
 }
 
 // Actes réels (champ `act` de content/chapters/*.yaml) : I = 1-9, II = 10-29 (long, 20 chapitres),
-// III = 30 seul (chapitre final). La carte doit le rendre lisible : un long tronçon médian.
+// III = 30 seul (chapitre final).
+//
+// Révisée le 03/12 (3e version) : la carte doit refléter les vrais décors des chapitres (champ
+// `decor`, par jour, dans content/chapters/*.yaml), pas une chaîne de montagnes générique sans
+// rapport avec l'histoire. Les 30 décors réels ont été regroupés en 7 zones visuellement
+// distinctes (même ordre que la progression des chapitres, du départ à l'arrivée) :
+//   1. (ch 1-5)  Le pont du navire-bibliothèque (l'Arche) sortant d'une mer de brume, qui se
+//      prolonge vers un vieux village-port en ruine cerné de remparts, dans des champs gris brumeux.
+//   2. (ch 6-9)  Un col de montagne noir avec une immense porte de basalte entre deux falaises,
+//      menant à un puits/escalier de pierre qui descend sans fin.
+//   3. (ch 10-13) Une tour ronde tapissée de parchemins au sommet de l'Arche, prolongée par des
+//      jardins en terrasses suspendues et, plus loin, un marché nocturne sur des pontons de bois
+//      couverts de centaines de lanternes de papier colorées.
+//   4. (ch 14-19) Des halls creusés à même la roche de la montagne (cartes vivantes, rouages,
+//      lettres), puis un plateau rocheux au-dessus d'une mer de nuages et un village suspendu à
+//      flanc de falaise relié par des passerelles.
+//   5. (ch 20-25) Une bibliothèque vertigineuse aux rayonnages sans fin, puis une mer intérieure
+//      encaissée entre des falaises, ponctuée d'horloges de pierre à demi englouties.
+//   6. (ch 26-29) Une place circulaire avec un carrousel de bronze, une serre de verre et de fer
+//      forgé, et un chantier de pierre inachevé à flanc de montagne.
+//   7. (ch 30)    Le sommet de la montagne, baigné d'une lumière dorée, où se dresse une arche de
+//      pierre ancienne gravée de symboles oubliés (pas un château).
+// Révision précédente (2e version) : la première version (virages serrés en épingle) forçait les
+// repères de chapitre à se chevaucher aux coudes du chemin. Toujours valable : courbes amples.
 const CARTE_PROMPT =
-  "Carte illustrée façon livre jeunesse d'un voyage fantastique à travers une chaîne de montagnes " +
-  "magiques, vue en perspective aérienne légère, un unique chemin continu serpentant de gauche à " +
-  "droite, en trois tronçons bien distincts et reconnaissables au premier regard : (1) à l'extrême " +
-  "gauche, un petit tronçon court dans une vallée verdoyante et un village chaleureux à la lumière " +
-  "dorée du matin — le départ ; (2) au centre, un très long tronçon sinueux qui occupe la moitié de " +
-  "l'image, traversant des gorges, des forêts de brume et des falaises sous un ciel qui s'assombrit " +
-  "peu à peu — la longue traversée ; (3) à l'extrême droite, un tronçon très court qui grimpe droit " +
-  "vers un unique sommet baigné d'une lumière dorée éclatante — l'arrivée. Les trois tronçons doivent " +
-  "être nettement séparables visuellement (couleur de ciel, végétation et relief différents), sans " +
-  "personnage, sans aucun texte ni lettre ni nom de lieu écrit, pensé pour qu'on y superpose ensuite " +
-  "des repères de progression par-dessus.\n" +
+  "Carte illustrée façon livre jeunesse d'un long voyage fantastique, UNE SEULE peinture continue " +
+  "et homogène (pas un collage ni un assemblage de vignettes séparées, aucune bordure ni ligne de " +
+  "jointure visible nulle part dans l'image, une échelle cohérente du début à la fin, les décors " +
+  "s'enchaînent et se fondent naturellement les uns dans les autres par la brume, les nuages ou le " +
+  "relief, jamais par une coupure nette), vue en perspective aérienne légère, un unique chemin " +
+  "continu serpentant de gauche à droite à travers TOUTE la hauteur et la largeur de l'image (pas " +
+  "seulement une bande horizontale centrale — utilise aussi le haut et le bas du cadre pour que le " +
+  "chemin ait un tracé long, ample, jamais un simple aller-retour étroit), traversant successivement " +
+  "des décors reconnaissables qui s'enchaînent sans rupture, dans cet ordre de gauche (départ) à " +
+  "droite (arrivée) : " +
+  "(1) un navire-bibliothèque immense posé sur une mer de brume matinale, ses coques et mâts faits " +
+  "d'étagères de bois, qui se prolonge vers un vieux village-port en ruine cerné de remparts dans " +
+  "des champs gris embrumés ; " +
+  "(2) un col de montagne noir, au crépuscule, avec une immense porte de basalte sombre entre deux " +
+  "falaises, et un escalier de pierre qui s'enfonce en spirale dans un puits sans fond ; " +
+  "(3) une tour ronde tapissée de parchemins au sommet d'une falaise, prolongée par des jardins en " +
+  "terrasses suspendues à l'aube, puis un marché nocturne sur des pontons de bois couverts de " +
+  "centaines de lanternes de papier colorées au-dessus de l'eau ; " +
+  "(4) des halls et ateliers creusés à même la roche de la montagne, puis un plateau rocheux " +
+  "émergeant d'une mer de nuages, et un village de bois suspendu à flanc de falaise relié par des " +
+  "passerelles ; " +
+  "(5) une tour-bibliothèque vertigineuse aux rayonnages s'élevant à perte de vue, puis une vaste " +
+  "mer intérieure encaissée entre de hautes falaises, ponctuée d'horloges de pierre géantes à demi " +
+  "englouties ; " +
+  "(6) une place circulaire de pierre claire avec un carrousel de bronze orné de figures, à côté " +
+  "d'une serre de verre et de fer forgé, et d'un chantier de pierre inachevé à flanc de montagne ; " +
+  "(7) tout en haut, le sommet de la montagne baigné d'une lumière dorée éclatante, où se dresse " +
+  "une arche de pierre ancienne et massive, gravée de symboles oubliés, PAS un château — l'arrivée. " +
+  "Chaque décor reste reconnaissable par sa lumière et son ambiance propres, mais SANS rupture " +
+  "visuelle ni changement brutal d'échelle entre deux décors voisins — un seul unique chemin " +
+  "continu et ininterrompu qui les relie tous, sans aucun chemin secondaire ni route décorative qui " +
+  "ne mène nulle part. Important pour la lisibilité : le " +
+  "chemin doit dessiner de GRANDES courbes amples et espacées, façon route de montagne en lacets " +
+  "larges, jamais de virage serré en épingle ni de boucle resserrée sur elle-même — chaque courbe " +
+  "doit occuper beaucoup d'espace visuel, avec de la distance entre deux passages du chemin, pour " +
+  "qu'on puisse ensuite poser une trentaine de repères espacés le long du tracé sans qu'ils se " +
+  "touchent, environ quatre à six repères par zone. Sans personnage, sans aucun texte ni lettre ni " +
+  "nom de lieu écrit, pensé pour qu'on y superpose ensuite des repères de progression par-dessus.\n" +
   `${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
 
 async function generateCarte(apiKey, chapterImg) {
