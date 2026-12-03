@@ -1,8 +1,9 @@
 import { existsSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { extractVoicedLines, extractVoicedLinesFin, extractVoicedLinesQuestions, manifestKey } from '../../src/content/audio';
+import { extractVoicedLines, extractVoicedLinesFin, extractVoicedLinesPrologue, extractVoicedLinesQuestions, manifestKey } from '../../src/content/audio';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
+import { PROLOGUE } from '../../src/content/prologue';
 import manifest from '../../src/content/voiceManifest.json';
 
 const voices = manifest as Record<string, string>;
@@ -28,5 +29,9 @@ describe('voix pré-générées (narrateur + personnages)', () => {
 
   it('chaque prompt de question manuscrite de chaque chapitre a une voix générée sur disque', () => {
     for (const ch of CHAPTERS) for (const { who, text } of extractVoicedLinesQuestions(ch)) expectVoiced(`chapitre ${ch.number}`, who, text);
+  });
+
+  it('chaque réplique du prologue a une voix générée sur disque', () => {
+    for (const { who, text } of extractVoicedLinesPrologue(PROLOGUE)) expectVoiced('prologue', who, text);
   });
 });
