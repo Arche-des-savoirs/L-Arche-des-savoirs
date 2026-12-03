@@ -103,21 +103,24 @@ const VOICES = {
   albin: 'Umbriel',
   // Axelle (7 ans, CE1), Maelle (9 ans, CM1), Rafaelle (11 ans, 6e) : voix Gemini-TTS pilotées par
   // prompt pour sonner comme des voix d'enfants/préado, chacune distincte (noms de voix conservés
-  // du casting Chirp3-HD d'origine pour garder 3 timbres différents).
+  // du casting Chirp3-HD d'origine pour garder 3 timbres différents). Modèle gemini-2.5-pro-tts
+  // (plus de contrôle que flash) et prompts en anglais (suivis plus fidèlement par le modèle) :
+  // choix validé à l'oreille par Hasina le 03/12 contre flash-tts + tag [extremely fast], sur les 3
+  // voix (flash-tts donnait un rendu pas assez naturel/enfant et trop lent).
   axelle: {
     voice: 'Aoede',
-    model: 'gemini-2.5-flash-tts',
-    prompt: "Voix d'une petite fille d'environ 7 ans, enjouée, curieuse et un peu pressée, avec l'énergie spontanée d'une enfant de CE1. Prononciation claire, articulée, rythme naturel d'enfant (pas trop lent, pas théâtral)."
+    model: 'gemini-2.5-pro-tts',
+    prompt: 'Voice of a cheerful, curious 7-year-old French girl, a little impatient, speaking French. Natural, fluid, expressive delivery — not robotic, not slow, not monotone.'
   },
   maelle: {
     voice: 'Leda',
-    model: 'gemini-2.5-flash-tts',
-    prompt: "Voix d'une fillette d'environ 9 ans, posée et appliquée, avec le ton naturel d'une enfant de CM1 qui réfléchit avant de parler. Prononciation claire, articulée, rythme naturel d'enfant (pas trop lent, pas théâtral)."
+    model: 'gemini-2.5-pro-tts',
+    prompt: 'Voice of a calm, thoughtful 9-year-old French girl, speaking French. Natural, fluid, expressive delivery — not robotic, not slow, not monotone.'
   },
   rafaelle: {
     voice: 'Erinome',
-    model: 'gemini-2.5-flash-tts',
-    prompt: "Voix d'une préadolescente d'environ 11 ans, assurée et vive, avec le ton un peu plus affirmé d'une collégienne de 6e. Prononciation claire, articulée, rythme naturel d'enfant/préado (pas trop lent, pas théâtral)."
+    model: 'gemini-2.5-pro-tts',
+    prompt: 'Voice of a confident, lively 11-year-old French girl, speaking French. Natural, fluid, expressive delivery — not robotic, not slow, not monotone.'
   },
   marchand: 'Schedar',
   peseur: 'Sulafat',
