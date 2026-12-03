@@ -302,3 +302,29 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 /* Médaillon de fin (voir Fin.tsx, 02/12). */
 .ui-fin-header { display: flex; align-items: center; gap: 16px; }
 .ui-fin-badge { width: 72px; height: 72px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+
+/* Révélation d'ouverture d'une fin : badge en grand format, halo lumineux, sting (voir Fin.tsx,
+ * 03/12 — demande de Hasina : plus de poigne pour l'apogée du récit). */
+.ui-fin-reveal { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+.ui-fin-reveal-body { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding: 32px; }
+.ui-fin-reveal-badge { width: 180px; height: 180px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; animation: ui-fin-halo-in 1.4s ease-out both, ui-fin-halo-pulse 2.6s ease-in-out .5s infinite; }
+.ui-fin-reveal-title { margin: 0; font-family: var(--font-epic); font-weight: 700; font-size: clamp(1.8rem, 4.5vw, 2.8rem); color: var(--gold); text-shadow: var(--gold-glow); letter-spacing: .03em; }
+@keyframes ui-fin-halo-in {
+  0% { transform: scale(.35); opacity: 0; box-shadow: 0 0 0 rgba(244, 201, 93, 0); }
+  55% { opacity: 1; }
+  100% { transform: scale(1); opacity: 1; box-shadow: 0 0 60px 14px rgba(244, 201, 93, .55); }
+}
+@keyframes ui-fin-halo-pulse {
+  0%, 100% { box-shadow: 0 0 60px 14px rgba(244, 201, 93, .55); }
+  50% { box-shadow: 0 0 84px 22px rgba(244, 201, 93, .78); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-fin-reveal-badge { animation: none; box-shadow: 0 0 44px 10px rgba(244, 201, 93, .55); }
+}
+
+/* Souvenir de fin de partie (voir Fin.tsx, 03/12). */
+.ui-souvenir-head { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 18px; text-align: center; }
+.ui-souvenir-badge { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--gold); object-fit: cover; box-shadow: 0 0 40px 10px rgba(244, 201, 93, .4); }
+.ui-souvenir-stats { display: grid; gap: 10px; margin-bottom: 22px; }
+.ui-souvenir-stat { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; background: rgba(244, 201, 93, .08); border-radius: 12px; font-size: 1.1rem; }
+.ui-souvenir-stat strong { color: var(--gold); }

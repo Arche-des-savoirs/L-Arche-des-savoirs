@@ -2,7 +2,8 @@
 // 02/12), accessible librement depuis l'accueil — pure consultation, aucun impact sur la partie.
 import { useState } from 'preact/hooks';
 import { NAMES } from '../../engine/profile';
-import { PORTRAIT_PEOPLE, portraitImage } from '../../content/images';
+import { PORTRAIT_PEOPLE, finBadgeImage, portraitImage } from '../../content/images';
+import { FINS } from '../../content/fins';
 import { route, save } from '../store';
 import { Card, ImageAgrandie } from '../parts/Common';
 
@@ -37,6 +38,7 @@ const PREMIERE_APPARITION: Record<string, number> = {
 export function Codex() {
   const chapitre = save.value.game.position.chapter;
   const [agrandi, setAgrandi] = useState<string | null>(null);
+  const [agrandiFin, setAgrandiFin] = useState<string | null>(null);
   return (
     <main class="ui-page">
       <header class="ui-session-bar">
@@ -70,8 +72,33 @@ export function Codex() {
           })}
         </div>
       </Card>
+      <Card title="Les fins découvertes" wide>
+        <p class="ui-muted">Il existe 5 fins possibles. Chaque partie n'en révèle qu'une — les titres des fins non encore découvertes restent secrets.</p>
+        <div class="ui-codex-grid">
+          {FINS.map((fin) => {
+            const decouverte = save.value.game.endingsSeen.includes(fin.id);
+            return (
+              <figure class="ui-codex-card" key={fin.id}>
+                {decouverte ? (
+                  <button class="ui-codex-portrait-btn" onClick={() => setAgrandiFin(fin.id)} aria-label={`Agrandir le médaillon de « ${fin.title} »`}>
+                    <img src={finBadgeImage(fin.id)} alt="" />
+                  </button>
+                ) : (
+                  <div class="ui-codex-silhouette" aria-hidden="true">
+                    ?
+                  </div>
+                )}
+                <figcaption>{decouverte ? fin.title : '???'}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      </Card>
       {agrandi !== null && (
         <ImageAgrandie src={portraitImage(agrandi)} alt={NOMS_AFFICHES[agrandi]!} onClose={() => setAgrandi(null)} />
+      )}
+      {agrandiFin !== null && (
+        <ImageAgrandie src={finBadgeImage(agrandiFin)} alt={FINS.find((f) => f.id === agrandiFin)!.title} onClose={() => setAgrandiFin(null)} />
       )}
     </main>
   );

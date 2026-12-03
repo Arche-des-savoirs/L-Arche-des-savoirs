@@ -71,7 +71,7 @@ async function playFinalVote(page: Page) {
       continue;
     }
     let clicked = false;
-    for (const name of ['Commencer le vote secret', 'Voir ce qui se passe', 'Suivant →', 'Continuer']) {
+    for (const name of ['Commencer le vote secret', 'Voir ce qui se passe', 'Entrer', 'Suivant →', 'Continuer']) {
       const btn = page.getByRole('button', { name, exact: true });
       if (await btn.isVisible()) {
         // « Continuer » du mot de la fin reste désactivé tant que le texte manuscrit s'écrit encore.
