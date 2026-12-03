@@ -48,6 +48,7 @@ days:
   - n: 1
     title: Le carrousel figé
     decor: Une place circulaire pavée de pierre claire, au centre de laquelle trône un immense carrousel de bronze orné de quatre figures représentant les saisons, dont l'une est figée.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le sentier, après la tour de Véra, déboucha sur une place circulaire pavée de pierre claire, au centre de laquelle trônait un immense carrousel de bronze." }
       - { who: narrateur, text: "Quatre figures sculptées, représentant les saisons, étaient censées tourner lentement autour d'un axe central, mais l'une d'elles restait étrangement figée, bloquée dans son mouvement." }
@@ -118,6 +119,7 @@ days:
   - n: 2
     title: Comprendre l'engrenage
     decor: La place circulaire, au petit matin, où Chrono explique aux trois sœurs le fonctionnement précis de l'engrenage qui bloque la figure de l'automne.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le lendemain matin, Chrono entreprit d'expliquer aux trois sœurs le fonctionnement précis de l'engrenage qui bloquait la figure de l'automne." }
       - { who: chrono, text: "Regardez bien cette petite roue dentée, ici : c'est elle qui transmet le mouvement à la figure. Sans la pièce manquante, elle tourne dans le vide." }
@@ -187,6 +189,7 @@ days:
   - n: 3
     title: L'histoire d'un vieux mécanisme
     decor: La place circulaire, où Chrono raconte aux trois sœurs l'histoire ancienne du carrousel, construit par un horloger disparu depuis longtemps.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le troisième jour, tandis que la lumière du matin baignait la place circulaire, Chrono raconta aux trois sœurs l'histoire ancienne du carrousel, construit par un horloger disparu depuis longtemps." }
       - { who: chrono, text: "Cet horloger, dit-on, a passé toute sa vie à construire ce mécanisme, pièce par pièce, pour que les saisons ne soient jamais oubliées par ceux qui vivaient ici." }
@@ -256,6 +259,7 @@ days:
   - n: 4
     title: Se décider ensemble
     decor: La place circulaire, dans la lumière du petit matin, où les trois sœurs retrouvent Chrono pour lui annoncer, enfin, leur décision.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent Chrono au pied du carrousel, dans la lumière du petit matin, prêtes à lui annoncer leur décision." }
       - { who: chrono, text: "Je peux réparer cette pièce rapidement, de façon provisoire, pour qu'elle reparte tout de suite, ou prendre le temps de la reconstruire entièrement, à l'identique. Que préférez-vous ? »" }
@@ -321,6 +325,7 @@ days:
   - n: 5
     title: La figure de l'automne
     decor: La place circulaire, dans la lumière du matin, où Chrono et les trois sœurs s'apprêtent enfin à réparer le carrousel, selon la décision prise la veille.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la lumière du matin, Chrono et les trois sœurs s'apprêtèrent enfin à réparer le carrousel, selon la décision prise la veille." }
       - { who: chrono, text: "Je peux réparer cette pièce rapidement, de façon provisoire, pour qu'elle reparte tout de suite, ou prendre le temps de la reconstruire entièrement, à l'identique. Que préférez-vous ? »" }

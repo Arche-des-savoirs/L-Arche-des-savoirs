@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Nilo s'arrête net
     decor: Un sentier de montagne sinueux, bordé de rochers moussus, où une bifurcation inattendue fait soudain hésiter tout le groupe, Nilo en tête.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Au sortir de la caverne de l'Horloge-Mère, le chemin reprit son ascension le long d'un sentier sinueux, bordé de rochers moussus, jusqu'à une bifurcation inattendue." }
       - { who: narrateur, text: "Nilo, qui trottait joyeusement en tête du groupe depuis le matin, s'arrêta net, le poil hérissé, les oreilles soudain tendues vers un souvenir que lui seul semblait percevoir." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Trois façons d'aborder un souvenir
     decor: La bifurcation du sentier, au petit matin, où Dame Cartéa propose aux trois sœurs trois façons différentes d'aider Nilo à retrouver son souvenir.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le lendemain matin, Dame Cartéa retrouva les trois sœurs à la bifurcation, sa carte vivante déroulée sur un rocher plat, prête à les conseiller." }
       - { who: cartea, text: "Je... je crois que je suis déjà passé par ici. Il y a très longtemps. Voilà ce que Nilo nous a confié. Comment voulez-vous l'aider, maintenant, à y voir plus clair ?" }
@@ -186,6 +188,7 @@ days:
   - n: 3
     title: Les premiers indices
     decor: Le sentier au-delà de la bifurcation, où de petits indices familiers (une pierre taillée, une vieille marque gravée) commencent à apparaître sous les pas du groupe.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le troisième jour, en avançant prudemment au-delà de la bifurcation, de petits indices familiers commencèrent à apparaître : une pierre taillée, une vieille marque gravée sur un tronc." }
       - { who: nilo, text: "Cette pierre... je crois que je l'ai déjà vue. Il y avait quelqu'un, ici, avec moi, il y a très longtemps." }
@@ -254,6 +257,7 @@ days:
   - n: 4
     title: Le souvenir complet
     decor: Une petite clairière au bord du sentier, où Nilo, enfin, retrouve la totalité de son vieux souvenir, sous le regard attentif des trois sœurs et de Dame Cartéa.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le quatrième jour, en atteignant une petite clairière au bord du sentier, Nilo s'arrêta de nouveau, mais cette fois, son regard s'éclaira d'un coup, comme traversé par une évidence." }
       - { who: nilo, text: "Je me souviens, maintenant ! J'étais tout jeune, à peine plus grand qu'un renardeau, et un vieux voyageur, ici même, m'avait offert un morceau de pain, alors que j'avais très faim." }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: Un hommage au vieux voyageur
     decor: La petite clairière, baignée par la lumière du matin, où Dame Cartéa et les trois sœurs préparent, avec Nilo, un petit hommage au voyageur oublié.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la petite clairière baignée par la lumière du matin, Dame Cartéa et les trois sœurs se préparèrent à rendre, avec Nilo, un petit hommage au voyageur oublié." }
       - { who: nilo, text: "Je... je crois que je suis déjà passé par ici. Il y a très longtemps. Et maintenant, je sais enfin pourquoi ce souvenir comptait tant pour moi." }

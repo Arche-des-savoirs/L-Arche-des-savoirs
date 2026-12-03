@@ -49,6 +49,7 @@ days:
   - n: 1
     title: La tour qui touche le ciel
     decor: Une haute tour de pierre isolée, dressée au sommet d'une crête rocheuse, dont le dernier étage est entièrement ouvert sur le ciel nocturne.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Après la traversée du gouffre, le sentier grimpa longuement jusqu'à une haute tour de pierre, isolée, dressée au sommet d'une crête rocheuse battue par les vents." }
       - { who: narrateur, text: "Au dernier étage, entièrement ouvert sur le ciel, une femme âgée aux cheveux argentés observait les étoiles à travers une lunette de cuivre patiné." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Les noms des étoiles
     decor: Le sommet de la tour, à la tombée de la nuit, où Véra commence à enseigner aux trois sœurs les noms de quelques étoiles particulièrement brillantes.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le lendemain soir, Véra rassembla les trois sœurs au sommet de la tour, et commença à leur enseigner les noms de quelques étoiles particulièrement brillantes." }
       - { who: vera, text: "Regardez bien celle-ci, tout en haut : on l'appelle depuis toujours l'Étoile du Berger. Elle apparaît souvent la première, au crépuscule." }
@@ -188,6 +190,7 @@ days:
   - n: 3
     title: Les légendes du ciel
     decor: Le sommet de la tour, où Véra raconte aux trois sœurs quelques légendes anciennes attachées aux constellations qu'elles ont déjà apprises.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième soir, avant même de reprendre la leçon, Véra proposa aux trois sœurs d'écouter quelques légendes anciennes attachées aux étoiles déjà apprises." }
       - { who: vera, text: "L'Étoile du Berger, dit-on, veillait autrefois sur un berger solitaire, perdu dans la montagne, pour l'aider à retrouver son chemin chaque nuit." }
@@ -257,6 +260,7 @@ days:
   - n: 4
     title: Choisir sa façon d'apprendre
     decor: Le sommet de la tour, dans la fraîcheur du soir qui tombe, où Véra attend la décision des trois sœurs quant à la suite de leur apprentissage.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième soir, Véra retrouva les trois sœurs au sommet de la tour, sa carte du ciel usée déjà déroulée sur la petite table de pierre." }
       - { who: vera, text: "Pour continuer votre route de nuit, il vous faudra apprendre à lire le ciel. Voulez-vous que je vous enseigne les grandes constellations, que je vous raconte leurs légendes, ou préférez-vous observer vous-mêmes, en silence ? »" }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: La dernière nuit sous les étoiles
     decor: Le sommet de la tour, sous un ciel exceptionnellement clair, où les trois sœurs vivent leur dernière soirée d'apprentissage auprès de Véra avant de reprendre la route.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième soir, sous un ciel exceptionnellement clair, les trois sœurs retrouvèrent Véra pour leur dernière soirée d'apprentissage, selon la décision prise la veille." }
       - { who: vera, text: "Pour continuer votre route de nuit, il vous faudra apprendre à lire le ciel. Voulez-vous que je vous enseigne les grandes constellations, que je vous raconte leurs légendes, ou préférez-vous observer vous-mêmes, en silence ? »" }

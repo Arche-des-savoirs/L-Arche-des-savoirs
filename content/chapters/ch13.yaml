@@ -59,6 +59,7 @@ days:
   - n: 1
     title: Le Marché aux Mille Lanternes
     decor: Un dédale de pontons de bois reliés entre eux, couverts de centaines de lanternes de papier aux couleurs vives, des étals croulant sous les épices, les bijoux et les instruments anciens, la musique et les rires des marchands résonnant au-dessus de l'eau calme.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Après la rive silencieuse où le Passeur les avait laissées, L'Arche avança encore un peu dans la nuit — et déboucha soudain sur un spectacle que personne n'attendait : un marché tout entier construit sur l'eau, des centaines de lanternes de papier accrochées d'un ponton à l'autre, jetant sur les vagues une lumière rose et dorée." }
       - { who: narrateur, text: "Le silence et la brume du détroit semblaient appartenir à un autre monde : ici, on criait, on marchandait, on riait, et une odeur d'épices et de fruits mûrs flottait au-dessus de l'eau comme une promesse." }
@@ -132,6 +133,7 @@ days:
   - n: 2
     title: Le Peseur de Brume
     decor: Un coin tranquille du marché, à l'écart des étals bruyants, où flotte un petit nuage de brume argentée muni d'une minuscule balance dorée suspendue en son centre, entouré de bibelots en attente d'être évalués.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain soir, le marchand les conduisit à l'écart des étals bruyants, jusqu'à un coin tranquille du ponton où flottait, immobile, un petit nuage de brume argentée, muni en son centre d'une minuscule balance dorée." }
       - { who: marchand, text: "Voici le Peseur. Il ne parle pas beaucoup, mais il ne se trompe jamais sur ce qui a vraiment de la valeur." }
@@ -204,6 +206,7 @@ days:
   - n: 3
     title: Le Juste Prix
     decor: L'étal du marchand, enfin ouvert tout entier, un tissu violet déployé sur lequel reposent trois objets soigneusement alignés — une boussole dorée, une carte à moitié déchirée, une lanterne dont la flamme ne s'éteint jamais — le Peseur flottant juste à côté.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième soir, le marchand les attendait devant un étal qu'il n'avait encore jamais ouvert devant elles, où reposaient trois objets soigneusement alignés sur un tissu violet : une boussole dorée, une carte à moitié déchirée, et une lanterne dont la flamme, disait-on, ne s'éteignait jamais." }
       - { who: marchand, text: "Voici ce que je garde pour les voyageuses qui partent vraiment vers les montagnes. Une seule pièce vous sera utile. Mais je ne les vends jamais contre de simples pièces de monnaie." }
@@ -275,6 +278,7 @@ days:
   - n: 4
     title: Les Comptes de la Nuit
     decor: Le marché qui se vide peu à peu, le marchand assis sur une caisse à compter ses gains de la soirée à la lueur vacillante des lanternes, le Peseur flottant tranquillement à ses côtés.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième soir, alors que les derniers clients repartaient vers leurs barques, le marchand s'assit enfin, comptant ses gains de la soirée à la lueur vacillante des lanternes, le Peseur flottant tranquillement à ses côtés." }
       - { who: marchand, text: "Ce marché existe depuis plus longtemps que moi, et que mon père avant moi. Des générations de marchands se sont installées ici, exactement au seuil des montagnes, pour que personne ne parte jamais les mains vides vers les sommets." }
@@ -347,6 +351,7 @@ days:
   - n: 5
     title: Le Chant du Marché
     decor: Le marché à son apogée, juste avant l'aube, dernière vague de clients avant le lever du jour ; le marchand et le Peseur attendent, immobiles, devant l'étal aux trois objets.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, à l'heure où le marché amorçait sa dernière vague de clients avant l'aube, le marchand les attendait devant son étal, les trois objets alignés sur le tissu violet, le Peseur flottant juste au-dessus, parfaitement immobile." }
       - { who: marchand, text: "Voici donc le moment. Dites-moi ce que vous choisissez de m'offrir, et je vous confierai, en échange, celui des trois objets qui vous sera le plus utile dans les montagnes." }

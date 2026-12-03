@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Un village accroché à la falaise
     decor: Un village de bois et de pierre, accroché à flanc de falaise, relié par un réseau de passerelles suspendues, où la vie semble s'organiser tout en hauteur, au-dessus du vide.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "En quittant le plateau de la Reine de Brume, le chemin redescendit en serpentant jusqu'à un village de bois et de pierre, accroché tout entier à flanc de falaise." }
       - { who: narrateur, text: "Des passerelles suspendues reliaient les maisons entre elles, et des habitants allaient et venaient, sans la moindre hésitation, au-dessus du vide." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Participer à la vie du village
     decor: Les abords du village au petit matin, où les habitants s'activent déjà, chacun occupé à une tâche différente, dans une ambiance tranquille et organisée.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le lendemain matin, les trois sœurs retrouvèrent l'Habitant sur la place centrale du village, déjà animée par les activités du matin." }
       - { who: habitant, text: "Vous pouvez nous aider comme bon vous semble, petites voyageuses. Que voulez-vous faire ?" }
@@ -186,6 +188,7 @@ days:
   - n: 3
     title: Le belvédère caché
     decor: Un petit belvédère de bois, dissimulé derrière les maisons du village, offrant une vue imprenable sur toute la vallée et les montagnes environnantes.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le troisième jour, l'Habitant conduisit les trois sœurs vers un petit belvédère de bois, dissimulé derrière les maisons, que peu de visiteurs connaissaient." }
       - { who: habitant, text: "Voici le secret du village, petites voyageuses. On vient ici quand on a besoin de voir plus loin que ses propres soucis." }
@@ -255,6 +258,7 @@ days:
   - n: 4
     title: Le dernier jour au village
     decor: Le village suspendu, dans la lumière douce du matin, où les habitants se rassemblent pour un dernier moment de partage avec les trois sœurs avant leur départ.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le quatrième jour, tout le village sembla se rassembler sur la place centrale, pour saluer, une dernière fois, les trois sœurs avant leur départ vers les sommets." }
       - { who: habitant, text: "On ne reçoit pas souvent des voyageuses aussi curieuses et aussi généreuses de leur temps. Le village voulait vous remercier, à sa façon." }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: Le départ du village
     decor: Les abords du village au petit matin, où tous les habitants se sont rassemblés pour accompagner les trois sœurs jusqu'au premier tournant du chemin, avant leur départ définitif.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le cinquième jour, tout le village s'était rassemblé dès l'aube pour accompagner les trois sœurs jusqu'au premier tournant du chemin, avant leur départ définitif vers les sommets." }
       - { who: habitant, text: "Vous pouvez nous aider comme bon vous semble, petites voyageuses. Que voulez-vous faire, pour cette toute dernière matinée parmi nous ?" }

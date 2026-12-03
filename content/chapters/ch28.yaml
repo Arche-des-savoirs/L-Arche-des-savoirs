@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Un escalier inachevé
     decor: Un chantier à flanc de montagne, où un escalier de pierre, à moitié taillé, s'arrête brutalement au milieu d'une paroi rocheuse abrupte.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le sentier, après la serre de Dame Alambic, déboucha sur un chantier à flanc de montagne, où un escalier de pierre, à moitié taillé, s'arrêtait brutalement au milieu d'une paroi rocheuse abrupte." }
       - { who: narrateur, text: "Une femme en tablier de travail, un grand plan déroulé sous le bras, observait la paroi avec une concentration qui ne semblait jamais se relâcher." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Les deux formes de marches
     decor: Le chantier, au petit matin, où l'architecte explique aux trois sœurs la différence entre des marches larges et régulières, et des marches étroites et rapides à poser.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le lendemain matin, l'architecte entreprit d'expliquer aux trois sœurs la différence entre les deux formes de marches possibles pour achever l'escalier." }
       - { who: architecte, text: "Regardez cette marche-ci, large et régulière : elle offre un appui sûr, même par temps de pluie, mais elle demande deux fois plus de temps à tailler." }
@@ -188,6 +190,7 @@ days:
   - n: 3
     title: L'histoire d'un escalier effondré
     decor: Le chantier, où l'architecte raconte aux trois sœurs l'histoire d'un ancien escalier, construit trop vite, qui s'est effondré il y a bien des années.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, tandis que la lumière du matin baignait le chantier, l'architecte raconta aux trois sœurs l'histoire d'un ancien escalier, construit trop vite, qui s'était effondré il y a bien des années." }
       - { who: architecte, text: "On l'avait taillé à la hâte, avec des marches trop étroites et mal ajustées. Un jour de forte pluie, plusieurs d'entre elles ont cédé sous le poids des voyageurs." }
@@ -257,6 +260,7 @@ days:
   - n: 4
     title: Se décider ensemble
     decor: Le chantier, dans la lumière grise du petit matin, où les trois sœurs retrouvent l'architecte pour lui annoncer, enfin, leur décision.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent l'architecte sur le chantier, dans la lumière grise du petit matin, prêtes à lui annoncer leur décision." }
       - { who: architecte, text: "Pour que cet escalier mène sans encombre jusqu'aux hauteurs, il me faut choisir sa forme : des marches larges et sûres, ou des marches étroites et rapides à poser. Qu'en pensez-vous ? »" }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: Les dernières marches
     decor: Le chantier, dans la lumière du matin, où l'architecte et les trois sœurs s'apprêtent enfin à tailler les dernières marches de l'escalier, selon la décision prise la veille.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la lumière du matin, l'architecte et les trois sœurs s'apprêtèrent enfin à tailler les dernières marches de l'escalier, selon la décision prise la veille." }
       - { who: architecte, text: "Pour que cet escalier mène sans encombre jusqu'aux hauteurs, il me faut choisir sa forme : des marches larges et sûres, ou des marches étroites et rapides à poser. Qu'en pensez-vous ? »" }

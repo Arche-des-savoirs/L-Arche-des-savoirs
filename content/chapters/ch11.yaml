@@ -51,6 +51,7 @@ days:
   - n: 1
     title: Les Jardins Muets
     decor: Les terrasses de l'Aube — un escalier de jardins suspendus taillés dans de vieilles ruines, où des cascades tombent en silence entre des rangées de fleurs fermées.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Il était une fois une terre si récemment nommée qu'elle semblait encore retenir son souffle. L'Arche se posa en douceur au pied de terrasses de pierre ancienne, sculptées à flanc de colline, où des cascades glissaient sans un bruit entre des rangées de fleurs blanches, toutes closes." }
       - { who: narrateur, text: "Nilo bondit le premier sur la première terrasse, un arrosoir doré trouvé près de la coque de l'Arche, serré contre lui, bien décidé à être utile avant même d'avoir compris à quoi." }
@@ -126,6 +127,7 @@ days:
   - n: 2
     title: L'Écho Endormi
     decor: Le cercle rituel de la terrasse haute, où une légère brume dorée s'élève doucement du sol à mesure que le jour avance.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le lendemain, les trois sœurs retournèrent directement au cercle rituel, bien avant le réveil des cascades. Une fine brume dorée s'en élevait déjà, comme une respiration patiente qui attendait leur retour." }
       - { who: narrateur, text: "Nilo, qui n'avait pas tenu en place de la nuit, avait déjà arrosé trois terrasses entières avant le petit-déjeuner — sans grand résultat, sinon des bottes trempées et un renard extrêmement fier de lui." }
@@ -197,6 +199,7 @@ days:
   - n: 3
     title: Les Pétales Qui Comptent
     decor: Les terrasses intermédiaires, où quelques fleurs commencent timidement à s'entrouvrir, une par une, dans un ordre que personne ne comprend encore.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le troisième matin, les trois sœurs découvrirent que plusieurs fleurs, sur plusieurs terrasses différentes, s'étaient entrouvertes pendant la nuit — mais pas n'importe lesquelles, et pas n'importe où. Un motif semblait s'en dégager, sans qu'on sache encore lequel." }
       - { who: narrateur, text: "Maelle sortit aussitôt son carnet et commença à noter, terrasse par terrasse, le nombre exact de fleurs ouvertes : deux sur la première, trois sur la seconde, cinq sur la troisième — des nombres qui semblaient suivre une logique précise." }
@@ -268,6 +271,7 @@ days:
   - n: 4
     title: La Voix Qui Se Souvient
     decor: Le centre du jardin, où toutes les terrasses convergent vers un petit bassin rond, bordé de fleurs presque toutes ouvertes à présent.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le quatrième matin, les trois sœurs trouvèrent le chemin des terrasses entièrement fleuri, jusqu'à un petit bassin rond niché au cœur du jardin, dont l'eau, parfaitement calme, reflétait le ciel sans une seule ride." }
       - { who: narrateur, text: "Au-dessus du bassin, la brume dorée se rassembla lentement, se fit plus dense, presque une silhouette — pas tout à fait un corps, mais plus seulement une voix non plus. Albin se montrait, autant qu'il le pouvait encore, pour la première fois." }
@@ -339,6 +343,7 @@ days:
   - n: 5
     title: Le Chant du Jardin
     decor: Le jardin tout entier, désormais couvert de fleurs ouvertes, les cascades murmurant doucement, le cercle rituel baigné de lumière dorée.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le cinquième jour, le jardin de l'Aube n'avait plus rien d'un lieu endormi : chaque terrasse débordait de fleurs ouvertes, les cascades chantaient de nouveau leur chute, et la brume dorée, au centre, avait presque entièrement pris la forme d'une silhouette patiente." }
       - { who: albin, text: "Vous avez tenu votre promesse, jour après jour. Il ne reste qu'une dernière chose à accomplir avant que je retrouve entièrement ma voix : montrez-moi, une dernière fois, ce que cette semaine vous a vraiment appris." }

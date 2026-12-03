@@ -50,6 +50,7 @@ days:
   - n: 1
     title: Une bibliothèque sans fin
     decor: Une immense bibliothèque aux rayonnages s'élevant à perte de vue, éclairée par des lanternes suspendues, où des escaliers mobiles permettent d'atteindre les étagères les plus hautes.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le chemin, après le village suspendu, déboucha sur une porte de pierre gravée, qui s'ouvrit sur une immense bibliothèque aux rayonnages s'élevant à perte de vue." }
       - { who: narrateur, text: "Des escaliers mobiles glissaient le long des étagères, et des lanternes flottaient doucement entre les rayons, éclairant des milliers, voire des millions de livres." }
@@ -120,6 +121,7 @@ days:
   - n: 2
     title: Le livre qui les attendait
     decor: Une petite salle ronde, derrière la porte gardée, où un unique livre relié de cuir sombre repose sur un pupitre, au centre de la pièce, baigné dans une lumière douce.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le lendemain, le Scribe ouvrit enfin la porte gardée, révélant une petite salle ronde où un unique livre reposait sur un pupitre, baigné dans une lumière douce." }
       - { who: scribe, text: "Voici le livre que je voulais vous montrer. Il s'intitule « Ce qui lie les voyageurs à Orvane », et il se complète à chaque génération." }
@@ -189,6 +191,7 @@ days:
   - n: 3
     title: Les pages d'avant
     decor: La petite salle ronde, où le Scribe feuillette avec précaution quelques-unes des plus anciennes pages du livre, montrant aux trois sœurs ce que d'autres voyageurs y ont écrit.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, le Scribe feuilleta avec précaution quelques-unes des plus anciennes pages du livre, pour montrer aux trois sœurs ce que d'autres voyageurs y avaient écrit, bien avant elles." }
       - { who: scribe, text: "Regardez celle-ci : un voyageur, il y a bien longtemps, a simplement écrit qu'Orvane lui avait appris la patience. Rien de plus, rien de moins." }
@@ -258,6 +261,7 @@ days:
   - n: 4
     title: Choisir ses mots
     decor: La petite salle ronde, où les trois sœurs, installées autour du pupitre, discutent longuement de ce qu'elles souhaitent véritablement inscrire dans le livre.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs s'installèrent autour du pupitre, encore vide de leur propre page, pour discuter longuement de ce qu'elles souhaitaient véritablement y inscrire." }
       - { who: axelle, text: "Moi, je pense qu'on devrait promettre de revenir. Comme une vraie promesse, gravée pour toujours." }
@@ -327,6 +331,7 @@ days:
   - n: 5
     title: La page qui leur appartient
     decor: La petite salle ronde, baignée par la lumière douce du matin, où le livre repose ouvert sur le pupitre, sur une page toute blanche attendant d'être écrite.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième jour, le Scribe les attendait déjà devant le pupitre, où le livre reposait ouvert sur une page toute blanche, attendant d'être écrite." }
       - { who: scribe, text: "Ce livre se complète à chaque génération. Aujourd'hui, c'est à vous d'écrire la page qui vous concerne. Que voulez-vous y inscrire ?" }

@@ -50,6 +50,7 @@ days:
   - n: 1
     title: L'arrivée à l'Arche
     decor: Le pont d'un navire-bibliothèque sur une mer de brume. Du sable gris recouvre une partie des étagères.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Écoutez. Il existe, quelque part entre le jour et le rêve, une mer que personne ne trouve sur les cartes : la Mer des Jours. Sur cette mer navigue un navire immense, plus haut qu'une cathédrale, dont les coques et les tours sont faites d'étagères. C'est l'Arche des Savoirs. Elle porte tous les livres du monde, et dans chaque livre dort un souvenir." }
       - { who: narrateur, text: "Ce soir-là, dans trois maisons, trois livres se sont allumés en même temps. Un livre doré, comme le soleil qui se lève. Un livre blanc, comme le plein midi. Un livre rose, comme le ciel du soir. Leurs pages se sont envolées en tourbillon, tels des oiseaux de lumière, et elles ont emporté trois sœurs à travers la nuit." }
@@ -150,6 +151,7 @@ days:
   - n: 2
     title: La Salle des Signes
     decor: Une salle ronde aux murs couverts de lettres et de nombres, des chiffres recouverts de sable gris.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le matin se lève sur la Mer des Jours. Les voiles de l'Arche se gonflent d'un vent doux qui sent l'encre fraîche, et les mouettes de papier tournent autour des mâts." }
       - { who: narrateur, text: "Thessaly guide les trois sœurs dans un escalier en colimaçon qui descend, descend, jusqu'à une porte ronde couverte de chiffres. Derrière elle s'ouvre la Salle des Signes." }
@@ -223,6 +225,7 @@ days:
   - n: 3
     title: La Salle des Chemins
     decor: Une rotonde dont le sol est un grand planisphère aux couleurs délavées.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, l'Arche entre dans un banc de brume si épais que les lanternes des mâts ne sont plus que des points pâles. On n'entend plus que le clapotis de l'eau, et le grincement du bois." }
       - { who: narrateur, text: "Thessaly ouvre une porte de cuivre. Derrière, une immense rotonde : son sol est une carte du monde, peinte il y a mille ans. Mais les couleurs ont pâli, et les chemins qui reliaient les villes se sont effacés, comme des traces de pas dans la neige." }
@@ -301,6 +304,7 @@ days:
   - n: 4
     title: La Salle des Âges
     decor: Un couloir en spirale ; chaque tour descend d'une époque.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième jour, Thessaly conduit les apprenties vers le cœur le plus ancien de l'Arche. Ici, les couloirs sont si vieux que le bois est devenu pierre, et la pierre est devenue presque transparente." }
       - { who: narrateur, text: "Devant elles s'ouvre un couloir en spirale qui descend dans le noir. À chaque tour, l'air change : il sent d'abord le papier, puis le parchemin, puis l'argile des tablettes, puis la fumée des premiers feux." }
@@ -387,6 +391,7 @@ days:
   - n: 5
     title: Le Concert de la Porte
     decor: Devant la Porte des Trois Lueurs, trois cordes tendues attendent les trois clés.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième jour, toute l'Arche retient son souffle. Les livres se taisent sur les étagères, les voiles ne claquent plus, et même la mer semble écouter." }
       - { who: narrateur, text: "Au bout d'un long couloir de colonnes se dresse la Porte des Trois Lueurs. Elle est haute comme trois arbres, sculptée de lianes et de constellations. En son centre, trois serrures attendent : une dorée, une blanche, une rose." }

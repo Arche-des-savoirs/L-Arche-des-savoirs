@@ -7,6 +7,7 @@
 
 - id: F1
   title: La Lumière Partagée
+  ambiance: vent
   opening:
     - { who: narrateur, text: "Le Veilleur s'écarte en silence. Devant les trois sœurs, Orvane se redresse de toute sa hauteur, et sa lumière argentée s'embrase d'un coup, intense, chaude, comme un second soleil au sommet de la montagne. Le vent lui-même semble retenir son souffle." }
     - { who: veilleur, text: "Regardez bien, petites voyageuses. Je n'ai pas vu une telle lumière depuis l'origine de mon service." }
@@ -24,6 +25,7 @@
 
 - id: F2
   title: Le Sursaut du Courage
+  ambiance: vent
   opening:
     - { who: narrateur, text: "Orvane se redresse, lentement, péniblement, sur ses pattes de lumière. Sa clarté reprend, ferme mais sans éclat de fête : une force tranquille plutôt qu'un embrasement. Le Veilleur observe la scène, les bras croisés, un sourire plus grave que joyeux." }
     - { who: veilleur, text: "Vous n'avez pas eu besoin de grand monde pour accomplir cela, petites voyageuses. Vous avez eu besoin de vous-mêmes, et cela a suffi." }
@@ -38,6 +40,7 @@
 
 - id: F3
   title: La Mémoire Gardienne
+  ambiance: vent
   opening:
     - { who: narrateur, text: "La lumière d'Orvane se stabilise, non pas dans l'éclat, mais dans la constance — comme une flamme de veilleuse qui ne vacillera plus. Le Veilleur se tourne alors vers une étagère de pierre, au fond de l'espace derrière l'arche, où repose un livre resté fermé depuis des temps immémoriaux." }
     - { who: veilleur, text: "Ce que vous avez le mieux nourri chez Orvane, petites voyageuses, ce n'est ni la foule des alliances, ni le seul courage brut. C'est la mémoire : celle de chaque nom, chaque visage, chaque leçon apprise en chemin." }
@@ -53,6 +56,7 @@
 
 - id: F4
   title: Le Fil Ténu
+  ambiance: vent
   opening:
     - { who: narrateur, text: "Orvane se redresse, mais sa lumière reste tremblante, fragile — ni éteinte, ni pleinement rayonnante. Une lueur de sursis plutôt qu'un embrasement. Le Veilleur pose une main sur l'épaule de la plus proche des trois sœurs, sans chercher à enjoliver la vérité." }
     - { who: veilleur, text: "Les liens que vous avez tissés l'ont empêché de s'éteindre, petites voyageuses. Mais un lien, seul, ne suffit jamais à tout guérir d'un coup. Il faudra du temps. Peut-être beaucoup de temps." }
@@ -67,6 +71,7 @@
 
 - id: F5
   title: Le Carrefour Regretté
+  ambiance: vent
   opening:
     - { who: narrateur, text: "La lumière d'Orvane vacille au bord de l'extinction, réduite à un filet argenté à peine perceptible. Le Veilleur ne gronde pas, ne juge pas. Il s'agenouille simplement devant les trois sœurs, le visage grave mais sans reproche." }
     - { who: veilleur, text: "Le courage seul, ou la mémoire seule, sans assez de liens tissés en chemin, n'a pas suffi à le retenir pleinement, petites voyageuses. Mais ceci n'est pas un échec que l'on punit. Ce n'est qu'un constat, et un constat se répare." }

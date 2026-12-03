@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Le carrefour
     decor: Un carrefour de quatre routes noyées de brume. Les panneaux de bois ont perdu leurs mots.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Il était une fois trois apprenties qui marchaient vers l'est, sans leur maîtresse. Derrière elles, la Ville de Brume chantait encore les noms retrouvés. Devant elles, la route s'enfonçait dans un pays blanc, si blanc qu'on ne voyait plus où finissait la terre et où commençait le ciel." }
       - { who: narrateur, text: "Axelle portait la canne de Thessaly, serrée contre son cœur. Sur le pommeau d'argent, la petite lumière battait toujours, doucement, comme un cœur qui dort. Et de temps en temps, la canne frémissait, et pointait vers l'est." }
@@ -127,6 +128,7 @@ days:
   - n: 2
     title: Le gué
     decor: Une rivière grise et large. Des pierres plates affleurent. Sur la rive, une barque attend, et un vieux barreur regarde l'eau sans la voir.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le deuxième jour, la route descendit vers une rivière large et grise, qui coulait sans bruit vers la mer des Jours. L'eau était si lente qu'on aurait dit qu'elle hésitait. Au milieu, des pierres plates affleuraient, comme les marches d'un escalier couché." }
       - { who: narrateur, text: "Sur la berge attendait une barque peinte en bleu, avec une lanterne éteinte à la proue. Et dans la barque, un vieil homme tenait sa rame à deux mains, immobile, le regard perdu dans la brume." }
@@ -205,6 +207,7 @@ days:
   - n: 3
     title: Le pont de pierre
     decor: Un grand pont de pierre à sept arches au-dessus d'un ravin. Sur chaque arche, une inscription à demi effacée et un cadran de pierre.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, la route grimpa dans les collines et s'arrêta net au bord d'un ravin. Tout au fond, on entendait un torrent rugir dans le brouillard. Et au-dessus du vide, un pont de pierre immense enjambait le ravin sur sept arches, comme un dragon endormi." }
       - { who: narrateur, text: "Sur chaque arche, il y avait une inscription et un cadran de pierre. Mais quand Axelle posa le pied sur la première dalle, le pont gronda. Une voix de pierre, lente et grave, monta des profondeurs." }
@@ -284,6 +287,7 @@ days:
   - n: 4
     title: La colline des signaux
     decor: Le sommet d'une colline couronné de tours de feu. Les feux s'allument et s'éteignent, en un langage oublié.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le quatrième jour, les apprenties gravirent la colline des signaux. Tout en haut se dressaient douze tours de pierre, disposées en cercle comme les heures d'une horloge. Sur chaque tour brûlait un grand feu." }
       - { who: narrateur, text: "Mais les feux s'allumaient et s'éteignaient n'importe comment, sans ordre, comme des lucioles affolées. Autrefois, ces feux parlaient : ils envoyaient des messages d'une colline à l'autre, d'un bout du monde jusqu'à l'autre bout. Aujourd'hui, ils bégayaient." }
@@ -363,6 +367,7 @@ days:
   - n: 5
     title: Le Concert de la Route
     decor: Le rivage de la mer des Jours, à l'aube. La barque bleue du Passeur flotte près du ponton. La Guitare de l'Arche est posée sur le sable.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le cinquième jour, à l'aube, les apprenties descendirent sur le rivage de la mer des Jours. Le sable était gris, l'eau était d'argent, et chaque vague qui venait mourir à leurs pieds portait une petite lueur, comme une journée qui disait au revoir." }
       - { who: narrateur, text: "Le Passeur les attendait près de sa barque bleue. Il avait mis son plus beau manteau, celui avec les boutons de cuivre. Mais ses yeux cherchaient toujours l'autre rive, sans la trouver." }
