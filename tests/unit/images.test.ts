@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { IMAGE_FILES, PORTRAIT_PEOPLE, acteImage, chapterImage } from '../../src/content/images';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
+import imageManifest from '../../src/content/imageManifest.json';
 
 describe('illustrations des chapitres', () => {
   it('les 31 images existent en WebP, chacune sous 500 Ko', () => {
@@ -31,6 +32,24 @@ describe('illustrations bonus (portraits, fins, carte — 02/12)', () => {
       const path = `public/images/fins/${fin.id}.webp`;
       expect(existsSync(path), path).toBe(true);
       expect(statSync(path).size).toBeLessThan(500_000);
+    }
+  });
+  it('chaque réplique des 5 fins a sa propre illustration (pas de repli sur epilogue.webp), sous 500 Ko', () => {
+    const manifest: Record<string, string> = imageManifest;
+    for (const fin of FINS) {
+      for (const [part, lines] of [
+        ['opening', fin.opening],
+        ['closing', fin.closing]
+      ] as const) {
+        lines.forEach((_, i) => {
+          const key = `fin${fin.id}\u0000${part}\u0000${i}`;
+          const hash = manifest[key];
+          expect(hash, `clé manquante : ${key}`).toBeTruthy();
+          const path = `public/images/lignes/${hash}.webp`;
+          expect(existsSync(path), path).toBe(true);
+          expect(statSync(path).size).toBeLessThan(500_000);
+        });
+      }
     }
   });
   it('la carte du voyage existe en WebP, sous 500 Ko', () => {

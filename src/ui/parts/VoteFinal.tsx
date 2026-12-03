@@ -1,10 +1,11 @@
 // Vote final (jour 6 du chapitre 30) : les portes ouvertes par openDoors(), même mécanique
 // que le Conseil de la Lanterne (vote secret, palabre si désaccord, second vote, Décideuse).
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { resolveVote, type Ballot } from '../../engine/vote';
 import type { Ending } from '../../engine/types';
 import { NAMES } from '../../engine/profile';
 import { finOf } from '../../content/fins';
+import { playSting } from '../../platform/audio';
 import { dispatch, save } from '../store';
 import { Card, Handover } from './Common';
 
@@ -20,6 +21,12 @@ export function VoteFinal({ doors, onDone }: { doors: Ending[]; onDone: () => vo
 
   const ballot = round === 1 ? first : second;
   const setBallot = round === 1 ? setFirst : setSecond;
+
+  // Sting (accord synthétisé) au moment où le verdict du vote final tombe : donne du poids à
+  // l'instant, sans dépendre d'un fichier audio (voir platform/audio.ts).
+  useEffect(() => {
+    if (phase === 'fait') playSting();
+  }, [phase]);
 
   const finishRound = (b: Ballot<Ending>) => {
     const out = round === 1 ? resolveVote({ first: b, decider: session.decider }) : resolveVote({ first: first as Ballot<Ending>, second: b, decider: session.decider });

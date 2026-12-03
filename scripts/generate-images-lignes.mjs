@@ -11,7 +11,10 @@
 // (voir generateReferencePortraits ci-dessous), elle est aussi fournie en entrée.
 //
 // Usage : node scripts/generate-images-lignes.mjs --chapitre 1 [--force]
-// (Pilote volontairement limité à un chapitre à la fois tant que le rendu n'est pas validé.)
+//      ou node scripts/generate-images-lignes.mjs --fin F1 [--force]   (une seule fin)
+//      ou node scripts/generate-images-lignes.mjs --fin all [--force] (les 5 fins)
+// (Pilote volontairement limité à un chapitre — ou une fin — à la fois tant que le rendu n'est
+// pas validé.)
 
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -37,6 +40,10 @@ const CHAPITRE_ARG = (() => {
   const i = process.argv.indexOf('--chapitre');
   return i >= 0 ? Number(process.argv[i + 1]) : undefined;
 })();
+const FIN_ARG = (() => {
+  const i = process.argv.indexOf('--fin');
+  return i >= 0 ? process.argv[i + 1] : undefined;
+})(); // 'F1'..'F5', ou 'all' pour les 5 d'affilée
 
 // Style global, répété à chaque appel pour ancrer le rendu sur celui des 31 illustrations de
 // chapitre déjà produites par Hasina (voir public/images/chapitres/*.webp) : dessin numérique
@@ -164,10 +171,12 @@ function hashOf(key, text) {
  * Quand la réplique a un destinataire (`to` dans le YAML, ou déduit du voisinage immédiat dans le
  * même échange), les deux personnages sont décrits et mis en avant ensemble — demande de Hasina du
  * 22/11 : quand un personnage parle à un autre, l'accent doit être mis sur les deux. */
-function buildPrompt(l, chapterTitle, hash) {
+function buildPrompt(l, chapterTitle, hash, finNote) {
   const { who, text, dayTitle, interlocutor } = l;
   const fiche = PERSONNAGES[who];
-  const contexte = `Chapitre « ${chapterTitle} », scène : « ${dayTitle} ».`;
+  const contexte = finNote
+    ? `Épilogue « ${dayTitle} », scène finale de toute l'aventure (chapitre 30 déjà terminé). ${finNote}`
+    : `Chapitre « ${chapterTitle} », scène : « ${dayTitle} ».`;
   const cadrage = compositionFor(hash);
   const avant = noteDeScene(l);
   if (SANS_PERSONNAGE.has(who) || !fiche) {
@@ -239,6 +248,55 @@ const SCENE_NOTES = {
     }
   }
 };
+
+/** Degré et nature de la lumière d'Orvane à décrire pour chaque fin (voir content/fins.yaml) :
+ * Orvane n'a pas de fiche dans PERSONNAGES (il ne parle jamais, who: n'est jamais 'orvane') —
+ * c'est une créature de lumière pure, jamais un simple animal réaliste, dont l'intensité EXACTE
+ * change avec chaque fin ; la décrire précisément ici évite 5 rendus visuellement interchangeables
+ * pour 5 scènes narrativement très différentes (demande de Hasina du 03/12 : plus de « poigne »
+ * pour l'apogée du récit). */
+const FIN_LUMIERE_ORVANE = {
+  F1: "Orvane est une créature de lumière argentée pure (jamais un animal réaliste), dont l'éclat " +
+    "s'embrase ici au maximum : intense, chaud, presque aveuglant, comme un second soleil au sommet " +
+    "de la montagne — l'apogée triomphale de tout le récit.",
+  F2: "Orvane est une créature de lumière argentée pure (jamais un animal réaliste), dont l'éclat " +
+    "est ici ferme et posé, une force tranquille et digne, sans embrasement de fête.",
+  F3: "Orvane est une créature de lumière argentée pure (jamais un animal réaliste), dont l'éclat " +
+    "est ici stable et constant, comme une flamme de veilleuse qui ne vacillera plus jamais.",
+  F4: "Orvane est une créature de lumière argentée pure (jamais un animal réaliste), dont l'éclat " +
+    "est ici tremblant et fragile, ni éteint ni pleinement rayonnant — une lueur de sursis, " +
+    "incertaine.",
+  F5: "Orvane est une créature de lumière argentée pure (jamais un animal réaliste), réduite ici à " +
+    "un filet de lumière au bord de l'extinction, à peine perceptible."
+};
+
+/** Les trois sœurs ont ici leur tenue complète de fin d'aventure (jamais les vêtements modernes du
+ * tout début) : cape et lanterne (dorée/Axelle, blanche/Maelle, rose/Rafaelle), accompagnées de
+ * leur compagnon (lionceau/louveteau/fauconneau) quand il est présent dans la scène. */
+const TENUE_COMPLETE_FIN =
+  "Les trois sœurs portent ici leur tenue complète de fin d'aventure : cape et lanterne (dorée " +
+  "pour Axelle, blanche pour Maelle, rose pour Rafaelle), accompagnées de leur compagnon animal " +
+  "(lionceau, louveteau, fauconneau) quand il est présent dans la scène — jamais les vêtements " +
+  "modernes du tout début de l'histoire.";
+
+function finNoteFor(finId) {
+  return `${FIN_LUMIERE_ORVANE[finId]} ${TENUE_COMPLETE_FIN}`;
+}
+
+function manifestKeyFin(finId, part, index) {
+  return `fin${finId}\u0000${part}\u0000${index}`;
+}
+
+/** Même forme que extractLines(), pour une seule fin de content/fins.yaml (pas de notion de
+ * jour : une fin n'a qu'une ouverture et une clôture). */
+function extractLinesForFin(finEntry) {
+  const opening = withInterlocutors(finEntry.opening ?? []);
+  const closing = withInterlocutors(finEntry.closing ?? []);
+  const lines = [];
+  opening.forEach((l, i) => lines.push({ who: l.who, text: l.text, interlocutor: l.interlocutor, dayTitle: finEntry.title, part: 'opening', index: i }));
+  closing.forEach((l, i) => lines.push({ who: l.who, text: l.text, interlocutor: l.interlocutor, dayTitle: finEntry.title, part: 'closing', index: i }));
+  return lines;
+}
 
 function noteDeScene(l) {
   const conf = SCENE_NOTES[CHAPITRE_ARG];
@@ -315,41 +373,45 @@ async function callImagesEdit(apiKey, prompt, refs) {
   return Buffer.from(b64, 'base64');
 }
 
-async function main() {
-  if (!CHAPITRE_ARG) {
-    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> [--force]');
-    process.exit(1);
+const TAILLE_MAX_OCTETS = 480_000; // voir tests/unit/images.test.ts (limite à 500 Ko)
+
+/** Filet de sécurité taille (constaté le 03/12 sur les fins : des scènes très lumineuses/texturées
+ * — halo d'Orvane, reflets — compressent beaucoup moins bien en webp « low » que les scènes de
+ * chapitre habituelles, malgré un réglage API identique : jusqu'à 1,8 Mo au lieu des ~125 Ko
+ * moyens). On ne retouche l'image que si elle dépasse la limite ; en-dessous, elle part telle
+ * quelle (pleine résolution 1024×1024, comme aujourd'hui pour les chapitres). */
+async function finaliseTaille(buffer) {
+  if (buffer.length <= TAILLE_MAX_OCTETS) return buffer;
+  const { default: sharp } = await import('sharp');
+  let quality = 70;
+  let out = buffer;
+  while (out.length > TAILLE_MAX_OCTETS && quality >= 25) {
+    out = await sharp(buffer).resize(820, 820, { fit: 'inside', withoutEnlargement: true }).webp({ quality }).toBuffer();
+    quality -= 15;
   }
-  mkdirSync(LINE_IMG_DIR, { recursive: true });
-  mkdirSync(REF_IMG_DIR, { recursive: true });
-  const apiKey = DRY_RUN ? null : readApiKey();
+  return out;
+}
 
-  const file = join(CHAPTERS_DIR, `ch${String(CHAPITRE_ARG).padStart(2, '0')}.yaml`);
-  const chapter = parse(readFileSync(file, 'utf8'));
-  const lines = extractLines(chapter);
-  const chapterImg = chapterImageBuffer(CHAPITRE_ARG);
-
-  const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
+/** Boucle de génération partagée entre un chapitre et une fin : pour chaque ligne, calcule la clé
+ * (via keyFn), reprend le fichier déjà sur le disque si un run précédent l'a produit, sinon appelle
+ * l'API avec le prompt construit par promptFn. La clé n'est écrite dans le manifeste qu'une fois le
+ * fichier réellement sur le disque (généré à l'instant, ou déjà présent) — jamais en cas d'échec,
+ * pour ne jamais pointer vers une image qui n'existe pas. */
+async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
   let done = 0, skipped = 0, failed = 0;
-
-  console.log(`Chapitre ${CHAPITRE_ARG} — ${lines.length} image(s) à produire${FROM_ARG ? ` (reprise à partir de l'index ${FROM_ARG})` : ''}.`);
-
   for (let idx = 0; idx < lines.length; idx++) {
     if (idx < FROM_ARG) continue;
     const l = lines[idx];
-    const key = manifestKey(CHAPITRE_ARG, l.dayN, l.part, l.index);
+    const key = keyFn(l);
     const hash = hashOf(key, l.text);
     const outPath = join(LINE_IMG_DIR, `${hash}.webp`);
-    // La clé n'est écrite dans le manifeste qu'une fois le fichier réellement sur le disque
-    // (généré à l'instant, ou déjà présent d'un run précédent) — jamais en cas d'échec, pour ne
-    // jamais pointer vers une image qui n'existe pas.
     if (!DRY_RUN && !FORCE && existsSync(outPath)) {
       manifest[key] = hash;
       writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
       skipped++;
       continue;
     }
-    const prompt = buildPrompt(l, chapter.title, hash);
+    const prompt = promptFn(l, hash);
     if (DRY_RUN) {
       console.log(`\n--- [${l.who}${l.interlocutor ? ' → ' + l.interlocutor : ''}] ${l.dayTitle} / ${l.part}#${l.index} ---`);
       console.log(prompt);
@@ -357,7 +419,8 @@ async function main() {
     }
     try {
       const refPortrait = existsSync(referencePortraitPath(l.who)) ? readFileSync(referencePortraitPath(l.who)) : null;
-      const image = await callImagesEdit(apiKey, prompt, [chapterImg, refPortrait]);
+      const brut = await callImagesEdit(apiKey, prompt, [refImg, refPortrait]);
+      const image = await finaliseTaille(brut);
       writeFileSync(outPath, image);
       manifest[key] = hash;
       writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
@@ -369,7 +432,54 @@ async function main() {
       console.error(`  ✗ [${l.who}] ${e.message}`);
     }
   }
+  return { done, skipped, failed };
+}
 
+async function main() {
+  if (!CHAPITRE_ARG && !FIN_ARG) {
+    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> [--force]');
+    process.exit(1);
+  }
+  mkdirSync(LINE_IMG_DIR, { recursive: true });
+  mkdirSync(REF_IMG_DIR, { recursive: true });
+  const apiKey = DRY_RUN ? null : readApiKey();
+  const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
+
+  if (FIN_ARG) {
+    const allFins = parse(readFileSync(join(ROOT, 'content', 'fins.yaml'), 'utf8'));
+    const targets = FIN_ARG === 'all' ? allFins : allFins.filter((f) => f.id === FIN_ARG);
+    if (targets.length === 0) {
+      console.error(`Fin inconnue : ${FIN_ARG} (attendu : F1..F5 ou all)`);
+      process.exit(1);
+    }
+    // Ancrage de style/palette : l'illustration du chapitre 30, dont la scène finale continue
+    // directement (même sommet de montagne, même sanctuaire d'Orvane) — pas l'épilogue unique.
+    const refImg = chapterImageBuffer(30);
+    let totalDone = 0, totalSkipped = 0, totalFailed = 0;
+    for (const finEntry of targets) {
+      const lines = extractLinesForFin(finEntry);
+      console.log(`Fin ${finEntry.id} (${finEntry.title}) — ${lines.length} image(s) à produire.`);
+      const keyFn = (l) => manifestKeyFin(finEntry.id, l.part, l.index);
+      const promptFn = (l, hash) => buildPrompt(l, finEntry.title, hash, finNoteFor(finEntry.id));
+      const { done, skipped, failed } = await processLines(lines, keyFn, promptFn, refImg, apiKey, manifest);
+      totalDone += done;
+      totalSkipped += skipped;
+      totalFailed += failed;
+    }
+    writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+    console.log(`\nTerminé : ${totalDone} généré(s), ${totalSkipped} déjà présent(s), ${totalFailed} échec(s).`);
+    if (totalFailed > 0) process.exitCode = 1;
+    return;
+  }
+
+  const file = join(CHAPTERS_DIR, `ch${String(CHAPITRE_ARG).padStart(2, '0')}.yaml`);
+  const chapter = parse(readFileSync(file, 'utf8'));
+  const lines = extractLines(chapter);
+  const chapterImg = chapterImageBuffer(CHAPITRE_ARG);
+  console.log(`Chapitre ${CHAPITRE_ARG} — ${lines.length} image(s) à produire${FROM_ARG ? ` (reprise à partir de l'index ${FROM_ARG})` : ''}.`);
+  const keyFn = (l) => manifestKey(CHAPITRE_ARG, l.dayN, l.part, l.index);
+  const promptFn = (l, hash) => buildPrompt(l, chapter.title, hash);
+  const { done, skipped, failed } = await processLines(lines, keyFn, promptFn, chapterImg, apiKey, manifest);
   writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
   console.log(`\nTerminé : ${done} généré(s), ${skipped} déjà présent(s), ${failed} échec(s).`);
   if (failed > 0) process.exitCode = 1;

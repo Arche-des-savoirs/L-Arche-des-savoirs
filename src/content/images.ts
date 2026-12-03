@@ -24,6 +24,22 @@ export function lineImages(chapter: number, dayN: number | string, part: string,
   });
 }
 
+/** Image par réplique des 5 fins (voir scripts/generate-images-lignes.mjs --fin, 03/12), même
+ * manifeste que lineImages mais clé sans jour (une fin n'a qu'une ouverture et une clôture, pas
+ * plusieurs jours) : repli sur l'illustration unique de l'épilogue tant qu'une ligne précise n'a
+ * pas encore la sienne. */
+function finLineImageKey(finId: string, part: string, index: number) {
+  return `fin${finId}\u0000${part}\u0000${index}`;
+}
+
+export function finLineImages(finId: string, part: string, count: number): string[] {
+  const manifest: Record<string, string> = imageManifest;
+  return Array.from({ length: count }, (_, i) => {
+    const hash = manifest[finLineImageKey(finId, part, i)];
+    return hash ? `${base()}images/lignes/${hash}.webp` : epilogueImage();
+  });
+}
+
 /** Bustes d'avatar (générés par IA, voir docs/prompts-avatars-bustes.md), plusieurs variantes par sœur. */
 export const bustImage = (player: string, bust: number) => `${base()}images/avatars/${player}-${bust}.webp`;
 /** Portrait illustré du compagnon (généré par IA), voir COMPANION_IMAGE_READY dans profile.ts. */
