@@ -11,13 +11,17 @@ import type { Subject } from '../content/schema';
 import { emptySave, loadSave, wipeSave, writeSave, type SaveData } from '../storage/save';
 import { decide } from '../engine/parent';
 
-export type Route = 'chargement' | 'accueil' | 'diagnostic' | 'parent' | 'avatars' | 'dedicace' | 'seance' | 'a-demain' | 'bientot' | 'fin' | 'codex' | 'carte';
+export type Route = 'chargement' | 'accueil' | 'diagnostic' | 'parent' | 'prologue' | 'avatars' | 'dedicace' | 'seance' | 'a-demain' | 'bientot' | 'fin' | 'codex' | 'carte';
 export const route = signal<Route>('chargement');
 export const save = signal<SaveData>(emptySave());
 export const lastError = signal<string | null>(null);
 /** Dédicace déjà montrée dans cette session d'app (en mémoire seulement, pas sauvegardée : si
  * l'appli redémarre avant le tout premier jour, elle peut réapparaître une fois, sans gravité). */
 let dedicaceSeen = false;
+/** Prologue (récit d'« avant ») déjà montré dans cette session d'app, avant même la création des
+ * avatars — même principe que dedicaceSeen (en mémoire seulement, demande de Hasina du 03/12 :
+ * poser le contexte avant que les filles ne se sentent perdues). */
+let prologueSeen = false;
 
 const reduce = createReducer(decisionOf);
 
@@ -65,6 +69,13 @@ export function dispatch(action: Action): boolean {
 /** Bouton « Commencer » / « Reprendre » de l'accueil. */
 export function startOrResume(now = Date.now()) {
   const s = save.value;
+  // Avant même la création des avatars, sur la toute première partie : le prologue plante le
+  // décor de l'Arche intacte, une seule fois, avant que les filles ne choisissent leur avatar.
+  if (!s.profiles && !prologueSeen) {
+    prologueSeen = true;
+    route.value = 'prologue';
+    return;
+  }
   if (!s.profiles || Object.values(s.profiles).some((p) => !p.companionConfirmed)) {
     route.value = 'avatars';
     return;

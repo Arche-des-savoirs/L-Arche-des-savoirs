@@ -47,6 +47,7 @@ function scrollAlongSpeech(container: HTMLElement | null, durationMs: Promise<nu
 
 const SPEAKERS: Record<string, string> = {
   narrateur: 'Le narrateur',
+  pataplouf: 'Pataplouf',
   thessaly: 'Thessaly',
   plume: 'Plume',
   gardien: 'Le Gardien',

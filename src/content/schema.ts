@@ -126,3 +126,17 @@ export const fin = z.object({
   closing: z.array(line).min(1)
 });
 export type Fin = z.infer<typeof fin>;
+
+/**
+ * Prologue : récit d'« avant », montré une seule fois avant même la création des avatars (voir
+ * src/ui/store.ts startOrResume()), pour planter le décor de l'Arche intacte avant l'arrivée du
+ * Brouillard d'Oubli. Récit court, porté par le seul narrateur — aucune ligne jouée par un
+ * personnage nommé (voir SANS_PERSONNAGE dans scripts/generate-images-lignes.mjs). Ne doit
+ * jamais mentionner Orvane ni le Veilleur : leur révélation est volontairement tardive
+ * (chapitre 17 et au-delà, voir content/chapters/ch17.yaml et suivants).
+ */
+export const prologue = z.object({
+  ambiance: ambiance.default('calme'),
+  lines: z.array(line).min(1)
+});
+export type Prologue = z.infer<typeof prologue>;
