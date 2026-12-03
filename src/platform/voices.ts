@@ -68,9 +68,14 @@ export function preferredVoiceName(voices: VoiceInfo[]): string | undefined {
   return voices.find((v) => isGoogleFrancais(v.name))?.name ?? voices[0]?.name;
 }
 
-/** Même substitution que scripts/generate-voices.mjs (forSpeech) : l'apostrophe droite (ASCII)
- * est mal élidée par certaines voix (dont Google français) dans les contractions françaises. */
-const forSpeech = (text: string) => text.replace(/'/g, '’');
+/** Même logique que scripts/generate-voices.mjs (forSpeech) : certaines voix (dont les Chirp3-HD
+ * de Google, et parfois Google français en synthèse navigateur) élident mal les contractions
+ * françaises (d'étagères, n'était, qu'est-ce…) — elles lisent la lettre avant l'apostrophe comme
+ * un mot à part, puis le mot suivant, au lieu de lier les deux. La simple substitution par une
+ * apostrophe typographique (’) ne suffisait pas (bug confirmé persistant). On « soude » donc le
+ * préfixe élidé directement au mot suivant (sans apostrophe), uniquement pour la synthèse — le
+ * texte affiché à l'écran garde toujours l'apostrophe d'origine. */
+export const forSpeech = (text: string) => text.replace(/(\p{L}+)['’](\p{L})/gu, (_m, prefix: string, nextLetter: string) => prefix.toLowerCase() + nextLetter);
 
 /** Lit un texte. Hors ligne, seule une voix locale fonctionne : on la préfère. */
 export function speak(text: string, voiceName?: string, rate = 0.95): boolean {

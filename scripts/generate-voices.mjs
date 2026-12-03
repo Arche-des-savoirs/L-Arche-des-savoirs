@@ -16,10 +16,24 @@
 // chaque partie — ne sont pas lues à voix haute pré-générée : elles restent hors périmètre.
 //
 // Idempotent : un fichier déjà présent sur disque n'est jamais régénéré (coûte un appel API) ;
-// seule une réplique dont le texte a changé (donc un nouveau hash) relance une synthèse.
+// seule une réplique dont le texte a changé (donc un nouveau hash) relance une synthèse. Le nom de
+// fichier (hash, dans voiceManifest.json — le seul fichier lu par le jeu, via src/content/audio.ts)
+// ne dépend que de (who, text) et reste donc stable même si on change la voix assignée à un
+// personnage. Un second fichier, purement interne au script (SIG_CACHE_PATH, non lu par le jeu),
+// garde en plus une « signature » de la config de voix (voix/modèle/prompt) utilisée à la
+// génération de chaque réplique : si elle ne correspond plus à la config actuelle, le fichier est
+// régénéré même s'il existe déjà sur disque sous le même nom. C'est ce qui évite qu'une
+// interruption (coupure d'environnement en plein milieu) oblige à relancer avec --force : sans ce
+// garde-fou, un changement de voix/modèle laissait un ancien fichier (même nom, contenu obsolète)
+// silencieusement non régénéré tant que --force n'était pas repassé (bug constaté le 03/12).
+// --force reste disponible pour forcer une régénération complète même sans changement détecté.
 //
 // extractLines() ci-dessous doit rester synchronisé avec extractVoicedLines() de
 // src/content/audio.ts (même logique, dupliquée car ce script tourne en Node brut hors Vite/TS).
+//
+// Les voix des 3 filles (Gemini-TTS, pour un timbre d'enfant piloté par prompt) passent par
+// Vertex AI ("Agent Platform" dans l'IAM GCP), qui exige une authentification OAuth2 de compte de
+// service (la simple clé API ne suffit pas pour ces endpoints) — cf. .secrets/gcp-vertex-sa.json.
 //
 // Usage : node scripts/generate-voices.mjs [--force]
 
@@ -27,6 +41,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GoogleAuth } from 'google-auth-library';
 import { parse } from 'yaml';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -34,12 +49,34 @@ const CHAPTERS_DIR = join(ROOT, 'content', 'chapters');
 const FINS_PATH = join(ROOT, 'content', 'fins.yaml');
 const AUDIO_DIR = join(ROOT, 'public', 'audio', 'voix');
 const MANIFEST_PATH = join(ROOT, 'src', 'content', 'voiceManifest.json');
+// Cache interne (non lu par le jeu, non committé) : signature de la config de voix utilisée pour
+// générer chaque réplique, pour une reprise fiable après interruption — voir le commentaire en tête
+// de fichier. Ne doit jamais influencer voiceManifest.json (dont le format reste { clé: hash }).
+const SIG_CACHE_PATH = join(ROOT, '.cache', 'voice-sig.json');
 const API_KEY_PATH = join(ROOT, '.secrets', 'gcp-tts-api-key.txt');
+const VERTEX_SA_KEY_PATH = join(ROOT, '.secrets', 'gcp-vertex-sa.json');
+const GCP_PROJECT_ID = 'arche-des-savoirs';
 const FORCE = process.argv.includes('--force');
+
+let vertexAuth; // GoogleAuth, créé à la demande (seulement si une voix Gemini-TTS est utilisée)
+function getVertexAuth() {
+  if (!vertexAuth) {
+    if (!existsSync(VERTEX_SA_KEY_PATH)) {
+      console.error(`Clé de compte de service Vertex AI introuvable : ${VERTEX_SA_KEY_PATH}`);
+      process.exit(1);
+    }
+    vertexAuth = new GoogleAuth({ keyFile: VERTEX_SA_KEY_PATH, scopes: ['https://www.googleapis.com/auth/cloud-platform'] });
+  }
+  return vertexAuth;
+}
 
 // Mapping personnage -> voix Chirp3-HD fr-FR (validé par Hasina : narrateur/Charon,
 // Thessaly/Despina, Nilo/Fenrir, Scribe/Rasalgethi, Dévoreuse/Gacrux ; le reste suit la même
 // logique de casting, un timbre par personnage).
+//
+// Une entrée peut être soit une simple chaîne (nom de voix Chirp3-HD, comme avant), soit un objet
+// { voice, model, prompt } pour router vers un autre modèle TTS (ex. Gemini-TTS) avec un pilotage
+// de style par prompt texte — utilisé ici pour les 3 filles (voix d'enfants, cf. voiceConfigFor).
 const VOICES = {
   narrateur: 'Charon',
   thessaly: 'Despina',
@@ -59,9 +96,24 @@ const VOICES = {
   fil: 'Algenib',
   cartea: 'Autonoe',
   albin: 'Umbriel',
-  axelle: 'Aoede',
-  maelle: 'Leda',
-  rafaelle: 'Erinome',
+  // Axelle (7 ans, CE1), Maelle (9 ans, CM1), Rafaelle (11 ans, 6e) : voix Gemini-TTS pilotées par
+  // prompt pour sonner comme des voix d'enfants/préado, chacune distincte (noms de voix conservés
+  // du casting Chirp3-HD d'origine pour garder 3 timbres différents).
+  axelle: {
+    voice: 'Aoede',
+    model: 'gemini-2.5-flash-tts',
+    prompt: "Voix d'une petite fille d'environ 7 ans, enjouée, curieuse et un peu pressée, avec l'énergie spontanée d'une enfant de CE1. Prononciation claire, articulée, rythme naturel d'enfant (pas trop lent, pas théâtral)."
+  },
+  maelle: {
+    voice: 'Leda',
+    model: 'gemini-2.5-flash-tts',
+    prompt: "Voix d'une fillette d'environ 9 ans, posée et appliquée, avec le ton naturel d'une enfant de CM1 qui réfléchit avant de parler. Prononciation claire, articulée, rythme naturel d'enfant (pas trop lent, pas théâtral)."
+  },
+  rafaelle: {
+    voice: 'Erinome',
+    model: 'gemini-2.5-flash-tts',
+    prompt: "Voix d'une préadolescente d'environ 11 ans, assurée et vive, avec le ton un peu plus affirmé d'une collégienne de 6e. Prononciation claire, articulée, rythme naturel d'enfant/préado (pas trop lent, pas théâtral)."
+  },
   marchand: 'Schedar',
   peseur: 'Sulafat',
   rouage: 'Zephyr',
@@ -75,6 +127,14 @@ const VOICES = {
   // toutes les voix de personnages ci-dessus, pour bien séparer « récit » et « exercice » à l'oreille.
   exercice: 'Vindemiatrix'
 };
+
+/** Normalise une entrée VOICES (chaîne ou objet) vers { voiceName, model, prompt }. */
+function voiceConfigFor(who) {
+  const entry = VOICES[who];
+  if (!entry) return null;
+  if (typeof entry === 'string') return { voiceName: entry, model: null, prompt: null };
+  return { voiceName: entry.voice, model: entry.model ?? null, prompt: entry.prompt ?? null };
+}
 
 function readApiKey() {
   if (!existsSync(API_KEY_PATH)) {
@@ -90,6 +150,18 @@ function manifestKey(who, text) {
 
 function hashOf(who, text) {
   return createHash('sha1').update(manifestKey(who, text)).digest('hex').slice(0, 16);
+}
+
+/** Signature de la config de voix actuelle d'un personnage (voix + modèle + prompt). Change dès
+ * qu'on modifie le casting ou le pilotage de style d'un personnage, même si (who, text) — et donc
+ * le hash/nom de fichier — n'a pas bougé. */
+function voiceSig(who) {
+  const cfg = voiceConfigFor(who);
+  if (!cfg) return null;
+  return createHash('sha1')
+    .update(JSON.stringify({ voiceName: cfg.voiceName, model: cfg.model, prompt: cfg.prompt }))
+    .digest('hex')
+    .slice(0, 12);
 }
 
 /** Extrait toutes les répliques (who, text) effectivement voisées dans le jeu, pour un chapitre. */
@@ -146,32 +218,49 @@ function loadFins() {
   return existsSync(FINS_PATH) ? parse(readFileSync(FINS_PATH, 'utf8')) : [];
 }
 
-/** Les voix Chirp3-HD élident mal l'apostrophe droite (ASCII, ') dans les contractions
- * françaises (n'est, j'ai, l'Arche…), la prononçant parfois comme un symbole à part au lieu
- * d'une élision. L'apostrophe typographique (’) est normalisée correctement : on la substitue
- * uniquement pour la synthèse (le texte affiché à l'écran garde l'apostrophe droite). */
+/** Les voix Chirp3-HD élident mal les contractions françaises (n'est, j'ai, l'Arche, d'étagères,
+ * qu'est-ce…) : la lettre avant l'apostrophe est lue comme un mot à part, puis le mot suivant,
+ * au lieu d'une liaison. La simple substitution par une apostrophe typographique (’) ne suffit
+ * pas — bug confirmé persistant même après régénération forcée avec cette substitution. On
+ * « soude » donc le préfixe élidé directement au mot suivant, sans aucune apostrophe, uniquement
+ * pour la synthèse (le texte affiché à l'écran garde toujours l'apostrophe d'origine). */
 function forSpeech(text) {
-  return text.replace(/'/g, '’');
+  return text.replace(/(\p{L}+)['’](\p{L})/gu, (_m, prefix, nextLetter) => prefix.toLowerCase() + nextLetter);
 }
 
 async function synthesize(apiKey, who, text) {
-  const voiceName = VOICES[who];
-  if (!voiceName) {
+  const cfg = voiceConfigFor(who);
+  if (!cfg) {
     console.warn(`  ⚠ Aucune voix assignée pour "${who}" — ligne ignorée : ${text.slice(0, 50)}…`);
     return null;
   }
-  const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      input: { text: forSpeech(text) },
-      voice: { languageCode: 'fr-FR', name: `fr-FR-Chirp3-HD-${voiceName}` },
-      audioConfig: { audioEncoding: 'OGG_OPUS' }
-    })
-  });
+  // Gemini-TTS (cfg.model défini) : nom de voix nu + modelName, et un champ `prompt` optionnel de
+  // pilotage de style — pas de préfixe "fr-FR-Chirp3-HD-" (ce n'est pas le même espace de noms).
+  // Chirp3-HD (cfg.model === null) : comportement d'origine inchangé.
+  const voice = cfg.model
+    ? { languageCode: 'fr-FR', name: cfg.voiceName, modelName: cfg.model }
+    : { languageCode: 'fr-FR', name: `fr-FR-Chirp3-HD-${cfg.voiceName}` };
+  const input = cfg.prompt ? { text: forSpeech(text), prompt: cfg.prompt } : { text: forSpeech(text) };
+  const body = JSON.stringify({ input, voice, audioConfig: { audioEncoding: 'OGG_OPUS' } });
+
+  let url;
+  let headers;
+  if (cfg.model) {
+    // Gemini-TTS passe par Vertex AI ("Agent Platform") : la clé API seule est refusée
+    // (aiplatform.endpoints.predict), il faut un jeton OAuth2 du compte de service dédié.
+    const client = await getVertexAuth().getClient();
+    const token = await client.getAccessToken();
+    url = 'https://texttospeech.googleapis.com/v1/text:synthesize';
+    headers = { 'Content-Type': 'application/json', Authorization: `Bearer ${token.token}`, 'x-goog-user-project': GCP_PROJECT_ID };
+  } else {
+    url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${apiKey}`;
+    headers = { 'Content-Type': 'application/json' };
+  }
+
+  const res = await fetch(url, { method: 'POST', headers, body });
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Échec synthèse (${res.status}) pour ${who}/${voiceName} : ${body.slice(0, 300)}`);
+    const errBody = await res.text();
+    throw new Error(`Échec synthèse (${res.status}) pour ${who}/${cfg.voiceName} : ${errBody.slice(0, 300)}`);
   }
   const { audioContent } = await res.json();
   return Buffer.from(audioContent, 'base64');
@@ -184,6 +273,8 @@ async function main() {
   const fins = loadFins();
 
   const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
+  const sigCache = existsSync(SIG_CACHE_PATH) ? JSON.parse(readFileSync(SIG_CACHE_PATH, 'utf8')) : {};
+
   const seen = new Set();
   let toGenerate = 0;
   let totalChars = 0;
@@ -195,27 +286,39 @@ async function main() {
     seen.add(key);
     if (!VOICES[who]) continue;
     const hash = hashOf(who, text);
-    manifest[key] = hash;
-    totalChars += text.length;
+    const sig = voiceSig(who);
     const file = join(AUDIO_DIR, `${hash}.ogg`);
-    if (FORCE || !existsSync(file)) toGenerate++;
+    // Migration : une entrée déjà présente dans voiceManifest.json avant ce correctif n'a pas de
+    // signature connue dans le cache. Si le fichier existe déjà sur disque, on suppose qu'il a été
+    // généré avec la config actuelle (cas normal) plutôt que de tout régénérer inutilement.
+    const knownSig = sigCache[key] ?? (manifest[key] === hash && existsSync(file) ? sig : undefined);
+    const upToDate = manifest[key] === hash && knownSig === sig && existsSync(file);
+    manifest[key] = hash;
+    sigCache[key] = sig;
+    totalChars += text.length;
+    if (FORCE || !upToDate) toGenerate++;
   }
 
   console.log(`Répliques uniques repérées : ${seen.size} (${totalChars} caractères).`);
-  console.log(`À générer : ${toGenerate} fichier(s) (le reste existe déjà sur disque).`);
+  console.log(`À générer : ${toGenerate} fichier(s) (le reste existe déjà sur disque, voix inchangée).`);
 
   let done = 0;
   let failed = 0;
-  for (const [key, hash] of Object.entries(manifest)) {
+  for (const key of Object.keys(manifest)) {
+    if (!seen.has(key)) continue; // entrée obsolète (réplique disparue du contenu) : on la laisse de côté
     const sep = key.indexOf('\u0000');
     const who = key.slice(0, sep);
     const text = key.slice(sep + 1);
+    const hash = manifest[key];
+    const currentSig = voiceSig(who);
     const file = join(AUDIO_DIR, `${hash}.ogg`);
-    if (!FORCE && existsSync(file)) continue;
+    const upToDate = sigCache[key] === currentSig && existsSync(file);
+    if (!FORCE && upToDate) continue;
     try {
       const audio = await synthesize(apiKey, who, text);
       if (!audio) continue;
       writeFileSync(file, audio);
+      sigCache[key] = currentSig;
       done++;
       console.log(`  ✓ [${who}] ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`);
       await new Promise((r) => setTimeout(r, 150));
@@ -223,9 +326,14 @@ async function main() {
       failed++;
       console.error(`  ✗ [${who}] ${err.message}`);
     }
+    // Écriture incrémentale : si le process est tué en cours de route (coupure d'environnement),
+    // les deux fichiers sur disque reflètent ce qui a réellement été généré jusque-là — la reprise
+    // suivante (sans --force) ne refait que ce qui manque ou a changé de voix.
+    writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+    mkdirSync(dirname(SIG_CACHE_PATH), { recursive: true });
+    writeFileSync(SIG_CACHE_PATH, JSON.stringify(sigCache, null, 0));
   }
 
-  writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
   console.log(`\nTerminé : ${done} généré(s), ${failed} échec(s). Manifeste : ${MANIFEST_PATH}`);
   if (failed > 0) process.exitCode = 1;
 }
