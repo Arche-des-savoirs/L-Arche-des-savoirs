@@ -68,14 +68,17 @@ export function preferredVoiceName(voices: VoiceInfo[]): string | undefined {
   return voices.find((v) => isGoogleFrancais(v.name))?.name ?? voices[0]?.name;
 }
 
-/** Même logique que scripts/generate-voices.mjs (forSpeech) : certaines voix (dont les Chirp3-HD
- * de Google, et parfois Google français en synthèse navigateur) élident mal les contractions
- * françaises (d'étagères, n'était, qu'est-ce…) — elles lisent la lettre avant l'apostrophe comme
- * un mot à part, puis le mot suivant, au lieu de lier les deux. La simple substitution par une
- * apostrophe typographique (’) ne suffisait pas (bug confirmé persistant). On « soude » donc le
- * préfixe élidé directement au mot suivant (sans apostrophe), uniquement pour la synthèse — le
- * texte affiché à l'écran garde toujours l'apostrophe d'origine. */
-export const forSpeech = (text: string) => text.replace(/(\p{L}+)['’](\p{L})/gu, (_m, prefix: string, nextLetter: string) => prefix.toLowerCase() + nextLetter);
+/** Même logique que scripts/generate-voices.mjs (forSpeech). Historique : on avait cru les voix
+ * Chirp3-HD incapables de lier correctement les contractions françaises (d'étagères, n'était,
+ * qu'est-ce, t'échappe…), et on les « soudait » en un seul mot sans apostrophe. Vérification
+ * poussée le 03/12 (transcription Whisper en aveugle, plusieurs échantillons, voix Chirp3-HD/
+ * Despina) : c'est en réalité cette soudure qui casse la prononciation — notamment pour un préfixe
+ * qui, une fois soudé, forme une syllabe identique au nom d'une lettre de l'alphabet (« t'échappe »
+ * → « téchappe » lu lettre par lettre, « T, E accent, chappe », car « té » est aussi le nom de la
+ * lettre T) — alors que le texte original, apostrophe comprise, est lu correctement. On se contente
+ * donc d'une apostrophe typographique (’), qui ne change rien à l'oral mais evite au moins les
+ * ambiguïtés de rendu de l'apostrophe droite (') sur certains moteurs. */
+export const forSpeech = (text: string) => text.replace(/'/g, '’');
 
 /** Lit un texte. Hors ligne, seule une voix locale fonctionne : on la préfère. */
 export function speak(text: string, voiceName?: string, rate = 0.95): boolean {
