@@ -50,6 +50,7 @@ days:
   - n: 1
     title: La spirale sans fond
     decor: Un escalier de pierre qui tourne sans fin autour d'un puits noir. Les parois sont tapissées de pages flottantes, de plus en plus pâles à mesure qu'on descend.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Sous le Tribunal des Mémoires, la trappe s'était ouverte sur un escalier en spirale, taillé droit dans la roche. Il n'avait ni rambarde ni fin visible. Juste des marches, encore des marches, qui tournaient autour d'un puits si profond que la lumière des lanternes n'en touchait jamais le fond." }
       - { who: narrateur, text: "Sur les parois, des pages voltigeaient, accrochées à rien, comme des feuilles mortes qui refusent de tomber. Certaines portaient une phrase entière. D'autres, plus bas, n'étaient déjà plus que des taches grises, presque effacées." }
@@ -120,6 +121,7 @@ days:
   - n: 2
     title: Ceux qui n'ont plus de nom
     decor: Un palier plus large, où errent des silhouettes grises et floues, incapables de dire leur propre nom.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le deuxième jour de la descente, l'escalier s'ouvrit sur un palier plus large, presque une petite place. Et sur cette place, des silhouettes grises erraient en rond, lentement, sans jamais se cogner les unes aux autres, comme de vieilles habitudes." }
       - { who: narrateur, text: "L'une d'elles s'approcha des apprenties. C'était un marin, ou ce qu'il en restait : une veste élimée, un regard vide, une main qui cherchait dans le vide quelque chose qu'elle ne retrouvait pas." }
@@ -193,6 +195,7 @@ days:
   - n: 3
     title: La voix qui propose
     decor: Une immense caverne au cœur du puits, tapissée de milliers de pages empilées comme des dunes. Au centre, une ombre immense aux yeux pâles.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le troisième jour, l'escalier s'arrêta net au bord d'une caverne si vaste que les lanternes n'en éclairaient même pas les murs. Le sol était fait de pages, des milliers et des milliers, empilées comme des dunes de sable gris." }
       - { who: narrateur, text: "Et au centre de cette caverne, une forme se dressait. Immense, faite d'ombre et de murmures, avec deux yeux pâles comme deux lunes éteintes. Ce n'était ni un monstre de légende, ni une bête. C'était quelque chose de plus triste que ça." }
@@ -269,6 +272,7 @@ days:
   - n: 4
     title: La toute première prisonnière
     decor: Une chambre secrète creusée dans la paroi du puits, tapissée de très vieux fragments, les plus anciens de tous, presque illisibles.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le quatrième jour, en fouillant plus loin dans la caverne, Rafaelle découvrit une ouverture étroite, presque invisible, cachée derrière un amas de pages. Elle y mena ses sœurs, et toutes trois débouchèrent dans une petite chambre, creusée à même la roche." }
       - { who: narrateur, text: "Les fragments, ici, étaient différents des autres. Plus épais, plus jaunis, presque illisibles. Ce n'étaient pas des souvenirs volés aux autres. C'était comme un seul et même journal, déchiré en mille morceaux, et éparpillé sur des siècles." }
@@ -345,6 +349,7 @@ days:
   - n: 5
     title: Ce qui remonte du fond
     decor: Le cœur même de la caverne, où la Dévoreuse, immobile, attend ce que les apprenties décideront pour elle.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le cinquième jour, la Dévoreuse ne bougeait plus du tout. Elle se tenait au centre de sa caverne, immense et silencieuse, comme une personne qui retient son souffle avant une nouvelle qu'elle redoute." }
       - { who: devoreuse, text: "J'ai attendu des siècles qu'on vienne me juger de nouveau. Je pensais que ce serait le Scribe, encore, avec ses grands mots froids. Pas trois petites lueurs avec des lanternes de couleur." }

@@ -50,6 +50,7 @@ days:
   - n: 1
     title: La Porte d'Ombre
     decor: Un col de montagne noir, au crépuscule éternel. Une immense porte de basalte se dresse entre deux falaises, et des ombres sans corps glissent sur la roche.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Il était une fois un royaume où le soleil s'était arrêté de se lever. Il ne s'était pas éteint, non. Il restait juste là, tout au bord de l'horizon, comme un enfant qui n'ose pas entrer dans une pièce. Et dans cette lumière rasante, éternelle, les ombres étaient devenues si longues qu'un jour, elles s'étaient détachées des gens." }
       - { who: narrateur, text: "C'est vers ce royaume que marchaient les trois apprenties, après trois jours de route à travers les montagnes noires. La Boussole du Loup tremblait. La canne de Thessaly brillait. Et Pigeon, perché sur l'épaule de Rafaelle, ne roucoulait plus du tout." }
@@ -124,6 +125,7 @@ days:
   - n: 2
     title: Le cadran
     decor: Une grande place pavée de marbre. Au centre, un immense cadran solaire dont l'ombre indique une heure fausse.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le deuxième jour, si l'on peut parler de jour dans un pays où le soleil ne se lève pas, les apprenties arrivèrent sur la grande place du royaume. Elle était pavée de marbre blanc, et en son centre se dressait un cadran solaire immense, avec une aiguille de bronze haute comme un arbre." }
       - { who: narrateur, text: "Tout autour du cadran, les habitants attendaient. Ils regardaient l'ombre de l'aiguille, immobiles, comme s'ils attendaient qu'elle leur dise quoi faire. Mais l'ombre ne bougeait pas. Elle restait plantée sur le même chiffre, depuis des années." }
@@ -200,6 +202,7 @@ days:
   - n: 3
     title: La salle des Silhouettes
     decor: Une salle immense aux murs blancs, éclairée par mille bougies. Sur les murs, des silhouettes d'ombre dansent, figées ou vivantes.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le troisième jour, les apprenties entrèrent dans le palais de la Reine par une petite porte de service. Nilo l'avait trouvée, bien sûr. Les voleurs trouvent toujours les petites portes." }
       - { who: nilo, text: "En réalité, c'est la porte des cuisines. Elle sent la soupe. Si quelqu'un a faim, je connais aussi le chemin du garde-manger. Pour les urgences." }
@@ -279,6 +282,7 @@ days:
   - n: 4
     title: Le palais antique
     decor: La salle du trône, bâtie comme un temple antique, avec des colonnes, des fresques et une grande frise du temps qui court sur les murs.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le quatrième jour, la Reine Sans Ombre fit appeler les apprenties dans la salle du trône. C'était une salle immense, bâtie comme un temple des temps anciens, avec des colonnes de marbre, des fresques peintes et un plafond si haut qu'on n'en voyait pas le bout." }
       - { who: narrateur, text: "Sur les murs courait une frise qui faisait tout le tour de la salle. Elle racontait l'histoire du monde : les premiers hommes autour du feu, les premières villes au bord des fleuves, les pyramides, les temples grecs, les routes de Rome, les châteaux forts, et ainsi de suite, jusqu'à aujourd'hui. Mais par endroits, la frise était effacée, comme si quelqu'un avait passé une éponge sur l'histoire." }
@@ -356,6 +360,7 @@ days:
   - n: 5
     title: Le Concert des Ombres
     decor: La salle du trône plongée dans l'obscurité. Trois lanternes posées sur le sol, et sur le grand mur blanc, l'ombre que la Reine a perdue.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le cinquième jour, la Reine Sans Ombre fit éteindre toutes les bougies du palais. La salle du trône fut plongée dans un noir profond, velouté, comme l'intérieur d'une boîte à bijoux. Il ne restait que trois lumières : les trois lanternes des apprenties, la dorée, la blanche et la rose." }
       - { who: reine, text: "Mon ombre est là, quelque part sur ce mur. Je la sens. Mais elle ne veut pas revenir. Elle a peur de moi, je crois. Et moi, j'ai peur de ce qu'elle va me rappeler." }

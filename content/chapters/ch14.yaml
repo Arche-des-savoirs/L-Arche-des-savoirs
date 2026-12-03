@@ -53,6 +53,7 @@ days:
   - n: 1
     title: Le seuil de la montagne
     decor: Un hall immense creusé à même la roche, à l'entrée de la chaîne de montagnes, dont les murs sont entièrement recouverts de cartes dessinées à l'encre vivante qui bougent lentement, redessinant sans cesse de nouveaux chemins.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Guidées par la boussole dorée, les trois sœurs atteignirent enfin les contreforts de la chaîne de montagnes — et découvrirent, creusé à même la roche, un hall immense dont les murs entiers semblaient vivants, couverts de cartes qui bougeaient toutes seules." }
       - { who: narrateur, text: "Des lignes d'encre scintillante glissaient lentement sur la pierre, dessinant des rivières, des cols, des sommets, puis les effaçant pour en dessiner d'autres, comme si la montagne entière réfléchissait tout haut." }
@@ -125,6 +126,7 @@ days:
   - n: 2
     title: Les cartes les plus anciennes
     decor: Une alcôve reculée du hall, où les cartes les plus anciennes, jaunies mais toujours vivantes, sont rangées dans de grands tubes de cuivre alignés sur des étagères sculptées à même la roche.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le lendemain, Dame Cartéa les conduisit vers une alcôve reculée du hall, où de grands tubes de cuivre, alignés sur des étagères sculptées à même la roche, renfermaient les cartes les plus anciennes." }
       - { who: cartea, text: "Celles-ci datent d'avant ma propre mémoire. Elles ont vu passer des voyageurs dont même les noms se sont effacés — mais le chemin, lui, est resté." }
@@ -195,6 +197,7 @@ days:
   - n: 3
     title: La carte indéchiffrée
     decor: Une petite salle circulaire au centre du hall, où une unique carte, bien plus ancienne que toutes les autres, couvre entièrement le plafond de lignes d'encre qui ne cessent jamais de se redessiner, sans jamais former de chemin complet.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le troisième jour, Dame Cartéa les mena vers une petite salle circulaire au centre du hall, où une unique carte couvrait entièrement le plafond, ses lignes d'encre se redessinant sans cesse, sans jamais former un chemin complet." }
       - { who: cartea, text: "La voici. La toute première carte de ce hall. Elle existait déjà quand je suis arrivée ici, il y a bien longtemps, et elle n'a jamais cessé de bouger depuis." }
@@ -266,6 +269,7 @@ days:
   - n: 4
     title: Dessiner son propre chemin
     decor: Un atelier attenant au hall, où des tables de bois usées accueillent des plumes, des pots d'encre ordinaire et quelques feuilles vierges, loin de la magie des murs vivants.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le quatrième jour, Dame Cartéa les conduisit vers un petit atelier attenant au hall, où des tables de bois usées accueillaient des plumes, des pots d'encre ordinaire, et quelques feuilles de papier parfaitement vierges." }
       - { who: cartea, text: "Ici, pas de magie. Juste du papier, de l'encre, et votre propre main. Avant de dessiner un chemin vivant, il faut d'abord savoir dessiner un chemin tout court." }
@@ -336,6 +340,7 @@ days:
   - n: 5
     title: La carte vierge
     decor: La petite salle circulaire au centre du hall, de nouveau, où Dame Cartéa a déroulé sur une table basse une dernière carte, entièrement vierge, n'attendant plus que d'être remplie.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le cinquième jour, Dame Cartéa les attendait de nouveau dans la salle circulaire, où elle avait déroulé, sur une table basse, une dernière carte — entièrement vierge, n'attendant plus que d'être remplie." }
       - { who: cartea, text: "Celle-ci est spéciale. Elle ne se remplit pas toute seule, comme les autres murs du hall. Elle attend qu'on lui raconte quelque chose, avec sincérité, pour commencer à dessiner." }

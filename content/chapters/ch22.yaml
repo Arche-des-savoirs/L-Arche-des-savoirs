@@ -52,6 +52,7 @@ days:
   - n: 1
     title: Un tremblement sous la mer
     decor: Une caverne immense sous la mer intérieure, traversée de vibrations sourdes, où un gigantesque mécanisme d'engrenages dorés, l'Horloge-Mère, occupe tout l'espace central.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Alors que les trois sœurs reprenaient le chemin après avoir quitté Chrono, un tremblement sourd parcourut soudain le sol, les faisant toutes trois trébucher." }
       - { who: narrateur, text: "Chrono apparut, hors d'haleine, surgissant d'une faille rocheuse. « L'Horloge-Mère ! Elle se fissure ! Suivez-moi, vite ! »" }
@@ -122,6 +123,7 @@ days:
   - n: 2
     title: Une faille entre les rouages
     decor: Le pied de l'Horloge-Mère, où les trois sœurs, aidées de Chrono, explorent les engrenages à la recherche d'une cause précise au dérèglement du mécanisme.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le lendemain, Chrono et les trois sœurs explorèrent le pied de l'Horloge-Mère, cherchant, parmi les engrenages immenses, la cause précise de son dérèglement." }
       - { who: maelle, text: "Regardez, là ! Il y a quelque chose qui brille, niché tout au fond, entre deux rouages !" }
@@ -191,6 +193,7 @@ days:
   - n: 3
     title: Apprendre à mesurer
     decor: Le pied de l'Horloge-Mère, où Chrono enseigne aux trois sœurs les rudiments délicats du calcul nécessaire pour utiliser correctement le Sablier de Poche.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le troisième jour, Chrono entreprit d'enseigner aux trois sœurs les rudiments délicats du calcul nécessaire pour utiliser correctement le Sablier de Poche." }
       - { who: chrono, text: "Il faut calculer, avec précision, la quantité exacte de sable nécessaire pour stabiliser l'Horloge-Mère, sans en gaspiller la moindre pincée." }
@@ -260,6 +263,7 @@ days:
   - n: 4
     title: L'heure du choix approche
     decor: Le pied de l'Horloge-Mère, dans une tension grandissante, où Chrono et les trois sœurs discutent une dernière fois de la méthode à employer avant d'agir.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le quatrième jour, la tension monta encore d'un cran dans la caverne, tandis que Chrono et les trois sœurs discutaient une dernière fois de la méthode à employer." }
       - { who: chrono, text: "Dans la caverne tremblante, l'Horloge-Mère se fissure de toutes parts, et je m'effondre, épuisé, devant son mécanisme. Ce sablier semble être la clé. Que faisons-nous de ce sablier ?" }
@@ -325,6 +329,7 @@ days:
   - n: 5
     title: Le geste décisif
     decor: Le cœur de la caverne, où l'Horloge-Mère, fissurée de toutes parts, attend, dans un silence tendu, que les trois sœurs agissent enfin.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la caverne tremblante, l'Horloge-Mère se fissurait de toutes parts, et Chrono, épuisé, s'effondra devant son mécanisme." }
       - { who: chrono, text: "Que faisons-nous de ce sablier ?" }

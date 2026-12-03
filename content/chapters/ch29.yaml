@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Le barde du dernier palier
     decor: Le dernier palier de l'escalier de l'architecte, où un feu de camp crépite doucement, et où un homme accorde un instrument de bois et de cordes, le sommet visible au loin.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le sentier, après l'escalier achevé, menait désormais à un large palier rocheux, où un feu de camp crépitait doucement sous un ciel déjà strié des premières couleurs du soir." }
       - { who: narrateur, text: "Près du feu, un homme au manteau usé par les voyages accordait patiemment un instrument de bois et de cordes, le regard tourné vers le sommet, encore lointain mais désormais bien visible." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Les trois sortes de chants
     decor: Le palier rocheux, au petit matin, où Solen explique aux trois sœurs les trois sortes de chants qu'il pourrait leur apprendre avant l'ascension finale.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain matin, Solen entreprit d'expliquer aux trois sœurs les trois sortes de chants qu'il pourrait leur apprendre avant l'ascension finale." }
       - { who: solen, text: "Il y a d'abord les chants de courage, petites voyageuses, qui donnent de la force avant une épreuve difficile, comme celle qui vous attend bientôt." }
@@ -188,6 +190,7 @@ days:
   - n: 3
     title: L'histoire d'un chant oublié
     decor: Le palier rocheux, où Solen raconte aux trois sœurs l'histoire d'un chant qu'il a failli oublier à jamais, il y a bien des années.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, tandis que la lumière du matin baignait le palier rocheux, Solen raconta aux trois sœurs l'histoire d'un chant qu'il avait failli oublier à jamais, il y a bien des années." }
       - { who: solen, text: "C'était un chant de mémoire, justement, appris d'une vieille conteuse rencontrée une seule fois. Je l'ai presque perdu, faute de l'avoir chanté assez souvent." }
@@ -257,6 +260,7 @@ days:
   - n: 4
     title: Se décider ensemble
     decor: Le palier rocheux, dans la lumière grise du petit matin, où les trois sœurs retrouvent Solen pour lui annoncer, enfin, leur décision.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent Solen sur le palier rocheux, dans la lumière grise du petit matin, prêtes à lui annoncer leur décision." }
       - { who: solen, text: "Pour cette dernière veillée avant l'ascension finale, je peux vous apprendre un chant de courage, un chant de mémoire, ou un chant joyeux. Lequel choisissez-vous ? »" }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: La dernière veillée
     decor: Le palier rocheux, sous un ciel étoilé, où les trois sœurs vivent leur dernière soirée avec Solen avant l'ascension finale vers le sommet.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, sous un ciel étoilé, les trois sœurs retrouvèrent Solen pour leur dernière veillée avant l'ascension finale, selon la décision prise la veille." }
       - { who: solen, text: "Pour cette dernière veillée avant l'ascension finale, je peux vous apprendre un chant de courage, un chant de mémoire, ou un chant joyeux. Lequel choisissez-vous ? »" }

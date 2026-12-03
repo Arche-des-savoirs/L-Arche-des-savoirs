@@ -50,6 +50,7 @@ days:
   - n: 1
     title: La serre accrochée à la montagne
     decor: Une serre de verre et de fer forgé, accrochée à flanc de montagne, remplie de fleurs rares et d'un alambic de cuivre installé en son centre.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le sentier, après le carrousel de Chrono, grimpa jusqu'à une serre de verre et de fer forgé, accrochée à flanc de montagne, remplie de fleurs aux couleurs inattendues." }
       - { who: narrateur, text: "Au centre de la serre trônait un alambic de cuivre poli, d'où s'échappait un filet de vapeur parfumée, surveillé par une femme élégante aux mains tachées de pigments colorés." }
@@ -120,6 +121,7 @@ days:
   - n: 2
     title: La patience du feu
     decor: La serre de verre, au petit matin, où Dame Alambic enseigne aux trois sœurs les rudiments de la surveillance d'un feu de distillation.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain matin, Dame Alambic entreprit d'enseigner aux trois sœurs les rudiments de la surveillance d'un feu de distillation, aussi régulier que patient." }
       - { who: alambic, text: "Regardez bien cette petite flamme, petites voyageuses : elle doit rester constante, ni trop vive, ni trop faible, pendant de longues heures." }
@@ -189,6 +191,7 @@ days:
   - n: 3
     title: L'histoire d'une distillation ratée
     decor: La serre de verre, où Dame Alambic raconte aux trois sœurs l'histoire d'une distillation ratée, il y a bien des années, qui l'a rendue particulièrement rigoureuse.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, tandis que la lumière du matin traversait les parois de verre de la serre, Dame Alambic raconta aux trois sœurs une distillation qui avait mal tourné, il y a bien des années." }
       - { who: alambic, text: "J'étais jeune, impatiente, et j'ai voulu accélérer le feu pour gagner du temps. L'essence tout entière s'est brûlée, en quelques instants à peine." }
@@ -258,6 +261,7 @@ days:
   - n: 4
     title: Se décider ensemble
     decor: La serre de verre, dans la lumière grise du petit matin, où les trois sœurs retrouvent Dame Alambic pour lui annoncer, enfin, leur décision.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent Dame Alambic dans la serre, dans la lumière grise du petit matin, prêtes à lui annoncer leur décision." }
       - { who: alambic, text: "Cette distillation est délicate : trop de chaleur, et l'essence se perd ; pas assez, et elle ne vient jamais. Voulez-vous m'aider à surveiller le feu, ou préférez-vous que je m'en charge seule ? »" }
@@ -323,6 +327,7 @@ days:
   - n: 5
     title: L'essence précieuse
     decor: La serre de verre, dans la lumière du matin, où Dame Alambic et les trois sœurs s'apprêtent enfin à achever la distillation, selon la décision prise la veille.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la lumière du matin, Dame Alambic et les trois sœurs s'apprêtèrent enfin à achever la distillation, selon la décision prise la veille." }
       - { who: alambic, text: "Cette distillation est délicate : trop de chaleur, et l'essence se perd ; pas assez, et elle ne vient jamais. Voulez-vous m'aider à surveiller le feu, ou préférez-vous que je m'en charge seule ? »" }

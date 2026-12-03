@@ -51,6 +51,7 @@ days:
   - n: 1
     title: La Faille
     decor: La cour de pierre grise du Tribunal des Mémoires, à la surface, lézardée d'une large faille noire qui fume doucement.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Elles remontèrent du puits sans fond les jambes tremblantes, les lanternes presque éteintes, et Plume en forme de petit oiseau noir perché sur l'épaule d'Axelle. Mais la surface qu'elles retrouvèrent n'était plus celle qu'elles avaient quittée." }
       - { who: narrateur, text: "La grande cour de pierre grise du Tribunal des Mémoires était fendue en deux. Une faille, large comme un bras, courait d'un bout à l'autre des dalles, et il en montait une fumée sombre qui sentait le papier brûlé et les vieux secrets." }
@@ -125,6 +126,7 @@ days:
   - n: 2
     title: Les fragments épars
     decor: Les couloirs et les archives du Tribunal, où errent encore les silhouettes familières rencontrées aux chapitres précédents.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le deuxième jour, les apprenties partirent chacune de leur côté, puis se retrouvèrent, puis repartirent encore, dans un tourbillon de couloirs qui ne menaient jamais tout à fait où l'on croyait. Le Tribunal, sans ses certitudes, ressemblait à un labyrinthe un peu perdu, lui aussi." }
       - { who: narrateur, text: "Dans la salle des archives poussiéreuses, elles tombèrent sur Nilo, en train de fouiller un tiroir qui n'était manifestement pas le sien." }
@@ -196,6 +198,7 @@ days:
   - n: 3
     title: Le geste envers la Dévoreuse
     decor: Le bord du puits, rouvert par la faille. Une ombre immense s'y tient, à moitié hors de l'eau de ténèbres, hésitante.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le troisième jour, les apprenties redescendirent au bord du puits, non pour y plonger cette fois, mais pour s'y pencher. La faille, en grandissant, l'avait rouvert tout près de la surface, et l'on pouvait désormais voir, sans descendre, l'immense forme sombre qui s'y tenait." }
       - { who: narrateur, text: "La Dévoreuse n'avait plus tout à fait la même allure que lors de leur première rencontre. Elle semblait plus petite, ou peut-être était-ce elles qui la regardaient différemment, maintenant qu'elles savaient qui elle avait été." }
@@ -255,6 +258,7 @@ days:
   - n: 4
     title: Les préparatifs du sceau
     decor: La grande salle du Tribunal, vidée de ses bancs de justice, transformée en atelier de fortune pour préparer le sceau.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le quatrième jour, le Scribe fit évacuer la grande salle du Tribunal, celle-là même où, quelques jours plus tôt, les apprenties avaient été jugées. Les bancs du public furent repoussés contre les murs, et l'on installa au centre un grand cercle tracé à la craie blanche, juste au-dessus de l'endroit où la faille passait, deux étages plus bas." }
       - { who: narrateur, text: "« C'est ici, dit le Scribe, que se fera le sceau, demain, au cinquième jour. Mais un sceau mal préparé se brise. Il faut que chaque fragment de lumière trouve sa juste place, et que chacune de vous soit prête, dans son cœur, à ce qu'elle va faire. »" }
@@ -329,6 +333,7 @@ days:
   - n: 5
     title: L'Épreuve de Mémoire
     decor: Le grand cercle de craie, au-dessus de la faille apaisée. Les trois coffrets de cristal, pleins de lumière, posés en triangle.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le cinquième jour, tout le Tribunal des Mémoires retint son souffle. Les apprenties se tenaient debout dans le grand cercle de craie, leurs trois coffrets de cristal posés devant elles, chacun débordant d'une petite lumière chaude. Le Scribe se tenait à l'extérieur du cercle, n'osant pas y entrer." }
       - { who: scribe, text: "Le sceau n'accepte pas n'importe quelle lumière. Il n'accepte que les savoirs vraiment acquis, pas récités par cœur sans les comprendre. C'est pour cela que l'épreuve d'aujourd'hui ne vous demandera rien de nouveau : elle ira chercher, dans tout ce que vous avez déjà appris sur l'Arche, ce qui est resté vraiment ancré en vous." }

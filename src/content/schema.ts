@@ -42,6 +42,14 @@ export type TourItem = z.infer<typeof tourItem>;
 export const line = z.object({ who: z.string(), text: z.string().min(1), to: playerId.optional() });
 export type Line = z.infer<typeof line>;
 
+/** Fond sonore discret derrière la narration (voir src/platform/ambiance.ts, 03/12 — demande de
+ * Hasina : un peu de vie sonore derrière la voix, sans fichier audio). Un seul par scène (jour de
+ * chapitre, ou fin) : classé à la main d'après le décor (voir content/chapters/*.yaml et
+ * content/fins.yaml). 'calme' est le filet de sécurité neutre pour un décor sans texture dominante
+ * (grande salle de pierre, bibliothèque...), jamais une absence de son. */
+export const ambiance = z.enum(['mer', 'vent', 'bois', 'feu', 'souterrain', 'marche', 'calme']);
+export type Ambiance = z.infer<typeof ambiance>;
+
 export const manche = z.object({
   id: z.string(),
   title: z.string(),
@@ -61,6 +69,7 @@ export const day = z.object({
   n: z.number().int().min(1).max(6),
   title: z.string(),
   decor: z.string(),
+  ambiance: ambiance.default('calme'),
   opening: z.array(line).min(1),
   manches: z.array(manche).min(1).max(4),
   pause: z.string(),
@@ -112,6 +121,7 @@ export type Chapter = z.infer<typeof chapter>;
 export const fin = z.object({
   id: z.enum(['F1', 'F2', 'F3', 'F4', 'F5']),
   title: z.string(),
+  ambiance: ambiance.default('calme'),
   opening: z.array(line).min(1),
   closing: z.array(line).min(1)
 });

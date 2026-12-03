@@ -49,6 +49,7 @@ days:
   - n: 1
     title: La station
     decor: Une station de télégraphe abandonnée au sommet d'une falaise. Des câbles pendent du toit, une grande antenne rouillée grince dans le vent.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Il était une fois un pigeon qui avait traversé tout le ciel du monde pour porter un seul message. Il s'appelait Pigeon, tout simplement, parce que, disait-il, quand on a un travail important, on n'a pas le temps d'avoir un nom compliqué." }
       - { who: narrateur, text: "Rafaelle le tenait au creux de ses mains. Il était gris et blanc, avec des plumes ébouriffées et un œil orange très vif. Il avait dormi toute la nuit dans le capuchon de sa cape, et au matin, il s'était réveillé en criant." }
@@ -125,6 +126,7 @@ days:
   - n: 2
     title: Le tableau des fils
     decor: Un immense tableau de bois couvert de prises, de fils de cuivre et de petites lampes. Certains fils sont gainés, d'autres nus.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le deuxième jour, au fond de la station, les apprenties découvrirent une porte cachée derrière une vieille tenture. Elle s'ouvrait sur une salle haute comme une chapelle. Et sur le mur du fond, il y avait un tableau immense, couvert de centaines de fils, de prises et de petites lampes éteintes." }
       - { who: pigeon, text: "Le tableau des fils ! C'est ici qu'on décidait où partaient les messages. Une prise pour la Ville de Brume, une pour les Champs, une pour l'Arche… Mais regardez : tout est mélangé." }
@@ -202,6 +204,7 @@ days:
   - n: 3
     title: Le code
     decor: Le grenier de la station, plein de carnets, de clés de chiffrement et d'une vieille machine à écrire. Par la lucarne, on voit la mer.
+    ambiance: souterrain
     opening:
       - { who: narrateur, text: "Le troisième jour, un premier message arriva. Mais il n'arriva pas d'une seule façon. Il arriva par trois chemins à la fois, comme si quelqu'un voulait être sûr qu'au moins un des trois parviendrait jusqu'aux apprenties." }
       - { who: narrateur, text: "Le premier chemin, ce fut le câble : une suite de lettres crépita sur la vieille machine à écrire. Le deuxième, ce fut le ciel : un faisceau de lumière clignota sur la mer, long, court, long. Et le troisième, ce fut Pigeon lui-même, qui trouva un petit papier glissé sous son aile pendant la nuit, sans savoir qui l'avait mis là." }
@@ -282,6 +285,7 @@ days:
   - n: 4
     title: L'émetteur
     decor: Le sommet de l'antenne, dans le vent et les étoiles. Un émetteur de cuivre et de verre, couvert de cadrans, attend qu'on le réveille.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième jour, au coucher du soleil, les apprenties montèrent tout en haut de l'antenne. Il fallait grimper une échelle de fer qui tournait en spirale autour du grand mât, si haut que les nuages passaient sous leurs pieds." }
       - { who: narrateur, text: "Au sommet, sur une petite plateforme battue par le vent, il y avait l'émetteur. Une machine magnifique, en cuivre et en verre, couverte de cadrans, de boutons et d'une grosse ampoule en forme de goutte. Elle dormait, froide et silencieuse." }
@@ -359,6 +363,7 @@ days:
   - n: 5
     title: Le Concert du Câble
     decor: La station illuminée, au petit matin. Le Grand Câble court de l'antenne jusqu'à l'horizon. La Guitare de l'Arche est posée sur la table de la salle des fils.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième jour, à l'aube, toute la station bourdonnait comme une ruche. Les lampes brillaient, le tableau des fils clignotait de mille couleurs, et le Grand Câble, enfin réparé, filait de l'antenne jusqu'à l'horizon, au-dessus de la mer." }
       - { who: narrateur, text: "Il fallait maintenant répondre à Thessaly. Et cette fois, pas seulement avec un message : avec un concert. Car le Grand Câble était un instrument, disait Pigeon. Il fallait le faire chanter juste pour que la réponse traverse le monde." }

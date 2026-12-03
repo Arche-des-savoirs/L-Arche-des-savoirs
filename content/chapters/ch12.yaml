@@ -54,6 +54,7 @@ days:
   - n: 1
     title: Le Quai de Brume
     decor: Un vieux quai de bois, posé au bord d'un détroit que la brume nocturne avale presque entièrement, des lanternes suspendues à des mâts tordus, une pleine lune pâle au-dessus de ruines à peine devinées sur l'autre rive.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Il était une fois une chaîne de montagnes qu'aucune carte n'avait jamais osé tracer — et qui, pour l'atteindre, obligeait à traverser d'abord un détroit si chargé de brume qu'on n'en voyait jamais l'autre rive. L'Arche se posa en silence au bord d'un vieux quai de bois, les mâts tordus portant encore quelques lanternes allumées." }
       - { who: narrateur, text: "Sur le quai, immobile, une silhouette encapuchonnée attendait déjà, comme si elle les attendait depuis toujours : un vieil homme au visage patient, un sablier accroché à sa ceinture, la main tendue vers elles sans un mot." }
@@ -128,6 +129,7 @@ days:
   - n: 2
     title: Le Prix de la Traversée
     decor: Le même quai, la brume un peu plus dense encore, le Passeur assis sur une caisse renversée, son sablier posé devant lui comme pour une discussion sérieuse.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain soir, le Passeur les attendait assis, son sablier posé devant lui sur une vieille caisse renversée, le sable y coulant si lentement qu'on aurait presque pu compter les grains un par un." }
       - { who: passeur, text: "Avant d'aller plus loin, il faut que vous compreniez une règle simple : je ne traverse jamais personne à vide. Chaque passager doit laisser quelque chose sur ce quai avant d'embarquer." }
@@ -199,6 +201,7 @@ days:
   - n: 3
     title: L'Épreuve de Mémoire
     decor: Le quai, où le Passeur a disposé, à même les planches, de petits objets familiers — une plume, une pièce de carte, un pétale blanc — comme pour une étrange épreuve.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième soir, les trois sœurs trouvèrent, disposés en ligne sur les planches du quai, plusieurs petits objets qu'elles reconnurent aussitôt : une plume d'oiseau, un fragment de parchemin doré, un pétale blanc à peine fané." }
       - { who: passeur, text: "Avant de choisir ce que vous me laisserez, il faut d'abord savoir ce que vous portez déjà. Ces objets ne sont pas les miens. Ce sont des échos de votre propre chemin." }
@@ -269,6 +272,7 @@ days:
   - n: 4
     title: Le Passeur d'Autrefois
     decor: Le bord même de l'eau, où le Passeur s'est assis sur la dernière planche du quai, les pieds presque dans la brume, le regard tourné vers l'autre rive invisible.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième soir, le Passeur les attendait assis tout au bord du quai, les pieds presque dans la brume, le regard perdu vers une rive qu'on ne pouvait toujours pas voir. Il ne se retourna pas tout de suite en les entendant approcher." }
       - { who: passeur, text: "Il y a très longtemps, moi aussi j'étais une simple voyageuse. Enfin, un simple voyageur, à l'époque. J'avais une rive à atteindre, comme vous, et un Passeur devant moi, comme je le suis devenu pour vous aujourd'hui." }
@@ -340,6 +344,7 @@ days:
   - n: 5
     title: La Traversée
     decor: Le quai, à l'aube, la brume encore épaisse sur l'eau mais traversée de premiers rayons dorés ; une barque sombre et silencieuse attend, amarrée, prête à partir.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, une barque sombre attendait déjà, amarrée au bout du quai, silencieuse comme tout ce qui entourait le Passeur. La brume, éclairée par les premiers rayons de l'aube, semblait presque dorée, comme si elle aussi se préparait à ce moment." }
       - { who: passeur, text: "Voici donc le moment. Dites-moi ce que vous choisissez de laisser sur ce quai, et je vous promets de le porter avec tout le soin qu'il mérite." }

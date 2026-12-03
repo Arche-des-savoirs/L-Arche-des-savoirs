@@ -53,6 +53,7 @@ days:
   - n: 1
     title: Le sommet, enfin
     decor: Le sommet de la montagne, balayé par un vent clair, où un vieil homme familier attend, immobile, devant une arche de pierre ancienne gravée de symboles oubliés.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Après la dernière veillée avec Solen, le sentier grimpa une dernière fois, plus abrupt que jamais, jusqu'à déboucher, enfin, sur le sommet de la montagne, balayé par un vent clair et froid." }
       - { who: narrateur, text: "Là, devant une arche de pierre ancienne, gravée de symboles que nul ne semblait plus savoir lire, un vieil homme en manteau rapiécé attendait, immobile, un trousseau de clés à la ceinture." }
@@ -123,6 +124,7 @@ days:
   - n: 2
     title: L'histoire d'Orvane
     decor: Le sommet, au petit matin, où le Veilleur raconte enfin aux trois sœurs l'histoire ancienne qu'il gardait depuis le début de leur voyage.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain matin, le Veilleur rassembla les trois sœurs près de l'arche de pierre, et commença enfin à raconter l'histoire qu'il gardait depuis le début de leur voyage." }
       - { who: veilleur, text: "Il y a très longtemps, cette montagne et toutes les terres que vous avez traversées étaient veillées par un esprit ancien, un renard de lumière nommé Orvane." }
@@ -192,6 +194,7 @@ days:
   - n: 3
     title: Ce que chaque chemin a construit
     decor: Le sommet, où le Veilleur invite les trois sœurs à se remémorer, ensemble, les grandes étapes de leur voyage, avant de franchir l'arche.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, le Veilleur invita les trois sœurs à se remémorer, ensemble, les grandes étapes de leur voyage, avant de franchir enfin l'arche ancienne." }
       - { who: veilleur, text: "Repensez à tout ce chemin, petites voyageuses : Nilo retrouvé, Plume découvert, tant de personnages rencontrés, aidés, parfois perdus de vue. Tout cela a un poids, devant Orvane." }
@@ -261,6 +264,7 @@ days:
   - n: 4
     title: Devant Orvane
     decor: Juste derrière l'arche de pierre, un espace baigné d'une lumière argentée et vacillante, où Orvane, l'antique renard de lumière, attend enfin les trois sœurs.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, le Veilleur conduisit enfin les trois sœurs à travers l'arche de pierre, jusqu'à un espace baigné d'une lumière argentée et vacillante." }
       - { who: narrateur, text: "Là, au centre, se tenait Orvane : un immense renard de lumière, aussi ancien que la montagne elle-même, dont l'éclat tremblait doucement, comme une flamme fatiguée par un trop long hiver." }
@@ -330,6 +334,7 @@ days:
   - n: 5
     title: Le dernier geste
     decor: Devant Orvane, dans la lumière argentée et vacillante de l'esprit ancien, où les trois sœurs s'apprêtent enfin à offrir leur dernier geste, selon la décision prise la veille.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, devant Orvane, dont la lumière argentée vacillait toujours doucement, les trois sœurs s'apprêtèrent enfin à offrir leur dernier geste, selon la décision prise la veille." }
       - { who: veilleur, text: "Tout ce que vous avez vécu a nourri ou affaibli sa lumière. Il reste un dernier geste à faire. Que voulez-vous offrir à Orvane, pour ce moment qui compte plus que tous les autres ? »" }
