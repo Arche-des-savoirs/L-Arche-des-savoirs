@@ -152,14 +152,20 @@ function hashOf(who, text) {
   return createHash('sha1').update(manifestKey(who, text)).digest('hex').slice(0, 16);
 }
 
-/** Signature de la config de voix actuelle d'un personnage (voix + modèle + prompt). Change dès
- * qu'on modifie le casting ou le pilotage de style d'un personnage, même si (who, text) — et donc
- * le hash/nom de fichier — n'a pas bougé. */
-function voiceSig(who) {
+/** Signature de la config de voix actuelle d'un personnage (voix + modèle + prompt), plus la
+ * version de forSpeech() si (et seulement si) le texte contient une élision — un changement de
+ * FORSPEECH_VERSION ne force donc la resynthèse que des répliques réellement concernées. Change
+ * dès qu'on modifie le casting, le pilotage de style d'un personnage, ou forSpeech() pour une
+ * réplique élidée, même si (who, text) — et donc le hash/nom de fichier — n'a pas bougé. */
+function voiceSig(who, text) {
   const cfg = voiceConfigFor(who);
   if (!cfg) return null;
+  // Le champ fs n'est ajouté que si le texte contient une élision, pour que la signature des
+  // répliques sans apostrophe reste strictement identique à avant (pas de resynthèse inutile).
+  const base = { voiceName: cfg.voiceName, model: cfg.model, prompt: cfg.prompt };
+  const payload = ELISION_RE.test(text) ? { ...base, fs: FORSPEECH_VERSION } : base;
   return createHash('sha1')
-    .update(JSON.stringify({ voiceName: cfg.voiceName, model: cfg.model, prompt: cfg.prompt }))
+    .update(JSON.stringify(payload))
     .digest('hex')
     .slice(0, 12);
 }
@@ -218,15 +224,29 @@ function loadFins() {
   return existsSync(FINS_PATH) ? parse(readFileSync(FINS_PATH, 'utf8')) : [];
 }
 
-/** Les voix Chirp3-HD élident mal les contractions françaises (n'est, j'ai, l'Arche, d'étagères,
- * qu'est-ce…) : la lettre avant l'apostrophe est lue comme un mot à part, puis le mot suivant,
- * au lieu d'une liaison. La simple substitution par une apostrophe typographique (’) ne suffit
- * pas — bug confirmé persistant même après régénération forcée avec cette substitution. On
- * « soude » donc le préfixe élidé directement au mot suivant, sans aucune apostrophe, uniquement
- * pour la synthèse (le texte affiché à l'écran garde toujours l'apostrophe d'origine). */
+/** Historique : on avait cru les voix Chirp3-HD incapables de lier correctement les contractions
+ * françaises (n'est, j'ai, l'Arche, d'étagères, qu'est-ce, t'échappe…), et on soudait le préfixe
+ * élidé au mot suivant, sans apostrophe. Vérification poussée le 03/12 (transcription Whisper en
+ * aveugle, plusieurs échantillons, voix Chirp3-HD/Despina) : c'est cette soudure qui casse la
+ * prononciation dès que le résultat forme une syllabe identique au nom d'une lettre de l'alphabet
+ * (« t'échappe » → « téchappe » lu lettre par lettre : « T, E accent, chappe », « té » étant aussi
+ * le nom de la lettre T) — alors que le texte original, apostrophe comprise, est lu correctement.
+ * On se contente donc d'une apostrophe typographique (’), sans retirer de lettres. Voir
+ * FORSPEECH_VERSION ci-dessous : toute future évolution de cette fonction doit l'incrémenter pour
+ * forcer la resynthèse des répliques concernées (celles qui contiennent une élision) — c'est
+ * l'absence d'un tel garde-fou qui a permis à ce bug de passer inaperçu après sa première
+ * introduction, malgré le mécanisme de reprise par signature. */
 function forSpeech(text) {
-  return text.replace(/(\p{L}+)['’](\p{L})/gu, (_m, prefix, nextLetter) => prefix.toLowerCase() + nextLetter);
+  return text.replace(/'/g, '’');
 }
+
+/** Motif d'élision française (lettre + apostrophe + lettre), utilisé uniquement pour savoir si une
+ * réplique est concernée par forSpeech — jamais pour transformer le texte envoyé en synthèse. */
+const ELISION_RE = /\p{L}['’]\p{L}/u;
+
+/** Incrémenter à chaque changement de comportement de forSpeech() : force la resynthèse des seules
+ * répliques dont le texte contient une élision (ELISION_RE), sans toucher au reste du corpus. */
+const FORSPEECH_VERSION = 2;
 
 async function synthesize(apiKey, who, text) {
   const cfg = voiceConfigFor(who);
@@ -286,7 +306,7 @@ async function main() {
     seen.add(key);
     if (!VOICES[who]) continue;
     const hash = hashOf(who, text);
-    const sig = voiceSig(who);
+    const sig = voiceSig(who, text);
     const file = join(AUDIO_DIR, `${hash}.ogg`);
     // Migration : une entrée déjà présente dans voiceManifest.json avant ce correctif n'a pas de
     // signature connue dans le cache. Si le fichier existe déjà sur disque, on suppose qu'il a été
@@ -294,7 +314,11 @@ async function main() {
     const knownSig = sigCache[key] ?? (manifest[key] === hash && existsSync(file) ? sig : undefined);
     const upToDate = manifest[key] === hash && knownSig === sig && existsSync(file);
     manifest[key] = hash;
-    sigCache[key] = sig;
+    // sigCache n'est PAS mis à jour ici : le second passage (plus bas) doit encore pouvoir comparer
+    // sigCache[key] (l'ancienne signature) à la signature actuelle pour décider s'il régénère — une
+    // écriture prématurée ici masquerait tout changement de signature (bug constaté le 03/12 : les
+    // répliques à régénérer étaient correctement comptées ci-dessus mais jamais effectivement
+    // resynthétisées, faute de différence détectable au second passage).
     totalChars += text.length;
     if (FORCE || !upToDate) toGenerate++;
   }
@@ -310,7 +334,7 @@ async function main() {
     const who = key.slice(0, sep);
     const text = key.slice(sep + 1);
     const hash = manifest[key];
-    const currentSig = voiceSig(who);
+    const currentSig = voiceSig(who, text);
     const file = join(AUDIO_DIR, `${hash}.ogg`);
     const upToDate = sigCache[key] === currentSig && existsSync(file);
     if (!FORCE && upToDate) continue;
