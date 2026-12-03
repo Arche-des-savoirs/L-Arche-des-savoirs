@@ -50,6 +50,7 @@ days:
   - n: 1
     title: Le grenier accroché à la montagne
     decor: Un grenier de bois incliné, accroché à flanc de montagne par de lourdes chaînes, rempli de malles ouvertes débordant de lettres jaunies, certaines encore scellées, d'autres éparpillées par le vent.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "La carte vivante mena les trois sœurs jusqu'à un étrange grenier de bois incliné, accroché à la montagne par de lourdes chaînes, dont les fenêtres entrouvertes laissaient échapper des volutes de poussière dorée." }
       - { who: narrateur, text: "À l'intérieur, des malles entières débordaient de lettres jaunies, certaines encore scellées d'un sceau de cire, d'autres éparpillées sur le sol par le vent qui s'engouffrait entre les planches." }
@@ -121,6 +122,7 @@ days:
   - n: 2
     title: Les lettres les plus anciennes
     decor: Un coin reculé du grenier où une pile de lettres particulièrement anciennes, attachée par un ruban rouge délavé, repose sur un petit bureau de bois couvert de poussière.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain, Pigeon guida les trois sœurs vers le coin reculé du grenier, jusqu'au petit bureau de bois où reposait la pile de lettres attachée par le ruban rouge délavé que Maelle avait remarquée la veille." }
       - { who: pigeon, text: "Celles-ci sont les plus anciennes de tout le grenier. Je les porte avec moi depuis si longtemps que j'en ai presque oublié pourquoi je ne les ai jamais livrées." }
@@ -190,6 +192,7 @@ days:
   - n: 3
     title: Apprendre à écrire une lettre
     decor: Un coin de l'atelier aménagé en petit bureau, avec plumes, encriers et papier à lettres, où Pigeon enseigne patiemment l'art presque oublié d'écrire une lettre digne de ce nom.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, Pigeon les conduisit vers un coin du grenier aménagé en petit bureau, où plumes, encriers et papier à lettres les attendaient, soigneusement disposés." }
       - { who: pigeon, text: "Une bonne lettre commence toujours de la même façon : par celui à qui on l'adresse, et pourquoi on prend la peine de lui écrire, plutôt que de simplement le lui dire." }
@@ -260,6 +263,7 @@ days:
   - n: 4
     title: L'histoire de Pigeon
     decor: Le grenier, baigné d'une lumière d'après-midi tamisée par la poussière en suspension, où Pigeon, perché sur une vieille malle, raconte enfin pourquoi il n'a jamais quitté ce lieu.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, Pigeon les attendait, perché sur la plus vieille malle du grenier, le regard tourné vers la fenêtre entrouverte par laquelle filtrait une lumière tamisée par la poussière en suspension." }
       - { who: pigeon, text: "Je crois qu'il est temps que je vous raconte pourquoi je n'ai jamais quitté ce grenier, malgré toutes les lettres que j'aurais pu livrer ailleurs, plus facilement." }
@@ -330,6 +334,7 @@ days:
   - n: 5
     title: La dernière lettre
     decor: Le grenier tout entier, rangé et dépoussiéré par une semaine de travail commun, où Pigeon attend, perché sur le petit bureau, la toute dernière lettre jaunie posée devant lui.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, le grenier tout entier semblait métamorphosé : les malles rangées, les lettres classées avec soin, et Pigeon, perché sur le petit bureau, attendait, la toute dernière lettre jaunie posée devant lui." }
       - { who: pigeon, text: "Celle-ci attend depuis plus longtemps que toutes les autres. Qu'en faites-vous ?" }

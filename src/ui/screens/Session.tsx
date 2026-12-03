@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { NAMES } from '../../engine/profile';
 import { chapterImage, lineImages } from '../../content/images';
+import { startAmbiance, stopAmbiance } from '../../platform/ambiance';
 import { chapter, currentStep, day, finishSession, nextStep, plan, prevStep, route, save, testMode } from '../store';
 import { Card, ChapterHeading, Dialogue, roman } from '../parts/Common';
 import { Tour } from '../parts/Tour';
@@ -30,6 +31,15 @@ export function Session() {
   const d = day.value;
   const step = currentStep.value;
   const progress = save.value.progress;
+
+  // Fond sonore discret derrière la narration, propre au décor du jour (voir content/chapters/*.yaml,
+  // champ « ambiance » ; demande de Hasina du 03/12). Démarre/change à chaque jour, s'arrête à la
+  // sortie de la séance (reprise d'un autre écran, pause entre chapitres...).
+  useEffect(() => {
+    if (d) startAmbiance(d.ambiance);
+  }, [d?.ambiance]);
+  useEffect(() => stopAmbiance, []);
+
   if (!ch || !d || !step || !progress) return null;
   const key = `${progress.step}`;
   const choice = save.value.game.choices.findLast((c) => c.chapter === ch.number);

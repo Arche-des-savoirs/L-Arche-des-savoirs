@@ -49,6 +49,7 @@ days:
   - n: 1
     title: La Convocation
     decor: Un quai de pages à la dérive, suspendu dans un brouillard si épais qu'il avale les sons. Au bout du quai, un immense pupitre de bois sombre, et derrière lui, une silhouette qui n'en finit pas d'écrire.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Il était une fois un tribunal qu'on ne trouvait jamais deux fois au même endroit, parce qu'il flottait, tout simplement, au milieu d'un brouillard où le son ne portait pas. On y arrivait porté par une lettre scellée de cire grise, et on en repartait, disait-on, changé." }
       - { who: narrateur, text: "L'Arche se posa en douceur sur un quai fait de pages reliées entre elles, qui ondulaient doucement comme de l'eau. Tout autour, des étagères immenses flottaient dans le brouillard, silencieuses, chargées de dossiers qu'on ne voyait jamais bouger, et qui pourtant changeaient de place dès qu'on tournait le dos." }
@@ -128,6 +129,7 @@ days:
   - n: 2
     title: Les Couloirs de Papier
     decor: Un dédale de couloirs faits de pages suspendues, chacune menant à une salle différente. Au sol, des fragments de dossiers oubliés, à moitié effacés.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Le deuxième jour, la porte de papier s'ouvrit sur un dédale. Des couloirs entiers faits de pages suspendues dans le vide, reliées entre elles par du fil et par rien d'autre, qui ondulaient doucement au passage des apprenties." }
       - { who: narrateur, text: "Chaque couloir menait à une salle. Et chaque salle, semblait-il, testait un savoir différent : ici les chiffres, là les mots, plus loin les grandes histoires du monde. Nilo avançait en tête, reniflant l'air comme s'il pouvait sentir le bon chemin." }
@@ -201,6 +203,7 @@ days:
   - n: 3
     title: Le Prisonnier de Pages
     decor: Une cellule faite de pages blanches empilées en murs, sans porte visible. Au centre, une silhouette figée, pâle comme du papier neuf.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Le troisième jour, les apprenties s'approchèrent de la cellule de pages blanches. Il n'y avait pas de barreaux, pas de serrure : seulement des murs faits de centaines de feuilles empilées, si serrées qu'aucune lumière ne passait entre elles." }
       - { who: narrateur, text: "Au centre, debout, parfaitement immobile, se tenait une silhouette. Un homme, ou ce qui en restait : la peau pâle comme du papier neuf, les yeux ouverts mais vides, comme deux pages qu'on aurait oublié de remplir." }
@@ -278,6 +281,7 @@ days:
   - n: 4
     title: La Trappe sous le Tribunal
     decor: Une salle basse, humide, où le sol de pages devient fragile. Au centre, une trappe de métal noirci, entrouverte sur un puits sans fond.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Le quatrième jour, Trame, le prisonnier aux bribes retrouvées, guida les apprenties jusqu'à une salle basse qu'il connaissait, disait-il, « d'avant, de quand j'étais encore tout entier »." }
       - { who: narrateur, text: "Le sol, ici, n'était plus fait de pages solides, mais de feuilles humides, presque molles, qui s'enfonçaient un peu sous les pas. Au centre de la salle se trouvait une trappe de métal noirci, entrouverte, et de cette ouverture montait un souffle froid." }
@@ -353,6 +357,7 @@ days:
   - n: 5
     title: Le Jugement
     decor: La grande salle du Tribunal, cerclée de silhouettes de papier assises en demi-cercle. Le pupitre du Scribe domine la scène, et au loin, la trappe du puits reste entrouverte.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Le cinquième jour, le Scribe convoqua les apprenties dans la grande salle du Tribunal. Elle n'était pas immense comme la salle du trône de la Reine : elle était pire, d'une certaine façon, parce qu'elle était pleine de monde, et que ce monde n'avait pas de visage." }
       - { who: narrateur, text: "En demi-cercle, assises sur des bancs de pages pliées, se tenaient des dizaines de silhouettes de papier, immobiles, muettes, qui tournaient toutes la tête en même temps quand les apprenties entrèrent. Le jury." }

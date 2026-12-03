@@ -48,6 +48,7 @@ days:
   - n: 1
     title: Les remparts
     decor: Un vieux port entouré de remparts. Les maisons n'ont plus de portes, les ruelles pavées luisent de brume.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Au-delà des Champs, sur la côte, se dresse une ville de pierre aux toits pointus : la Ville de Brume. Autrefois, on l'appelait la Ville des Mille Noms, parce que chacun de ses habitants avait un nom qui chantait." }
       - { who: narrateur, text: "Thessaly y mène les apprenties par un matin pâle. Les remparts sont hauts, couverts de lierre gris. Le port est silencieux. Et dans les ruelles pavées, quelque chose ne va pas : les maisons n'ont plus de portes." }
@@ -122,6 +123,7 @@ days:
   - n: 2
     title: Le marché
     decor: Une place de marché aux étals vides. Les marchands ne savent plus le prix de rien.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le deuxième jour, les apprenties descendent au marché. C'est une grande place ronde, entourée d'arcades, où se pressent d'habitude des centaines de marchands venus de toutes les mers." }
       - { who: narrateur, text: "Mais aujourd'hui, les étals sont presque vides. Les marchands restent derrière leurs paniers, le regard perdu. Ils ne savent plus le prix de rien. L'un vend une pomme pour mille pièces, un autre donne un tapis pour un caillou." }
@@ -196,6 +198,7 @@ days:
   - n: 3
     title: La mairie des Noms
     decor: Une mairie aux grandes tables couvertes de registres. Les pages se sont vidées de leurs noms.
+    ambiance: bois
     opening:
       - { who: narrateur, text: "Le troisième jour, Thessaly conduit les apprenties à la mairie de la ville, un grand bâtiment aux colonnes blanches, surmonté d'une horloge arrêtée." }
       - { who: narrateur, text: "À l'intérieur, une salle immense est remplie de registres, alignés sur des étagères jusqu'au plafond. Chaque registre contient les noms des habitants : ceux qui sont nés ici, ceux qui se sont mariés ici, ceux qui y ont vécu." }
@@ -268,6 +271,7 @@ days:
   - n: 4
     title: La Tour de Garde
     decor: Une tour de pierre au bout du port. Son gardien, le Veilleur, tient un trousseau de clés rouillées.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, le ciel est couleur de cendre. Au bout du port, la Tour de Garde se dresse sur un rocher noir, battu par les vagues. C'est d'elle que les veilleurs d'autrefois surveillaient la mer et allumaient le grand feu pour guider les navires." }
       - { who: narrateur, text: "Devant la porte de la Tour, un vieil homme en manteau rapiécé tient un trousseau de clés rouillées. Il en essaie une, puis une autre, puis une autre, sans jamais trouver la bonne." }
@@ -341,6 +345,7 @@ days:
   - n: 5
     title: La nuit de la décision
     decor: La place de la ville, de nuit. La canne de Thessaly tremble doucement, posée au milieu des apprenties.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "La nuit est tombée sur la Ville de Brume. Sur la grande place, les apprenties se sont assises en cercle, avec Plume, Nilo et Mouf. Personne n'a envie de dormir." }
       - { who: narrateur, text: "Au milieu du cercle, la canne de Thessaly est posée sur les pavés. Sa lumière bat toujours. Et de temps en temps, elle frémit, comme si elle voulait montrer un chemin." }

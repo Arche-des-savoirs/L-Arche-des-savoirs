@@ -52,6 +52,7 @@ days:
   - n: 1
     title: La galerie creusée dans la roche
     decor: Une galerie tout en longueur, creusée à même la roche de la montagne, ses murs couverts de tableaux anciens dont les scènes peintes semblent, par instants, bouger très lentement.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "La carte vivante conduisit les trois sœurs vers une galerie tout en longueur, creusée à même la roche de la montagne, ses murs couverts de tableaux anciens aux cadres dorés." }
       - { who: narrateur, text: "En s'approchant du premier tableau, représentant un champ de blé doré sous un ciel d'été, Axelle crut voir, l'espace d'un instant, les épis de blé onduler doucement, comme sous l'effet d'un vent réel." }
@@ -123,6 +124,7 @@ days:
   - n: 2
     title: Les tableaux les plus anciens
     decor: Le fond de la galerie, plus sombre, où les tableaux les plus anciens, aux couleurs ternies par le temps, semblent pourtant receler, sous leur patine, une lumière particulière.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le lendemain, Trame les guida vers le fond de la galerie, plus sombre, où les tableaux les plus anciens, aux couleurs ternies par le temps, semblaient pourtant receler, sous leur patine, une lumière particulière." }
       - { who: trame, text: "Ceux-ci datent d'avant ma propre mémoire. J'ai hérité de ces fils, un jour, sans savoir exactement qui les avait tissés en premier." }
@@ -192,6 +194,7 @@ days:
   - n: 3
     title: Apprendre à tisser un fil
     decor: Le centre de la galerie, où Trame déploie, entre ses mains de lumière, plusieurs fils scintillants qu'elle propose aux trois sœurs d'apprendre à manier à leur tour.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, Trame les attendait au centre de la galerie, plusieurs fils scintillants déployés entre ses mains de lumière, comme une toile encore inachevée." }
       - { who: trame, text: "Tisser un fil n'est pas très difficile, en soi. Le plus dur, c'est de choisir avec sincérité ce que l'on veut relier, et pourquoi." }
@@ -262,6 +265,7 @@ days:
   - n: 4
     title: Le tableau vide
     decor: Le tout fond de la galerie, où un unique cadre doré, resté vide depuis toujours, attend contre le mur de pierre, entouré de fils scintillants qui ne demandent qu'à s'y rattacher.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le quatrième jour, Trame les mena jusqu'au tout fond de la galerie, où un unique cadre doré, resté vide depuis toujours, attendait contre le mur de pierre, entouré de fils scintillants qui ne demandaient qu'à s'y rattacher." }
       - { who: trame, text: "Celui-ci attend depuis plus longtemps que tous les autres tableaux réunis. Aucun voyageur, jusqu'à présent, n'a jamais su quoi en faire." }
@@ -331,6 +335,7 @@ days:
   - n: 5
     title: Le dernier fil
     decor: Le fond de la galerie, de nouveau, où le cadre doré, toujours vide, attend, entouré des fils scintillants de Trame, prêts à se tendre vers lui dès que les sœurs auront choisi.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le cinquième jour, Trame les attendait au pied du cadre vide, ses fils scintillants déjà tendus en demi-cercle, prêts à se resserrer dès que les sœurs auraient fait leur choix." }
       - { who: trame, text: "Il ne reste qu'un seul tableau vide, au fond de la galerie. Que décidez-vous d'y tisser ?" }

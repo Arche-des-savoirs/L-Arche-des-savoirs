@@ -50,6 +50,7 @@ days:
   - n: 1
     title: Le plateau suspendu
     decor: Un plateau rocheux suspendu au-dessus d'une mer de nuages, battu par un vent doux, où une immense silhouette de brume se dresse, immobile, dominant tout le paysage environnant.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "La carte vivante mena les trois sœurs toujours plus haut, jusqu'à un plateau rocheux suspendu au-dessus d'une véritable mer de nuages, où le vent soufflait doucement entre les pierres." }
       - { who: narrateur, text: "Au centre du plateau se dressait une silhouette immense, faite tout entière de brume argentée, immobile, dominant le paysage comme une montagne vivante." }
@@ -121,6 +122,7 @@ days:
   - n: 2
     title: Ce que révèle la brume
     decor: Le même plateau, à l'aube, où la brume se dissipe lentement sous les premiers rayons du soleil, révélant un panorama vertigineux sur toute la chaîne de montagnes environnante.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le lendemain, à l'aube, la Reine les attendait déjà, et sous les premiers rayons du soleil, la brume qui l'entourait commença à se dissiper lentement, révélant un panorama vertigineux sur toute la chaîne de montagnes." }
       - { who: reine, text: "Regardez bien, petites voyageuses. Ce spectacle ne dure jamais longtemps, et peu de voyageurs ont la patience de l'attendre." }
@@ -190,6 +192,7 @@ days:
   - n: 3
     title: Les voyageurs d'autrefois
     decor: Un recoin du plateau où quelques pierres levées, usées par le temps, portent encore les traces à peine lisibles de noms et de symboles gravés par d'anciens voyageurs.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, la Reine les conduisit vers un recoin du plateau où quelques pierres levées, usées par le temps, portaient encore les traces à peine lisibles de noms et de symboles gravés." }
       - { who: reine, text: "Voici ce qui reste de certains voyageurs venus avant vous. Tous n'ont pas su m'honorer comme il se devait, et certains l'ont payé d'un détour bien plus long que nécessaire." }
@@ -259,6 +262,7 @@ days:
   - n: 4
     title: Se préparer à répondre
     decor: Le plateau, dans la lumière dorée du crépuscule, où les trois sœurs discutent longuement, à l'écart de la Reine, pour décider ensemble de la meilleure façon d'honorer leur passage.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs s'installèrent à l'écart, dans la lumière dorée du crépuscule, pour discuter longuement de la meilleure façon d'honorer leur passage par le royaume de la Reine." }
       - { who: axelle, text: "Je pense qu'on devrait juste lui montrer qu'on la respecte vraiment, sans se compliquer la vie." }
@@ -328,6 +332,7 @@ days:
   - n: 5
     title: L'hommage à la Reine
     decor: Le plateau suspendu, baigné par la première lumière du matin, où la Reine attend, immobile, que les trois sœurs viennent enfin répondre à sa question.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième jour, la Reine les attendait, immobile au centre du plateau, baigné par la première lumière du matin, sa silhouette de brume plus calme que jamais." }
       - { who: reine, text: "On me demande rarement la permission avant de traverser mon royaume. Vous, pourtant, vous l'avez fait. Comment comptez-vous honorer ce passage ?" }

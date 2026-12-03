@@ -49,6 +49,7 @@ days:
   - n: 1
     title: Le gouffre sans fond
     decor: Le bord d'un gouffre immense, dont le fond se perd dans une brume épaisse, traversé par une unique nacelle d'osier et de corde, amarrée à un poteau de bois sculpté.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le sentier, après la clairière de Nilo, s'acheva brusquement au bord d'un gouffre immense, dont le fond se perdait dans une brume épaisse, impossible à sonder du regard." }
       - { who: narrateur, text: "Une unique nacelle d'osier et de corde, amarrée à un poteau de bois sculpté, se balançait doucement au-dessus du vide, sous la garde d'un homme robuste au visage buriné." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Lire le vent
     decor: Le bord du gouffre, au petit matin, où le capitaine enseigne aux trois sœurs les rudiments de la lecture du vent, à travers de petits signes dans le ciel et sur les câbles.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain matin, le capitaine entreprit d'enseigner aux trois sœurs les rudiments de la lecture du vent, à travers de petits signes dans le ciel et sur les câbles de la nacelle." }
       - { who: capitaine, text: "Regardez bien les nuages, petites voyageuses : s'ils filent vite et bas, le vent, en général, ne tardera pas à forcir encore davantage." }
@@ -188,6 +190,7 @@ days:
   - n: 3
     title: L'histoire d'une traversée manquée
     decor: Le bord du gouffre, où le capitaine raconte aux trois sœurs une ancienne traversée manquée, qui l'a rendu particulièrement prudent face au vent.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième jour, tandis que le vent soufflait toujours en rafales irrégulières, le capitaine raconta aux trois sœurs une ancienne traversée qui avait mal tourné, il y a bien des années." }
       - { who: capitaine, text: "J'étais jeune, impatient, et j'ai voulu traverser malgré un vent bien trop fort. La nacelle a failli se renverser, à mi-chemin, au-dessus du gouffre." }
@@ -257,6 +260,7 @@ days:
   - n: 4
     title: Se décider face au vent
     decor: Le bord du gouffre, dans la lumière grise du petit matin, où les trois sœurs retrouvent le capitaine pour lui annoncer, enfin, leur décision.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent le capitaine au bord du gouffre, dans la lumière grise du petit matin, prêtes à lui annoncer leur décision." }
       - { who: capitaine, text: "Le vent forcit, et le gouffre ne pardonne pas les erreurs. Voulez-vous attendre que le ciel se calme, ou préférez-vous traverser tout de suite, au risque d'un vol plus agité ?" }
@@ -322,6 +326,7 @@ days:
   - n: 5
     title: La traversée du gouffre
     decor: Le bord du gouffre, dans la lumière du matin, où la nacelle, enfin prête, attend que les trois sœurs embarquent pour la grande traversée.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la lumière du matin, la nacelle, enfin prête selon la décision prise la veille, attendait que les trois sœurs embarquent pour la grande traversée du gouffre." }
       - { who: capitaine, text: "Le vent forcit, et le gouffre ne pardonne pas les erreurs. Voulez-vous attendre que le ciel se calme, ou préférez-vous traverser tout de suite, au risque d'un vol plus agité ?" }

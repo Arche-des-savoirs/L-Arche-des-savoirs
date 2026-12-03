@@ -48,6 +48,7 @@ days:
   - n: 1
     title: Le jardin vide
     decor: Les Champs de l'Arche au crépuscule. Les épis sont gris, la brume rampe entre les sillons.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le lendemain, l'Arche se réveille sans un grain dans ses greniers. Les cuisiniers ouvrent les sacs : vides. Les boulangers ouvrent les huches : vides. Même les souris de l'Arche, qui ont toujours un petit stock caché, se grattent la tête." }
       - { who: narrateur, text: "Thessaly mène les apprenties à l'avant du navire, là où s'étendent les Champs de l'Arche, de grandes prairies suspendues au-dessus de la mer. D'habitude, le blé y ondule comme une mer d'or." }
@@ -124,6 +125,7 @@ days:
   - n: 2
     title: Le champ de blé
     decor: Un champ immense où le blé repousse par endroits, doré au milieu de la brume grise.
+    ambiance: marche
     opening:
       - { who: narrateur, text: "Le deuxième jour, le soleil se lève rouge sur les Champs. Au milieu du gris, une bande de blé doré brille déjà, là où les graines ont été rallumées hier. Elle ondule doucement, comme si elle respirait." }
       - { who: thessaly, text: "Aujourd'hui, nous faisons repousser le blé. Mais attention : la terre de l'Arche est juste. Elle ne donne qu'à ceux qui partagent justement. Chaque sillon a droit à sa part." }
@@ -196,6 +198,7 @@ days:
   - n: 3
     title: Le verger
     decor: Un verger aux pommiers gris. Quelques pommes rouges brillent encore sous la brume.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le troisième jour, la route mène au verger de l'Arche. Les pommiers sont alignés comme une armée endormie, gris de la racine à la cime. Pas une fleur, pas une feuille verte. Seules quelques pommes rouges brillent encore, cachées sous la brume, comme des lanternes oubliées." }
       - { who: thessaly, text: "Le verger a oublié les saisons. Il ne sait plus quand fleurir, ni quand donner ses fruits. Il faut lui rappeler le temps qui passe : le printemps, l'été, l'automne, l'hiver." }
@@ -268,6 +271,7 @@ days:
   - n: 4
     title: Le moulin
     decor: Un vieux moulin à vent dont les ailes sont immobiles. À ses pieds, un épouvantail grisâtre se penche lentement.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le quatrième jour, un bruit manque dans les Champs : le grand moulin de l'Arche s'est tu. Ses quatre ailes, larges comme des voiles de navire, sont immobiles contre le ciel. Sans lui, pas de farine, et sans farine, pas de pain pour personne." }
       - { who: narrateur, text: "Au pied du moulin, un épouvantail grisâtre se penche lentement, d'un côté puis de l'autre, comme quelqu'un qui cherche ses lunettes." }
@@ -342,6 +346,7 @@ days:
   - n: 5
     title: Le Concert de la Récolte
     decor: Au centre des Champs, la Guitare de l'Arche est posée sur une meule de foin. Le blé attend sa musique.
+    ambiance: calme
     opening:
       - { who: narrateur, text: "Le cinquième soir, tout le peuple de l'Arche se rassemble dans les Champs. Les cuisiniers, les mousses, les vieux archivistes en robe, même les souris. Au centre, posée sur une meule de foin, la Guitare de l'Arche attend." }
       - { who: thessaly, text: "Ce soir, nous jouons la Mélodie de la Récolte. C'est la plus vieille chanson de l'Arche : elle fait pousser chaque plante qui l'entend. Mais il lui manque une gerbe pour être complète." }

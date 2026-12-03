@@ -49,6 +49,7 @@ days:
   - n: 1
     title: La mer intérieure
     decor: Une vaste mer intérieure enfermée entre de hautes falaises, dont les marées montent et descendent à un rythme étrangement irrégulier, ponctuée d'immenses horloges de pierre à demi englouties.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le chemin, au sortir de la Bibliothèque sans Fin, déboucha sur une vaste mer intérieure enfermée entre de hautes falaises, où des marées étranges montaient et descendaient à un rythme irrégulier." }
       - { who: narrateur, text: "Çà et là, d'immenses horloges de pierre émergeaient à moitié des eaux, certaines tournant trop vite, d'autres s'étant complètement arrêtées." }
@@ -119,6 +120,7 @@ days:
   - n: 2
     title: Ce qui ne va pas
     decor: Le bord de la mer intérieure, où Chrono montre aux trois sœurs l'horloge la plus abîmée, dont les rouages tordus ne tournent presque plus.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le lendemain, Chrono conduisit les trois sœurs vers l'horloge la plus abîmée de toute la mer, dont les rouages tordus ne tournaient presque plus." }
       - { who: chrono, text: "Voici le problème, petites voyageuses. Cette horloge, la plus ancienne de toutes, s'est déréglée il y a longtemps, et elle entraîne, peu à peu, toutes les autres avec elle." }
@@ -188,6 +190,7 @@ days:
   - n: 3
     title: Le passé de Chrono
     decor: L'atelier de Chrono, une petite cabane de bois flottant au bord de la mer, remplie d'outils, de rouages de rechange et de vieux dessins d'horloges disparues.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le troisième jour, Chrono invita les trois sœurs dans son atelier, une petite cabane flottante remplie d'outils, de rouages de rechange et de vieux dessins d'horloges disparues." }
       - { who: rafaelle, text: "Depuis combien de temps vivez-vous ici, à réparer ces horloges, tout seul ?" }
@@ -256,6 +259,7 @@ days:
   - n: 4
     title: Se décider
     decor: Le bord de la mer intérieure, dans la lumière grise du petit matin, où les trois sœurs retrouvent Chrono pour lui annoncer, enfin, leur décision.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le quatrième jour, les trois sœurs retrouvèrent Chrono au bord de la mer, dans la lumière grise du petit matin, prêtes à lui annoncer leur décision." }
       - { who: chrono, text: "Le temps, par ici, se dérègle plus vite que je ne peux le réparer. Voulez-vous m'aider, ou préférez-vous poursuivre votre chemin sans vous attarder ?" }
@@ -321,6 +325,7 @@ days:
   - n: 5
     title: Le temps qui avance
     decor: Le bord de la mer intérieure, dans la lumière dorée de la fin de journée, où Chrono et les trois sœurs achèvent, chacune à leur façon, le travail entrepris ensemble.
+    ambiance: mer
     opening:
       - { who: narrateur, text: "Le cinquième jour, dans la lumière dorée de la fin de journée, Chrono et les trois sœurs achevèrent, chacune à sa façon, le travail entrepris ensemble au bord de la mer intérieure." }
       - { who: chrono, text: "Quelle que soit l'aide que vous m'avez offerte cette semaine, sachez qu'elle a compté, bien plus que vous ne l'imaginez." }

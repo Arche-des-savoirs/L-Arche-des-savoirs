@@ -53,6 +53,7 @@ days:
   - n: 1
     title: L'atelier abandonné
     decor: Un atelier creusé à flanc de montagne, ses murs couverts d'outils rouillés, d'engrenages suspendus et de plans griffonnés, où repose, sous un grand drap poussiéreux, une forme immobile aux allures humaines.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "La carte vivante les guida à travers un sentier étroit jusqu'à un atelier creusé à flanc de montagne, ses murs couverts d'outils rouillés, d'engrenages suspendus, et de plans griffonnés que personne n'avait relus depuis bien longtemps." }
       - { who: narrateur, text: "Au centre de la pièce, sous un grand drap gris couvert de poussière, reposait une forme immobile, étrangement haute, aux allures presque humaines." }
@@ -124,6 +125,7 @@ days:
   - n: 2
     title: Le réveil de Rouage
     decor: Le même atelier, en plein jour cette fois, le drap gris retiré et plié dans un coin, révélant un automate de bronze assis, immobile, ses yeux de verre encore ternes.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le lendemain, les trois sœurs retirèrent entièrement le drap gris, révélant un automate de bronze assis bien droit, ses yeux de verre encore ternes, comme recouverts d'une fine poussière du temps." }
       - { who: rafaelle, text: "Il a une forme presque humaine... Je me demande qui l'a construit, et pourquoi il a fini seul, ici, oublié de tous." }
@@ -194,6 +196,7 @@ days:
   - n: 3
     title: Ce que fabriquait Rouage
     decor: Un établi couvert de petites inventions inachevées — montres étranges, jouets mécaniques, oiseaux de métal aux ailes repliées — que Rouage redécouvre une à une avec une émotion grandissante.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le troisième jour, Rouage les conduisit, à petits pas encore mal assurés, vers un établi couvert de petites inventions inachevées : des montres étranges, des jouets mécaniques, et plusieurs oiseaux de métal aux ailes repliées." }
       - { who: rouage, text: "Je crois... je crois que c'était mon travail. Aider mon créateur à fabriquer ces petites merveilles, une pièce à la fois, avec toute la patience qu'il me fallait." }
@@ -264,6 +267,7 @@ days:
   - n: 4
     title: Le souvenir retrouvé
     decor: L'atelier, baigné d'une lumière d'après-midi poussiéreuse, où Rouage, assis sur un vieux tabouret, raconte enfin, pièce par pièce, le souvenir qui lui était resté inaccessible depuis si longtemps.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le quatrième jour, Rouage les attendait déjà, assis sur un vieux tabouret, ses yeux de verre fixés sur un point lointain, comme s'il revivait, encore une fois, un souvenir tout juste retrouvé." }
       - { who: rouage, text: "Je me souviens, maintenant. Mon créateur est parti chercher une pièce rare, loin dans la montagne, pour terminer le dernier oiseau. Une tempête s'est levée ce jour-là, et il n'est jamais rentré." }
@@ -334,6 +338,7 @@ days:
   - n: 5
     title: Le choix de l'atelier
     decor: L'atelier tout entier, rangé et dépoussiéré par une semaine de travail commun, où Rouage attend, assis bien droit, le petit oiseau de métal posé devant lui sur l'établi.
+    ambiance: feu
     opening:
       - { who: narrateur, text: "Le cinquième jour, l'atelier tout entier semblait transformé : rangé, dépoussiéré, les outils reposant enfin à leur place, et Rouage, assis bien droit, attendait, le petit oiseau de métal posé devant lui sur l'établi." }
       - { who: rouage, text: "Je suis vieux, mes rouages grincent, et je ne sers plus à grand-chose. Vous pourriez me démonter pour vos outils — j'ai de belles pièces. Ou alors... c'est à vous de voir, maintenant." }

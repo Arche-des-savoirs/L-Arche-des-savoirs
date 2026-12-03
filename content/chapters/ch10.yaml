@@ -51,6 +51,7 @@ days:
   - n: 1
     title: La Tache d'Encre
     decor: La Salle des Cartes, tout en haut de l'Arche — une tour ronde tapissée de parchemins, où un astrolabe doré tourne lentement au plafond comme un ciel miniature.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Il était une fois une carte qui n'était jamais tout à fait finie — et qui, pour la première fois depuis que l'Arche voguait, venait pourtant de l'être. Nilo grimpa les marches de la tour quatre à quatre, la Carte Vivante serrée contre lui comme un trésor trop grand pour ses bras." }
       - { who: nilo, text: "Elle est complète ! Enfin, je crois. Elle a arrêté de me mordre les doigts, en tout cas, ce qui est plutôt bon signe." }
@@ -129,6 +130,7 @@ days:
   - n: 2
     title: Boussoles Sans Nord
     decor: Une véranda circulaire accolée au Hall des Cartes, pleine d'instruments anciens — boussoles, sextants, cadrans solaires — tous légèrement différents les uns des autres.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le lendemain, les trois sœurs trouvèrent, à l'entrée de la tour, une petite véranda qu'elles n'avaient jamais remarquée : une pièce ronde pleine d'instruments de navigation suspendus, qui tintaient doucement les uns contre les autres au moindre courant d'air." }
       - { who: narrateur, text: "Nilo s'empara aussitôt d'une boussole dorée posée sur un coussin de velours, et son aiguille se mit à tourner, encore et encore, incapable de se fixer sur une direction." }
@@ -201,6 +203,7 @@ days:
   - n: 3
     title: La Légende Blanche
     decor: Une alcôve du Hall des Cartes où sont rangés, sur un pupitre incliné, de très vieux atlas et un grand livre ouvert sur une page intitulée « Légende ».
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le troisième matin, Nilo trouva, posé en évidence sur un pupitre, un très vieux livre ouvert sur une page qui portait un seul mot en haut : « Légende ». En dessous, une longue colonne de petits symboles — une montagne, une rivière, un pont, une tour — chacun accompagné de son explication." }
       - { who: narrateur, text: "Tous les symboles avaient leur ligne d'explication, bien nette, bien lisible. Sauf un, tout en bas de la page : un simple cercle doré, pâle comme une lune de jour, à côté duquel la ligne était restée vide — blanche, comme si personne n'avait encore trouvé les mots pour la remplir." }
@@ -273,6 +276,7 @@ days:
   - n: 4
     title: Dame Cartéa
     decor: Le cœur du Hall des Cartes, où un immense globe doré flotte au-dessus d'un socle, tournant lentement sur lui-même sans que rien ne le pousse.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le quatrième matin, quand les trois sœurs entrèrent dans le Hall des Cartes, le grand astrolabe du plafond s'était tu, et au centre de la pièce flottait, désormais, un globe doré immense, qui tournait lentement sur lui-même sans le moindre bruit, sans le moindre fil pour le soutenir." }
       - { who: narrateur, text: "Devant ce globe se tenait enfin, bien visible, une femme grande et droite, vêtue d'une longue robe grise semée de minuscules étoiles cousues, qui ressemblaient de près à des points de repère sur une carte. Elle tenait, à la main, une plume fine et un compas doré." }
@@ -346,6 +350,7 @@ days:
   - n: 5
     title: Le Nom des Terres
     decor: La Salle des Cartes au grand complet, le globe doré immobile, la grande carte étalée, l'astrolabe silencieux comme pour mieux écouter.
+    ambiance: vent
     opening:
       - { who: narrateur, text: "Le cinquième jour, la Salle des Cartes semblait avoir retenu son souffle depuis l'aube. Dame Cartéa attendait déjà au centre de la pièce, debout devant la grande carte où brillait toujours, patiente, la tache dorée sans nom." }
       - { who: cartea, text: "Voici donc le moment. Cette terre attend un nom depuis plus longtemps que vous ne l'imaginez. Avant que je vous laisse le lui donner, montrez-moi comment vous comptez mériter ce droit." }

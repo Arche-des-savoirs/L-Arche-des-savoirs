@@ -8,6 +8,7 @@ import type { Fin as FinEntry } from '../../content/schema';
 import { chapterOf } from '../../content/chapters';
 import { epilogueImage, finBadgeImage, finLineImages } from '../../content/images';
 import { playSting } from '../../platform/audio';
+import { startAmbiance, stopAmbiance } from '../../platform/ambiance';
 import { dispatch, finishFinalSession, route, save } from '../store';
 import { Card, Dialogue, roman } from '../parts/Common';
 import { VoteFinal } from '../parts/VoteFinal';
@@ -124,6 +125,16 @@ function Souvenir({ fin, onDone }: { fin: FinEntry; onDone: () => void }) {
 
 export function Fin() {
   const [phase, setPhase] = useState<Phase>(initialPhase);
+
+  // Fond sonore discret de la fin (voir content/fins.yaml, champ « ambiance » ; demande de Hasina du
+  // 03/12). Démarre dès que le résultat du vote est connu (donc avant le récit lui-même), s'arrête à
+  // la sortie de l'écran de fin.
+  const finResult = save.value.game.final?.result;
+  const finAmbiance = finResult ? finOf(finResult)?.ambiance : undefined;
+  useEffect(() => {
+    if (finAmbiance) startAmbiance(finAmbiance);
+  }, [finAmbiance]);
+  useEffect(() => stopAmbiance, []);
 
   if (phase === 'vote') {
     const doors = openDoors(save.value.game.counters);
