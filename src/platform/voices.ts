@@ -80,14 +80,26 @@ export function preferredVoiceName(voices: VoiceInfo[]): string | undefined {
  * ambiguïtés de rendu de l'apostrophe droite (') sur certains moteurs. */
 export const forSpeech = (text: string) => text.replace(/'/g, '’');
 
-/** Lit un texte. Hors ligne, seule une voix locale fonctionne : on la préfère. */
+/**
+ * Lit un texte. Hors ligne, seule une voix locale fonctionne : on la préfère.
+ *
+ * Bug corrigé le 04/12 (signalé par Hasina : « voix par défaut » robotique entendue par
+ * intermittence sur les questions d'exercice) : la voix demandée (`voiceName`, par défaut
+ * « Google français (en ligne) », voir preferredVoiceName ci-dessus) était cherchée dans `all`
+ * (TOUTES les voix vues par le navigateur), sans tenir compte du filtre hors-ligne — alors que le
+ * repli (si aucune correspondance) cherchait bien dans `usable`. Résultat : hors ligne, ou réseau
+ * instable, la voix en ligne était quand même sélectionnée, échouait à se synthétiser, et Windows
+ * basculait sur sa voix système par défaut (pas forcément fr-FR, pas forcément la meilleure) — un
+ * repli invisible, différent du repli assumé de sayLine() (voir src/ui/voice.ts) qui lui choisit
+ * explicitement say(). Fix : chercher la voix demandée dans `usable` également, pas dans `all`.
+ */
 export function speak(text: string, voiceName?: string, rate = 0.95): boolean {
   const synth = globalThis.speechSynthesis;
   if (!synth || typeof SpeechSynthesisUtterance === 'undefined') return false;
   const all = synth.getVoices();
   const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
   const usable = frenchVoices(all).filter((v) => online || v.localService);
-  const voice = all.find((v) => v.name === voiceName) ?? usable[0];
+  const voice = usable.find((v) => v.name === voiceName) ?? usable[0];
   synth.cancel();
   const u = new SpeechSynthesisUtterance(forSpeech(text));
   u.lang = voice?.lang ?? 'fr-FR';
