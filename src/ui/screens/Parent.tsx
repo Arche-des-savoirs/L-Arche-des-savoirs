@@ -14,6 +14,7 @@ import { dispatch, jumpTo, lastError, parentDecide, replaceSave, resetEverything
 import { CHAPTERS } from '../../content/chapters';
 import { say } from '../voice';
 import { Card } from '../parts/Common';
+import { checkForUpdate, checkingUpdate } from '../../pwa';
 
 const SUBJECT_LABELS: Record<Subject, string> = { maths: 'Maths', francais: 'Français', sciences: 'Sciences', 'histoire-geo': 'Histoire-géo', espagnol: 'Espagnol', musique: 'Musique' };
 const fmtDate = (t: number) => new Date(t).toLocaleString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -389,6 +390,28 @@ function Reglages({ now }: { now: number }) {
             </button>
           </div>
         )}
+      </Card>
+
+      <Card title="Mise à jour">
+        <p>
+          Version installée sur cette tablette : <strong>{__APP_VERSION__}</strong>.
+        </p>
+        <button
+          class="ui-btn ui-btn-main"
+          disabled={checkingUpdate.value}
+          onClick={async () => {
+            const result = await checkForUpdate();
+            setMsg(
+              result === 'indisponible'
+                ? "Vérification impossible : le mode hors ligne n'est pas encore prêt sur cet appareil."
+                : result === 'mise-a-jour'
+                  ? 'Nouvelle version trouvée : la page va se recharger automatiquement dans un instant.'
+                  : `Déjà à jour (${__APP_VERSION__}).`
+            );
+          }}
+        >
+          {checkingUpdate.value ? 'Vérification…' : 'Vérifier la mise à jour'}
+        </button>
       </Card>
 
       <Card title="Sauvegarde">
