@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { forSpeech, frenchVoices, loadFrenchVoices, loadVoices } from '../../src/platform/voices';
+import { forSpeech, frenchVoices, loadFrenchVoices, loadVoices, speak } from '../../src/platform/voices';
 
 const v = (name: string, lang: string, localService: boolean) => ({ name, lang, localService }) as SpeechSynthesisVoice;
 const all = [
@@ -61,6 +61,39 @@ describe('préférence fr-FR', () => {
   it('met le français de France avant le Canada, même écrit fr_FR', () => {
     const list = [v('français Canada', 'fr_CA', true), v('français France', 'fr_FR', true)];
     expect(frenchVoices(list).map((x) => x.name)).toEqual(['français France', 'français Canada']);
+  });
+});
+
+describe('speak() — repli hors ligne (bug signalé par Hasina le 04/12 : « voix par défaut » robotique entendue par intermittence)', () => {
+  const online = v('Microsoft Denise Online (Natural) - French (France)', 'fr-FR', false);
+  const localFr = v('Microsoft Hortense - French (France)', 'fr-FR', true);
+  const setup = (isOnline: boolean) => {
+    const spoken: SpeechSynthesisUtterance[] = [];
+    (globalThis as any).SpeechSynthesisUtterance = class {
+      lang = '';
+      voice: SpeechSynthesisVoice | null = null;
+      rate = 1;
+      constructor(public text: string) {}
+    };
+    (globalThis as any).speechSynthesis = {
+      getVoices: () => [online, localFr],
+      cancel: () => undefined,
+      speak: (u: SpeechSynthesisUtterance) => spoken.push(u)
+    };
+    Object.defineProperty(globalThis.navigator, 'onLine', { value: isOnline, configurable: true });
+    return spoken;
+  };
+
+  it('utilise la voix en ligne demandée quand le réseau est là', () => {
+    const spoken = setup(true);
+    speak('bonjour', online.name);
+    expect(spoken[0]?.voice?.name).toBe(online.name);
+  });
+
+  it("ignore la voix en ligne demandée quand on est hors ligne, et prend une voix locale au lieu du repli système", () => {
+    const spoken = setup(false);
+    speak('bonjour', online.name);
+    expect(spoken[0]?.voice?.name).toBe(localFr.name);
   });
 });
 
