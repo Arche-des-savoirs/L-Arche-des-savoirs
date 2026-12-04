@@ -55,6 +55,21 @@ export function prologueLineImages(count: number): string[] {
   });
 }
 
+/** Image par réplique de l'épilogue de Pataplouf (voir scripts/generate-images-lignes.mjs
+ * --epilogue, 04/12), même manifeste mais clé sans chapitre ni jour (un seul récit plat) : repli
+ * sur l'illustration unique de l'épilogue tant qu'une ligne précise n'a pas encore la sienne. */
+function epilogueLineImageKey(index: number) {
+  return `epilogue-pataplouf\u0000${index}`;
+}
+
+export function epilogueLineImages(count: number): string[] {
+  const manifest: Record<string, string> = imageManifest;
+  return Array.from({ length: count }, (_, i) => {
+    const hash = manifest[epilogueLineImageKey(i)];
+    return hash ? `${base()}images/lignes/${hash}.webp` : epilogueImage();
+  });
+}
+
 /** Bustes d'avatar (générés par IA, voir docs/prompts-avatars-bustes.md), plusieurs variantes par sœur. */
 export const bustImage = (player: string, bust: number) => `${base()}images/avatars/${player}-${bust}.webp`;
 /** Portrait illustré du compagnon (généré par IA), voir COMPANION_IMAGE_READY dans profile.ts. */

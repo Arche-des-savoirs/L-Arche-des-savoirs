@@ -10,6 +10,7 @@
 //   - decision.options.{A,B,C}.scene (jouée comme le narrateur) + .line (le personnage choisi)
 //   - content/fins.yaml : opening et closing de chacune des 5 fins (jour 6, chapitre 30)
 //   - content/prologue.yaml : lines (récit d'« avant », montré avant les avatars)
+//   - content/epilogue.yaml : lines (dernière intervention de Pataplouf, fin de l'aventure)
 //   - les questions d'exercice rédigées à la main (manche.tours[joueuse][].prompt), lues par la
 //     voix dédiée EXERCICE_WHO ('exercice')
 // Les répliques absurdes (Maelle), le prompt du vote, les phrases espagnoles de Rafaelle, et les
@@ -49,6 +50,7 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const CHAPTERS_DIR = join(ROOT, 'content', 'chapters');
 const FINS_PATH = join(ROOT, 'content', 'fins.yaml');
 const PROLOGUE_PATH = join(ROOT, 'content', 'prologue.yaml');
+const EPILOGUE_PATH = join(ROOT, 'content', 'epilogue.yaml');
 const AUDIO_DIR = join(ROOT, 'public', 'audio', 'voix');
 const MANIFEST_PATH = join(ROOT, 'src', 'content', 'voiceManifest.json');
 // Cache interne (non lu par le jeu, non committé) : signature de la config de voix utilisée pour
@@ -242,6 +244,16 @@ function loadPrologue() {
   return existsSync(PROLOGUE_PATH) ? parse(readFileSync(PROLOGUE_PATH, 'utf8')) : null;
 }
 
+/** Extrait les répliques de l'épilogue de Pataplouf (dernière intervention, fin de l'aventure —
+ * voir content/epilogue.yaml) : un seul récit plat. */
+function extractEpilogueLines(epilogue) {
+  return (epilogue?.lines ?? []).map((l) => ({ who: l.who, text: l.text }));
+}
+
+function loadEpilogue() {
+  return existsSync(EPILOGUE_PATH) ? parse(readFileSync(EPILOGUE_PATH, 'utf8')) : null;
+}
+
 /** Historique : on avait cru les voix Chirp3-HD incapables de lier correctement les contractions
  * françaises (n'est, j'ai, l'Arche, d'étagères, qu'est-ce, t'échappe…), et on soudait le préfixe
  * élidé au mot suivant, sans apostrophe. Vérification poussée le 03/12 (transcription Whisper en
@@ -310,6 +322,7 @@ async function main() {
   const chapters = loadChapters();
   const fins = loadFins();
   const prologue = loadPrologue();
+  const epilogue = loadEpilogue();
 
   const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
   const sigCache = existsSync(SIG_CACHE_PATH) ? JSON.parse(readFileSync(SIG_CACHE_PATH, 'utf8')) : {};
@@ -322,7 +335,8 @@ async function main() {
     ...chapters.flatMap(extractLines),
     ...chapters.flatMap(extractQuestionLines),
     ...fins.flatMap(extractFinLines),
-    ...extractPrologueLines(prologue)
+    ...extractPrologueLines(prologue),
+    ...extractEpilogueLines(epilogue)
   ];
   for (const { who, text } of allLines) {
     const key = manifestKey(who, text);

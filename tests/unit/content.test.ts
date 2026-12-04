@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../src/content/chapters';
 import { FINS } from '../../src/content/fins';
 import { PROLOGUE } from '../../src/content/prologue';
+import { EPILOGUE } from '../../src/content/epilogue';
 import { GRADE_OF, resolveTour, type PlayerId } from '../../src/content/picker';
 import { question, type Question } from '../../src/content/schema';
 import { checkAnswer } from '../../src/engine/answers';
@@ -87,6 +88,12 @@ describe('prologue (récit d\'« avant », avant la création des avatars)', () 
       expect(l.text.toLowerCase(), l.text).not.toContain('orvane');
       expect(l.text.toLowerCase(), l.text).not.toContain('veilleur');
     }
+  });
+});
+
+describe('épilogue de Pataplouf (dernière intervention, fin de l\'aventure — voir src/ui/screens/Fin.tsx)', () => {
+  it('ne fait parler que Pataplouf', () => {
+    for (const l of EPILOGUE.lines) expect(l.who).toBe('pataplouf');
   });
 });
 

@@ -6,7 +6,8 @@ import type { Ending, Value } from '../../engine/types';
 import { finOf } from '../../content/fins';
 import type { Fin as FinEntry } from '../../content/schema';
 import { chapterOf } from '../../content/chapters';
-import { epilogueImage, finBadgeImage, finLineImages } from '../../content/images';
+import { epilogueImage, epilogueLineImages, finBadgeImage, finLineImages } from '../../content/images';
+import { EPILOGUE } from '../../content/epilogue';
 import { playSting } from '../../platform/audio';
 import { startAmbiance, stopAmbiance } from '../../platform/ambiance';
 import { dispatch, finishFinalSession, route, save } from '../store';
@@ -16,7 +17,7 @@ import { MagicPage } from '../parts/MagicPage';
 
 const MOT_DE_LA_FIN = "Fin de l'aventure. J'espère que vous avez aimé. Bisous mes chéries.";
 
-type Phase = 'vote' | 'recit' | 'carrefour' | 'souvenir' | 'mot' | 'termine';
+type Phase = 'vote' | 'recit' | 'carrefour' | 'souvenir' | 'pataplouf-fin' | 'mot' | 'termine';
 
 function initialPhase(): Phase {
   const g = save.value.game;
@@ -123,6 +124,22 @@ function Souvenir({ fin, onDone }: { fin: FinEntry; onDone: () => void }) {
   );
 }
 
+/** Dernière intervention de Pataplouf (4e mur, voir content/epilogue.yaml), entre le bilan de fin
+ * de partie et le mot personnel de Hasina (demande du 04/12 : remerciement, fierté de la montée
+ * en connaissance des filles). Commune aux 4 vraies fins. */
+function EpiloguePataplouf({ onDone }: { onDone: () => void }) {
+  return (
+    <main class="ui-session">
+      <img class="ui-backdrop ui-backdrop-dim" src={epilogueImage()} alt="" aria-hidden="true" />
+      <div class="ui-session-body">
+        <Card wide fill>
+          <Dialogue lines={EPILOGUE.lines} doneLabel="Continuer" onDone={onDone} images={epilogueLineImages(EPILOGUE.lines.length)} />
+        </Card>
+      </div>
+    </main>
+  );
+}
+
 export function Fin() {
   const [phase, setPhase] = useState<Phase>(initialPhase);
 
@@ -187,7 +204,11 @@ export function Fin() {
 
   if (phase === 'souvenir') {
     const fin = finOf(save.value.game.final!.result)!;
-    return <Souvenir fin={fin} onDone={() => setPhase('mot')} />;
+    return <Souvenir fin={fin} onDone={() => setPhase('pataplouf-fin')} />;
+  }
+
+  if (phase === 'pataplouf-fin') {
+    return <EpiloguePataplouf onDone={() => setPhase('mot')} />;
   }
 
   if (phase === 'mot') {
