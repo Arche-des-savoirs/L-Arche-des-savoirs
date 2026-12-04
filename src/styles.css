@@ -20,6 +20,8 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-title { margin: 0; font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 700; color: var(--gold); text-shadow: 0 2px 0 #10152f, 0 0 24px rgba(244, 201, 93, .35); letter-spacing: .02em; }
 .ui-subtitle { margin: .4rem 0 1rem; color: var(--ink); text-shadow: 0 1px 0 #10152f; }
 .ui-actions { position: absolute; left: 4%; top: 38%; width: min(320px, 28vw); display: flex; flex-direction: column; gap: 16px; }
+/* Numéro de version (PR#N) discret en coin, pour vérifier d'un coup d'œil que la tablette a bien la dernière version publiée. */
+.ui-version { position: absolute; right: 10px; bottom: 6px; margin: 0; font-size: .7rem; color: var(--muted); opacity: .55; }
 
 .ui-btn { min-height: 56px; min-width: 56px; padding: 0 28px; border-radius: 16px; border: 2px solid var(--gold); background: rgba(26, 33, 69, .85); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; touch-action: manipulation; }
 .ui-btn:active { transform: translateY(1px); }

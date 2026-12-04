@@ -58,6 +58,9 @@ export function Home() {
           Plein écran
         </button>
       </nav>
+      <p class="ui-version" aria-hidden="true">
+        {__APP_VERSION__}
+      </p>
       {pinOpen && (
         <PinPad
           title="Code parent"

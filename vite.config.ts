@@ -2,13 +2,14 @@ import { defineConfig } from 'vitest/config';
 import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { yamlPlugin } from './scripts/vite-yaml.ts';
+import { computeAppVersion } from './scripts/version.ts';
 
 // Publié sur https://arche-des-savoirs.github.io/L-Arche-des-savoirs/
 const base = '/L-Arche-des-savoirs/';
 
 export default defineConfig({
   base,
-  define: { __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '0.0.0') },
+  define: { __APP_VERSION__: JSON.stringify(computeAppVersion()) },
   build: {
     // Le contenu des chapitres (texte + schéma Zod) doit être chargé d'un bloc pour jouer
     // hors ligne : le découper en chunks n'apporterait rien, seul le mode parent est isolé.
