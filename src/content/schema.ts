@@ -140,3 +140,15 @@ export const prologue = z.object({
   lines: z.array(line).min(1)
 });
 export type Prologue = z.infer<typeof prologue>;
+
+/**
+ * Épilogue de Pataplouf : dernière intervention du conteur (4e mur), juste après le bilan de fin
+ * de partie (écran Souvenir) et juste avant le mot personnel de Hasina — voir
+ * src/ui/screens/Fin.tsx (MOT_DE_LA_FIN). Commune aux 4 vraies fins (F1 à F4), jamais à la Fin 5
+ * (qui rouvre l'aventure plutôt que de la clore). Pas de champ ambiance : celle de la fin obtenue
+ * continue de jouer (voir Fin.tsx).
+ */
+export const epilogue = z.object({
+  lines: z.array(line).min(1)
+});
+export type Epilogue = z.infer<typeof epilogue>;

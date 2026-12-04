@@ -1,0 +1,11 @@
+# Épilogue de Pataplouf — dernière intervention du conteur (4e mur, voir content/prologue.yaml),
+# juste après le bilan de fin de partie (écran Souvenir) et juste avant le mot personnel de Hasina
+# (MOT_DE_LA_FIN, voir src/ui/screens/Fin.tsx), commune aux 4 vraies fins (F1 à F4) — jamais à la
+# Fin 5, qui rouvre l'aventure plutôt que de la clore (voir content/fins.yaml).
+
+lines:
+  - { who: pataplouf, text: "Coucou les filles, c'est Pataplouf, une dernière fois pour cette aventure." }
+  - { who: pataplouf, text: "Vous êtes allées jusqu'au bout de l'histoire que j'avais imaginée pour vous, et ça, c'est immense." }
+  - { who: pataplouf, text: "Je vous ai vues grandir à chaque page : plus sûres de vous, plus curieuses, et surtout tellement plus savantes qu'au premier jour." }
+  - { who: pataplouf, text: "Je suis tellement fier de vous — de votre courage, de votre entraide, et de tout ce que vous avez appris en chemin, parfois sans même vous en rendre compte." }
+  - { who: pataplouf, text: "Merci d'avoir joué jusqu'au bout. Cette histoire restera un peu la vôtre, maintenant." }

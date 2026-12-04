@@ -46,6 +46,7 @@ const FIN_ARG = (() => {
   return i >= 0 ? process.argv[i + 1] : undefined;
 })(); // 'F1'..'F5', ou 'all' pour les 5 d'affilée
 const PROLOGUE_ARG = process.argv.includes('--prologue');
+const EPILOGUE_ARG = process.argv.includes('--epilogue');
 
 // Style global, répété à chaque appel pour ancrer le rendu sur celui des 31 illustrations de
 // chapitre déjà produites par Hasina (voir public/images/chapitres/*.webp) : dessin numérique
@@ -325,6 +326,26 @@ function extractLinesForPrologue(prologueEntry) {
   return lines.map((l, i) => ({ who: l.who, text: l.text, interlocutor: l.interlocutor, dayTitle: 'Avant', part: 'prologue', index: i }));
 }
 
+/** Contexte fixe pour l'épilogue de Pataplouf (dernière intervention du conteur, voir
+ * content/epilogue.yaml et src/ui/screens/Fin.tsx) : même traitement que ses répliques du
+ * prologue (silhouette mystérieuse sur fond neutre, hors décor de l'Arche). */
+const EPILOGUE_NOTE =
+  "Épilogue : dernière intervention de Pataplouf, qui s'adresse directement aux vraies filles qui " +
+  "jouent, hors de l'histoire elle-même, juste après la fin de l'aventure. Pas de décor de l'Arche " +
+  "ni des personnages du récit : seulement la silhouette mystérieuse de Pataplouf (voir sa fiche) " +
+  "sur un fond neutre et chaleureux, comme les pages d'un grimoire qui se referme.";
+
+function manifestKeyEpilogue(index) {
+  return `epilogue-pataplouf\u0000${index}`;
+}
+
+/** Même forme que extractLinesForPrologue(), pour l'épilogue de Pataplouf (un seul récit plat,
+ * voir content/epilogue.yaml). */
+function extractLinesForEpilogue(epilogueEntry) {
+  const lines = withInterlocutors(epilogueEntry.lines ?? []);
+  return lines.map((l, i) => ({ who: l.who, text: l.text, interlocutor: l.interlocutor, dayTitle: 'Épilogue', part: 'epilogue-pataplouf', index: i }));
+}
+
 /** Même forme que extractLines(), pour une seule fin de content/fins.yaml (pas de notion de
  * jour : une fin n'a qu'une ouverture et une clôture). */
 function extractLinesForFin(finEntry) {
@@ -377,6 +398,13 @@ function extractLines(chapter) {
 /** Référence au chapitre (ancrage style/palette) : l'illustration déjà existante. */
 function chapterImageBuffer(chapterNumber) {
   const path = join(CHAPTER_IMG_DIR, `ch${String(chapterNumber).padStart(2, '0')}.webp`);
+  return existsSync(path) ? readFileSync(path) : null;
+}
+
+/** Référence à l'illustration unique de l'épilogue (ancrage style/palette), même logique que
+ * chapterImageBuffer(). */
+function epilogueImageBuffer() {
+  const path = join(CHAPTER_IMG_DIR, 'epilogue.webp');
   return existsSync(path) ? readFileSync(path) : null;
 }
 
@@ -474,8 +502,8 @@ async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
 }
 
 async function main() {
-  if (!CHAPITRE_ARG && !FIN_ARG && !PROLOGUE_ARG) {
-    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> | --prologue [--force]');
+  if (!CHAPITRE_ARG && !FIN_ARG && !PROLOGUE_ARG && !EPILOGUE_ARG) {
+    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> | --prologue | --epilogue [--force]');
     process.exit(1);
   }
   mkdirSync(LINE_IMG_DIR, { recursive: true });
@@ -519,6 +547,22 @@ async function main() {
     const refImg = chapterImageBuffer(1);
     const keyFn = (l) => manifestKeyPrologue(l.index);
     const promptFn = (l, hash) => buildPrompt(l, undefined, hash, undefined, PROLOGUE_NOTE);
+    const { done, skipped, failed } = await processLines(lines, keyFn, promptFn, refImg, apiKey, manifest);
+    writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+    console.log(`\nTerminé : ${done} généré(s), ${skipped} déjà présent(s), ${failed} échec(s).`);
+    if (failed > 0) process.exitCode = 1;
+    return;
+  }
+
+  if (EPILOGUE_ARG) {
+    const epilogueEntry = parse(readFileSync(join(ROOT, 'content', 'epilogue.yaml'), 'utf8'));
+    const lines = extractLinesForEpilogue(epilogueEntry);
+    console.log(`Épilogue — ${lines.length} image(s) à produire.`);
+    // Ancrage de style/palette : l'illustration unique de l'épilogue, déjà utilisée en fond par
+    // l'écran de fin (src/ui/screens/Fin.tsx) — pas le chapitre 1 (bien trop tôt dans le récit).
+    const refImg = epilogueImageBuffer();
+    const keyFn = (l) => manifestKeyEpilogue(l.index);
+    const promptFn = (l, hash) => buildPrompt(l, undefined, hash, undefined, EPILOGUE_NOTE);
     const { done, skipped, failed } = await processLines(lines, keyFn, promptFn, refImg, apiKey, manifest);
     writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
     console.log(`\nTerminé : ${done} généré(s), ${skipped} déjà présent(s), ${failed} échec(s).`);

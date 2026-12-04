@@ -1,7 +1,7 @@
 // Voix pré-générées (narrateur + personnages principaux, Google Cloud TTS Chirp3-HD),
 // précachées par le service worker pour une lecture 100 % hors ligne en jeu.
 import manifest from './voiceManifest.json';
-import type { Chapter, Fin, Prologue, Question, TourItem } from './schema';
+import type { Chapter, Epilogue, Fin, Prologue, Question, TourItem } from './schema';
 
 const base = () => import.meta.env.BASE_URL;
 export const manifestKey = (who: string, text: string) => `${who}\u0000${text}`;
@@ -75,4 +75,12 @@ export function extractVoicedLinesFin(fin: Fin): Array<{ who: string; text: stri
  */
 export function extractVoicedLinesPrologue(prologue: Prologue): Array<{ who: string; text: string }> {
   return prologue.lines.map((l) => ({ who: l.who, text: l.text }));
+}
+
+/**
+ * Répliques lues à voix haute pour l'épilogue de Pataplouf (voir src/ui/screens/Fin.tsx) : un
+ * seul récit plat. Doit rester synchronisé avec scripts/generate-voices.mjs (extractEpilogueLines).
+ */
+export function extractVoicedLinesEpilogue(epilogue: Epilogue): Array<{ who: string; text: string }> {
+  return epilogue.lines.map((l) => ({ who: l.who, text: l.text }));
 }

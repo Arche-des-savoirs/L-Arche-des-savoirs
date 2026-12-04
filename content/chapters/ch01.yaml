@@ -146,6 +146,18 @@ days:
       - { who: plume, text: "Ça sent… la maison. Ça sent quelqu'un qui cherche. Je ne sais pas pourquoi je dis ça. Oubliez." }
       - { who: thessaly, text: "Vous avez bien travaillé, toutes les trois. Ce soir, vous dormirez dans la cabine des apprenties, sous les hublots qui regardent les étoiles." }
       - { who: narrateur, text: "Mais avant de s'endormir, Rafaelle remarque une chose étrange : sur l'étagère près de son lit, un livre a perdu tous ses mots. À leur place, il ne reste qu'un fin sable gris." }
+      # Pataplouf reprend la parole (4e mur, voir content/prologue.yaml) à la toute fin du jour 1,
+      # pour présenter les boutons « Carte du voyage » et « Les personnages », et poser le rythme de
+      # jeu attendu (demande de Hasina du 04/12, retravaillée deux fois : d'abord trop courte pour
+      # des enfants de 8 ans, puis une référence au coucher retirée — l'intervention a lieu à la fin
+      # d'une séance de jeu réelle, qui ne correspond pas forcément au soir).
+      - { who: pataplouf, text: "Coucou les filles, c'est encore moi, Pataplouf ! Avant la suite de l'histoire, je voudrais vous expliquer deux ou trois choses importantes." }
+      - { who: pataplouf, text: "Sur l'écran d'accueil, il y a un bouton qui s'appelle « Carte du voyage ». Appuyez dessus, et vous verrez un grand chemin, avec plein d'étapes dessus : c'est tout le voyage que vous allez faire, étape par étape. Les étapes déjà faites se voient bien ; celles qui arrivent plus tard restent cachées derrière un point d'interrogation, pour vous donner envie de les découvrir." }
+      - { who: pataplouf, text: "Il y a aussi un bouton « Les personnages ». Celui-là, c'est comme un carnet où sont rangés tous les gens que vous rencontrez dans l'histoire. Au début, vous n'en connaissez que quelques-uns. Plus vous avancez, plus vous en découvrez de nouveaux, et leur portrait apparaît tout seul dans le carnet." }
+      - { who: pataplouf, text: "Maintenant, parlons de la suite : cette histoire est très grande ! Il y a trente chapitres en tout, et dans chaque chapitre, vous allez vivre cinq journées différentes. Ça fait énormément d'aventures qui vous attendent." }
+      - { who: pataplouf, text: "Alors voilà ce que je vous propose : on ne fait pas tout d'un coup. L'idée, c'est de jouer un petit moment, régulièrement — par exemple à peu près chaque jour, ou presque. Comme ça, l'histoire avance tranquillement, sans se presser." }
+      - { who: pataplouf, text: "Et si un jour vous ne jouez pas, ce n'est pas grave : l'Arche ne bouge pas, elle vous attend. Vous reprendrez exactement là où vous vous étiez arrêtées." }
+      - { who: pataplouf, text: "Allez, je vous laisse pour aujourd'hui... à très bientôt pour la suite de l'aventure !" }
 
   # ─────────────────────────── JOUR 2 ───────────────────────────
   - n: 2
