@@ -11,7 +11,21 @@ import type { Subject } from '../content/schema';
 import { emptySave, loadSave, wipeSave, writeSave, type SaveData } from '../storage/save';
 import { decide } from '../engine/parent';
 
-export type Route = 'chargement' | 'accueil' | 'diagnostic' | 'parent' | 'prologue' | 'avatars' | 'dedicace' | 'seance' | 'a-demain' | 'bientot' | 'fin' | 'codex' | 'carte';
+export type Route =
+  | 'chargement'
+  | 'accueil'
+  | 'diagnostic'
+  | 'parent'
+  | 'prologue'
+  | 'avatars'
+  | 'dedicace'
+  | 'seance'
+  | 'a-demain'
+  | 'fin-chapitre'
+  | 'bientot'
+  | 'fin'
+  | 'codex'
+  | 'carte';
 export const route = signal<Route>('chargement');
 export const save = signal<SaveData>(emptySave());
 export const lastError = signal<string | null>(null);
@@ -148,7 +162,10 @@ export function finishSession(now = Date.now()) {
   const sess = before.game.session;
   if (p && sess)
     update((s) => ({ ...s, history: [...s.history, { chapter: p.chapter, day: p.day, startedAt: sess.startedAt, endedAt: now, extra: sess.extra, results: p.results }] }));
-  route.value = 'a-demain';
+  // Le chapitre vient de se terminer si la position avance vers un nouveau chapitre (voir
+  // daysIn()/TERMINER_SESSION dans src/engine/game.ts) : écran dédié avant « À demain » (demande de
+  // Hasina du 05/12), sauf à la toute fin du récit (chapitre 30, déjà routé vers 'fin' ailleurs).
+  route.value = p && p.chapter !== save.value.game.position.chapter ? 'fin-chapitre' : 'a-demain';
 }
 
 // ───────── Mode parent ─────────

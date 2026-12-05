@@ -349,3 +349,96 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-souvenir-stats { display: grid; gap: 10px; margin-bottom: 22px; }
 .ui-souvenir-stat { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; background: rgba(244, 201, 93, .08); border-radius: 12px; font-size: 1.1rem; }
 .ui-souvenir-stat strong { color: var(--gold); }
+
+/* Transition de fin de chapitre (src/ui/screens/FinChapitre.tsx, 05/12). 7 techniques au total,
+   validées sur 2 démos artifacts successives (jamais un flash plein écran ni un mécanisme de porte
+   répété) : Dissipation, Embrasement, puis Zoom, Particules, Balayage, Patine, Vignette. La
+   technique par chapitre est choisie par src/content/finChapitre.ts (pixels, pas à la main).
+   @keyframes (pas des transitions chaînées) : fiables à rejouer, pas de conflit de spécificité CSS.
+   --fc-gx/--fc-gy (posées en style inline par FinChapitre.tsx, en %) : point d'ancrage du point
+   lumineux principal pour zoom/particules/vignette — jamais de pixels, indépendant de la résolution. */
+.ui-fin-chapitre { justify-content: center; gap: 18px; padding: 24px 16px; }
+.fc-stage { position: relative; width: 100%; max-width: 680px; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #0b0d12; box-shadow: 0 10px 34px rgba(0, 0, 0, .45); }
+.fc-scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fc-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 2px; background: linear-gradient(0deg, rgba(10, 13, 30, .85) 0%, rgba(10, 13, 30, 0) 100%); color: var(--text, #eae6da); }
+.fc-caption strong { font-family: var(--font-epic); color: var(--gold); font-size: 1.05rem; }
+.fc-caption span { font-size: .85rem; opacity: .85; }
+.fc-continue { min-width: 200px; }
+
+/* --- Dissipation : brume qui se dissipe sur la scène --- */
+.fc-fog { position: absolute; inset: -20%; z-index: 3; pointer-events: none; background: radial-gradient(ellipse at 50% 60%, rgba(230, 230, 235, .95), rgba(230, 230, 235, .6) 40%, rgba(230, 230, 235, 0) 72%); filter: blur(2px); opacity: 1; }
+.fc-dissipation.fc-play .fc-fog { animation: fcFogClear 2.6s ease forwards; }
+@keyframes fcFogClear {
+  0% { opacity: 1; filter: blur(2px); transform: scale(1); }
+  100% { opacity: 0; filter: blur(18px); transform: scale(1.4); }
+}
+
+/* --- Embrasement ciblé : lueur sur le ou les éléments brillants précis de l'image (coordonnées en
+   % de l'image, voir src/content/finChapitre.ts) --- */
+.fc-glow { position: absolute; z-index: 3; aspect-ratio: 1; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; filter: blur(2px); mix-blend-mode: screen; background: radial-gradient(circle, rgba(255, 230, 160, 1) 0%, rgba(255, 180, 80, .85) 30%, rgba(255, 140, 40, 0) 70%); }
+.fc-embrasement.fc-play .fc-glow { animation: fcGlowBloom 2.4s ease forwards; }
+@keyframes fcGlowBloom {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  60% { opacity: .9; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); filter: blur(10px); }
+}
+/* --- Zoom vers le point clé : lent zoom/pan centré sur le point lumineux principal, vignette qui
+   se referme en même temps --- */
+.fc-zoom .fc-scene { transform-origin: var(--fc-gx) var(--fc-gy); }
+.fc-zoom.fc-play .fc-scene { animation: fcZoomIn 3.2s ease forwards; }
+@keyframes fcZoomIn {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.55); filter: brightness(1.08); }
+}
+.fc-vign { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--fc-gx) var(--fc-gy), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, .55) 100%); }
+.fc-zoom.fc-play .fc-vign { animation: fcVignIn 3.2s ease forwards; }
+@keyframes fcVignIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+/* --- Particules montantes : étincelles qui naissent du point lumineux principal et montent en se
+   dispersant (--fc-dx/--fc-dy posés par carte dans FinChapitre.tsx, en %) --- */
+.fc-spark { position: absolute; z-index: 4; width: 3px; height: 3px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff9e0 0%, #f4c95d 60%, rgba(244, 201, 93, 0) 100%); }
+.fc-particules.fc-play .fc-spark { animation: fcSparkRise 2.8s ease-out forwards; }
+@keyframes fcSparkRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--fc-dx, 0), var(--fc-dy, -25%)) scale(1.3); }
+}
+
+/* --- Balayage doré : bandeau de lumière (teinte du thème --gold) qui traverse l'écran en diagonale,
+   laissant l'obscurité derrière lui --- */
+.fc-band { position: absolute; z-index: 4; inset: -40% -20%; pointer-events: none; background: linear-gradient(115deg, rgba(244, 201, 93, 0) 42%, rgba(255, 241, 204, .95) 50%, rgba(244, 201, 93, 0) 58%); transform: translateX(-120%); mix-blend-mode: screen; }
+.fc-balayage.fc-play .fc-band { animation: fcSweep 1.9s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes fcSweep { 0% { transform: translateX(-120%); } 100% { transform: translateX(60%); } }
+.fc-dim { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: rgba(5, 7, 12, 0); }
+.fc-balayage.fc-play .fc-dim { animation: fcDimAfter 2.4s ease forwards; animation-delay: .4s; }
+@keyframes fcDimAfter { 0% { background: rgba(5, 7, 12, 0); } 100% { background: rgba(5, 7, 12, .5); } }
+
+/* --- Patine : la couleur se draine vers le sépia/gris, comme une photo qui devient souvenir --- */
+.fc-patine .fc-scene { filter: saturate(1) sepia(0) brightness(1); }
+.fc-patine.fc-play .fc-scene { animation: fcPatine 3s ease forwards; }
+@keyframes fcPatine {
+  0% { filter: saturate(1) sepia(0) brightness(1); }
+  100% { filter: saturate(.25) sepia(.35) brightness(.78); }
+}
+.fc-grain { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .04) 0 1px, transparent 1px 3px); }
+.fc-patine.fc-play .fc-grain { animation: fcGrainIn 3s ease forwards; }
+@keyframes fcGrainIn { 0% { opacity: 0; } 100% { opacity: .5; } }
+
+/* --- Vignette montante : les bords s'assombrissent jusqu'à ne laisser qu'un médaillon autour du
+   point lumineux principal --- */
+.fc-vshade { position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--fc-gx) var(--fc-gy), rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 8%, rgba(5, 7, 12, .97) 60%); }
+.fc-vignette.fc-play .fc-vshade { animation: fcVshadeIn 2.8s ease forwards; }
+@keyframes fcVshadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+.fc-medal { position: absolute; z-index: 4; left: var(--fc-gx); top: var(--fc-gy); width: 3%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); opacity: 0; box-shadow: 0 0 0 1px rgba(244, 201, 93, 0), 0 0 18px 4px rgba(244, 201, 93, 0); }
+.fc-vignette.fc-play .fc-medal { animation: fcMedalIn 2.8s ease forwards; }
+@keyframes fcMedalIn {
+  0% { opacity: 0; }
+  70% { opacity: 0; }
+  100% { opacity: 1; box-shadow: 0 0 0 1px rgba(244, 201, 93, .6), 0 0 22px 6px rgba(244, 201, 93, .5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-fog, .fc-glow, .fc-vign, .fc-spark, .fc-band, .fc-dim, .fc-grain, .fc-vshade, .fc-medal { animation: none; opacity: 0; }
+  .fc-zoom .fc-scene, .fc-patine .fc-scene { animation: none; }
+}

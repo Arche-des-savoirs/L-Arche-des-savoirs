@@ -10,6 +10,7 @@ import { Prologue } from './screens/Prologue';
 import { Avatars } from './screens/Avatars';
 import { Dedicace } from './screens/Dedicace';
 import { ADemain, Bientot } from './screens/ADemain';
+import { FinChapitre } from './screens/FinChapitre';
 import { Fin } from './screens/Fin';
 import { Codex } from './screens/Codex';
 import { Carte } from './screens/Carte';
@@ -55,6 +56,8 @@ export function App() {
       return <Carte />;
     case 'a-demain':
       return <ADemain />;
+    case 'fin-chapitre':
+      return <FinChapitre />;
     case 'parent':
       return <ParentLazy />;
     case 'bientot':
