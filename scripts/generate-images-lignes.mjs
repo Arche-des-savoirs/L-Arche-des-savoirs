@@ -157,6 +157,38 @@ const PERSONNAGES = {
  * dessinée (cohérent avec le texte — un pont qui parle, une présence dans le noir). */
 const SANS_PERSONNAGE = new Set(['narrateur', 'gardien', 'devoreuse']);
 
+/** Bug constaté le 06/12 (signalement de Hasina, confirmé par audit visuel — voir
+ * scripts/audit-images-lignes.mjs) : une réplique `who: narrateur` ne recevait JAMAIS de fiche-
+ * personnage, même quand le texte nomme et décrit explicitement un personnage précis (ex. « Thessaly
+ * ne dit rien. Mais elle regarde la carte de Nilo un long moment, et son visage devient soucieux »).
+ * Sans ancrage visuel, le modèle improvise et retombe souvent sur une des trois sœurs (vérifié : 5
+ * cas sur 12 répliques narrateur centrées sur Thessaly affichaient une des sœurs à sa place). Cette
+ * table associe à chaque personnage incarné le nom exact tel qu'il apparaît dans le texte des
+ * chapitres (accents inclus), pour détecter qui une réplique narrateur désigne. */
+const NOM_AFFICHE = {
+  axelle: 'Axelle', maelle: 'Maelle', rafaelle: 'Rafaelle', thessaly: 'Thessaly', pataplouf: 'Pataplouf',
+  mouf: 'Mouf', nilo: 'Nilo', epouvantail: 'Épouvantail', veilleur: 'Veilleur', passeur: 'Passeur',
+  pigeon: 'Pigeon', fil: 'Fil', habitant: 'habitant', reine: 'Reine', scribe: 'Scribe', trame: 'Trame',
+  cartea: 'Cartéa', albin: 'Albin', marchand: 'Marchand', peseur: 'Peseur', rouage: 'Rouage',
+  chrono: 'Chrono', capitaine: 'Capitaine', vera: 'Véra', alambic: 'Alambic', architecte: 'Architecte',
+  solen: 'Solen'
+};
+
+/** Repère, dans le texte d'une réplique narrateur, le ou les personnages dont le nom apparaît
+ * comme sujet de la scène (il agit, on le voit), et PAS comme simple possessif d'un objet qu'un
+ * autre personnage porte ou utilise (« la canne de Thessaly », « la voix de Nilo » — Thessaly ou
+ * Nilo n'est alors pas forcément à l'image). Une occurrence précédée de « de » est donc exclue. Si
+ * un seul personnage ressort sans ambiguïté, sa fiche peut être injectée en toute confiance ; en
+ * cas de doublon ou d'absence, mieux vaut l'ancienne consigne neutre (pas de faux ancrage) que de
+ * deviner et risquer d'imposer le mauvais personnage. */
+function personnageCentralDeNarration(text) {
+  const trouves = Object.entries(NOM_AFFICHE).filter(([key, nom]) => {
+    const re = new RegExp(`(?<!\\bde )\\b${nom}\\b`, 'iu');
+    return re.test(text);
+  });
+  return trouves.length === 1 ? trouves[0][0] : null;
+}
+
 function readApiKey() {
   if (!existsSync(API_KEY_PATH)) {
     console.error(`Clé API introuvable : ${API_KEY_PATH} (voir étapes de création avec Claude).`);
@@ -189,6 +221,14 @@ function buildPrompt(l, chapterTitle, hash, finNote, contextOverride) {
   const cadrage = compositionFor(hash);
   const avant = noteDeScene(l);
   if (SANS_PERSONNAGE.has(who) || !fiche) {
+    // Réplique narrateur (ou personnage sans fiche) : si le texte désigne sans ambiguïté un seul
+    // personnage incarné comme sujet de la scène, on ancre quand même sur sa fiche (voir
+    // personnageCentralDeNarration ci-dessus) plutôt que de laisser le modèle deviner qui dessiner.
+    const central = who === 'narrateur' ? personnageCentralDeNarration(text) : null;
+    const ficheCentrale = central ? PERSONNAGES[central] : null;
+    if (ficheCentrale) {
+      return `${contexte} ${ficheCentrale}\nLe narrateur décrit une scène centrée sur ce personnage précis, qui doit être clairement reconnaissable à l'image (apparence conforme à sa fiche ci-dessus) : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
+    }
     return `${contexte} Illustre cette scène (sans personnage nommé si narrateur) : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
   }
   const ficheInterlocuteur = interlocutor && interlocutor !== who ? PERSONNAGES[interlocutor] : null;
