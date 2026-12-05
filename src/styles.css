@@ -249,8 +249,23 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 @keyframes ui-glow-pulse { 0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.9); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
 .ui-fog { position: absolute; z-index: 2; pointer-events: none; border-radius: 40%; filter: blur(6px); background: radial-gradient(ellipse at 50% 50%, rgba(230, 230, 235, .5), rgba(230, 230, 235, .22) 55%, rgba(230, 230, 235, 0) 78%); animation: ui-fog-breathe 7s ease-in-out infinite; }
 @keyframes ui-fog-breathe { 0%, 100% { opacity: .6; transform: translateX(0) scale(1); } 50% { opacity: .95; transform: translateX(2%) scale(1.06); } }
+
+/* Eau qui scintille (mer/rivière détectée, voir scripts/detect-water.py) : des reflets diagonaux
+   qui défilent en boucle à l'intérieur du rectangle détecté — overflow hidden pour que le défilement
+   du fond (background-position) reste contenu dans la zone, pas de débordement sur le reste de
+   l'image. */
+.ui-water { position: absolute; z-index: 2; pointer-events: none; overflow: hidden; border-radius: 6%; mix-blend-mode: screen; opacity: .55; background-image: repeating-linear-gradient(115deg, rgba(180, 225, 255, 0) 0%, rgba(210, 240, 255, .4) 4%, rgba(180, 225, 255, 0) 9%); background-size: 240% 240%; animation: ui-water-shimmer 6.5s linear infinite; }
+@keyframes ui-water-shimmer { 0% { background-position: 0% 0%; } 100% { background-position: -160% 70%; } }
+/* Rayons de soleil (scènes de lever/coucher uniquement, voir scripts/detect-sun-anchor.py) :
+   un point lumineux pulsé (.ui-sun-glint) + un disque de rayons en dégradé conique qui tourne
+   très lentement (.ui-sun-rays), les deux centrés sur le disque solaire déjà peint dans
+   l'illustration. mix-blend-mode: screen pour ne jamais assombrir l'image en dessous. */
+.ui-sun-glint { position: absolute; z-index: 2; pointer-events: none; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(circle, rgba(255, 252, 230, 1) 0%, rgba(255, 225, 150, .85) 38%, rgba(255, 180, 90, 0) 74%); animation: ui-sun-pulse 4.2s ease-in-out infinite; }
+.ui-sun-rays { position: absolute; z-index: 2; pointer-events: none; width: 85%; aspect-ratio: 1; transform: translate(-50%, -50%) rotate(0deg); mix-blend-mode: screen; opacity: .55; background: conic-gradient(from 0deg, rgba(255, 238, 190, .6) 0deg, rgba(255, 238, 190, 0) 16deg, rgba(255, 238, 190, 0) 34deg, rgba(255, 238, 190, .55) 50deg, rgba(255, 238, 190, 0) 68deg, rgba(255, 238, 190, 0) 86deg, rgba(255, 238, 190, .55) 102deg, rgba(255, 238, 190, 0) 120deg, rgba(255, 238, 190, 0) 138deg, rgba(255, 238, 190, .6) 154deg, rgba(255, 238, 190, 0) 172deg, rgba(255, 238, 190, 0) 190deg, rgba(255, 238, 190, .55) 206deg, rgba(255, 238, 190, 0) 224deg, rgba(255, 238, 190, 0) 242deg, rgba(255, 238, 190, .55) 258deg, rgba(255, 238, 190, 0) 276deg, rgba(255, 238, 190, 0) 294deg, rgba(255, 238, 190, .6) 310deg, rgba(255, 238, 190, 0) 328deg, rgba(255, 238, 190, 0) 360deg); -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 68%); mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 1) 18%, rgba(0, 0, 0, 0) 68%); animation: ui-sun-turn 50s linear infinite; }
+@keyframes ui-sun-pulse { 0%, 100% { opacity: .65; transform: translate(-50%, -50%) scale(.92); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes ui-sun-turn { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .ui-glow, .ui-fog { animation: none; }
+  .ui-glow, .ui-fog, .ui-water, .ui-sun-glint, .ui-sun-rays { animation: none; }
 }
 .ui-dialogue-text { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-right: 4px; }
 .ui-dialogue-actions { padding-top: 10px; }
