@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS, chapterOf } from '../../src/content/chapters';
-import { finChapitreGlowPoints, finChapitreImage, lastDayOf } from '../../src/content/finChapitre';
+import {
+  finChapitreGlowPoints,
+  finChapitreImage,
+  finChapitreTechniqueOf,
+  lastDayOf,
+} from '../../src/content/finChapitre';
 import { LAST_CHAPTER } from '../../src/engine/game';
+
+const TECHNIQUES = ['dissipation', 'embrasement', 'zoom', 'particules', 'balayage', 'patine', 'vignette'];
 
 describe('finChapitre — image et lueur de fin de chapitre', () => {
   it('résout une image de clôture pour chaque chapitre 1 à 29 (image déjà vue dans la séance)', () => {
@@ -43,5 +50,25 @@ describe('finChapitre — image et lueur de fin de chapitre', () => {
 
   it('chapterOf(30) existe bien (sert de témoin pour daysIn/FINAL_DAY)', () => {
     expect(chapterOf(LAST_CHAPTER)).toBeTruthy();
+  });
+
+  it('choisit une technique connue (parmi les 7) pour chaque chapitre 1 à 29', () => {
+    for (let n = 1; n < LAST_CHAPTER; n++) {
+      expect(TECHNIQUES, `chapitre ${n}`).toContain(finChapitreTechniqueOf(n));
+    }
+  });
+
+  it('les techniques qui recentrent sur un point (zoom/particules/vignette) ont bien un point lumineux disponible', () => {
+    for (let n = 1; n < LAST_CHAPTER; n++) {
+      const t = finChapitreTechniqueOf(n);
+      if (t === 'zoom' || t === 'particules' || t === 'vignette') {
+        expect(finChapitreGlowPoints(n).length, `chapitre ${n} (${t})`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("retombe sur 'dissipation' pour un chapitre non couvert par finChapitreTechnique.json, jamais une erreur", () => {
+    expect(finChapitreTechniqueOf(999)).toBe('dissipation');
+    expect(finChapitreTechniqueOf(LAST_CHAPTER)).toBe('dissipation');
   });
 });
