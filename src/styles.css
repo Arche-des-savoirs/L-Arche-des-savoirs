@@ -249,8 +249,15 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 @keyframes ui-glow-pulse { 0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.9); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
 .ui-fog { position: absolute; z-index: 2; pointer-events: none; border-radius: 40%; filter: blur(6px); background: radial-gradient(ellipse at 50% 50%, rgba(230, 230, 235, .5), rgba(230, 230, 235, .22) 55%, rgba(230, 230, 235, 0) 78%); animation: ui-fog-breathe 7s ease-in-out infinite; }
 @keyframes ui-fog-breathe { 0%, 100% { opacity: .6; transform: translateX(0) scale(1); } 50% { opacity: .95; transform: translateX(2%) scale(1.06); } }
+
+/* Eau qui scintille (mer/rivière détectée, voir scripts/detect-water.py) : des reflets diagonaux
+   qui défilent en boucle à l'intérieur du rectangle détecté — overflow hidden pour que le défilement
+   du fond (background-position) reste contenu dans la zone, pas de débordement sur le reste de
+   l'image. */
+.ui-water { position: absolute; z-index: 2; pointer-events: none; overflow: hidden; border-radius: 6%; mix-blend-mode: screen; opacity: .55; background-image: repeating-linear-gradient(115deg, rgba(180, 225, 255, 0) 0%, rgba(210, 240, 255, .4) 4%, rgba(180, 225, 255, 0) 9%); background-size: 240% 240%; animation: ui-water-shimmer 6.5s linear infinite; }
+@keyframes ui-water-shimmer { 0% { background-position: 0% 0%; } 100% { background-position: -160% 70%; } }
 @media (prefers-reduced-motion: reduce) {
-  .ui-glow, .ui-fog { animation: none; }
+  .ui-glow, .ui-fog, .ui-water { animation: none; }
 }
 .ui-dialogue-text { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-right: 4px; }
 .ui-dialogue-actions { padding-top: 10px; }

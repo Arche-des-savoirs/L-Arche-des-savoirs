@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { Line } from '../../content/schema';
-import { fogZone, glowPoints } from '../../content/effetsImage';
+import { fogZone, glowPoints, waterZone } from '../../content/effetsImage';
 import { COMPANIONS, LUEURS, NAMES, ROLES } from '../../engine/profile';
 import type { PlayerId } from '../../engine/types';
 import { save } from '../store';
@@ -141,15 +141,17 @@ export function ChapterHeading({ chapter, title, day, dayTitle }: { chapter: num
 
 /**
  * Effets d'ambiance décoratifs sur une image de ligne : lueur ciblée sur un élément brillant déjà
- * présent dans l'illustration (lanterne, orbe...) et/ou brume déjà peinte en arrière-plan, tous
- * deux en boucle continue (voir src/content/ambiance.ts pour la détection, et .ui-glow/.ui-fog
- * dans styles.css pour l'animation). Totalement silencieux si l'image n'a aucune entrée dans les
- * manifestes — jamais obligatoire, jamais d'erreur. Respecte prefers-reduced-motion (CSS seul).
+ * présent dans l'illustration (lanterne, orbe...), brume déjà peinte en arrière-plan, et/ou eau qui
+ * scintille (mer, rivière, lac...), tous en boucle continue (voir src/content/effetsImage.ts pour
+ * la détection, et .ui-glow/.ui-fog/.ui-water dans styles.css pour l'animation). Totalement
+ * silencieux si l'image n'a aucune entrée dans les manifestes — jamais obligatoire, jamais
+ * d'erreur. Respecte prefers-reduced-motion (CSS seul).
  */
 function EffetsImage({ src }: { src: string }) {
   const glows = glowPoints(src);
   const fog = fogZone(src);
-  if (!glows.length && !fog) return null;
+  const water = waterZone(src);
+  if (!glows.length && !fog && !water) return null;
   return (
     <>
       {glows.map((g, i) => (
@@ -167,6 +169,12 @@ function EffetsImage({ src }: { src: string }) {
       ))}
       {fog && (
         <div class="ui-fog" style={{ left: `${fog.x}%`, top: `${fog.y}%`, width: `${fog.w}%`, height: `${fog.h}%` }} />
+      )}
+      {water && (
+        <div
+          class="ui-water"
+          style={{ left: `${water.x}%`, top: `${water.y}%`, width: `${water.w}%`, height: `${water.h}%` }}
+        />
       )}
     </>
   );
