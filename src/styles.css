@@ -231,8 +231,27 @@ body { overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color
 .ui-dialogue-split { flex: 1; min-height: 0; display: flex; gap: 20px; }
 .ui-dialogue-split.ui-dialogue-inverse { flex-direction: row-reverse; }
 .ui-dialogue-image { flex: 0 0 50%; position: relative; height: 100%; border-radius: 18px; overflow: hidden; background: #000; }
-.ui-dialogue-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Cadre à ratio fixe (4/3, celui des images de ligne, voir scripts/generate-images-lignes.mjs),
+   centré dans la colonne : remplace object-fit:contain sur l'<img> directement pour que les
+   coordonnées en % des effets d'ambiance (glow/brume, voir src/content/ambiance.ts) tombent au
+   bon endroit même quand la colonne n'a pas elle-même un ratio 4/3 (lettrboxing géré par la mise
+   en page plutôt que par l'image, demande de Hasina du 05/12 : lueurs ciblées + brume ciblée). */
+.ui-dialogue-image-frame { position: absolute; inset: 0; margin: auto; aspect-ratio: 4 / 3; max-width: 100%; max-height: 100%; }
+.ui-dialogue-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .ui-dialogue-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, rgba(10, 13, 30, .55) 100%); }
+
+/* Lueur ambiante ciblée sur un élément brillant déjà présent dans l'illustration (lanterne, orbe,
+   bougie...) : boucle continue et discrète, jamais de flash plein écran. Brume/fumée : zone déjà
+   peinte par l'illustrateur, respiration lente en opacité/flou, jamais un calque ajouté qui ne
+   correspondrait à rien dans l'image. Positions en % de src/content/glowManifest.json /
+   fogManifest.json (générés par scripts/detect-glow.py / detect-fog.py, voir ambiance.ts). */
+.ui-glow { position: absolute; z-index: 2; border-radius: 50%; pointer-events: none; aspect-ratio: 1; transform: translate(-50%, -50%); mix-blend-mode: screen; filter: blur(1.5px); background: radial-gradient(circle, rgba(255, 230, 160, 1) 0%, rgba(255, 180, 80, .75) 35%, rgba(255, 140, 40, 0) 72%); animation: ui-glow-pulse var(--dur, 3.4s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+@keyframes ui-glow-pulse { 0%, 100% { opacity: .45; transform: translate(-50%, -50%) scale(.9); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } }
+.ui-fog { position: absolute; z-index: 2; pointer-events: none; border-radius: 40%; filter: blur(6px); background: radial-gradient(ellipse at 50% 50%, rgba(230, 230, 235, .5), rgba(230, 230, 235, .22) 55%, rgba(230, 230, 235, 0) 78%); animation: ui-fog-breathe 7s ease-in-out infinite; }
+@keyframes ui-fog-breathe { 0%, 100% { opacity: .6; transform: translateX(0) scale(1); } 50% { opacity: .95; transform: translateX(2%) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .ui-glow, .ui-fog { animation: none; }
+}
 .ui-dialogue-text { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; padding-right: 4px; }
 .ui-dialogue-actions { padding-top: 10px; }
 .ui-dialogue-actions .ui-btn-icon { min-width: 44px; min-height: 44px; margin-left: 0; border-radius: 12px; }
