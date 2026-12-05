@@ -8,6 +8,16 @@ on:
 permissions:
   contents: read
 
+# Annule les exécutions précédentes superflues sur la même branche/PR (économie de minutes CI,
+# évite que deux vérifications se chevauchent sur des commits successifs rapprochés). Le job
+# deployer a sa PROPRE garde ci-dessous (group: "pages", cancel-in-progress: false) : un
+# déploiement en cours ne doit jamais être annulé en plein vol, seulement mis en file — c'est
+# l'absence de cette garde qui a produit un doublon d'artefact github-pages et un échec
+# « Deployment failed, try again later » lors d'une relance manuelle le 05/12.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   verifier:
     runs-on: ubuntu-latest
@@ -41,6 +51,12 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
+    # Garde dédiée à Pages (recommandation officielle actions/deploy-pages) : un déploiement en
+    # cours n'est jamais annulé (cancel-in-progress: false), les suivants attendent leur tour
+    # dans la file plutôt que de se lancer en parallèle et de se marcher dessus.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
