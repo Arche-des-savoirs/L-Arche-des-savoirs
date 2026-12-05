@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import type { Line } from '../../content/schema';
+import { fogZone, glowPoints } from '../../content/effetsImage';
 import { COMPANIONS, LUEURS, NAMES, ROLES } from '../../engine/profile';
 import type { PlayerId } from '../../engine/types';
 import { save } from '../store';
@@ -139,6 +140,39 @@ export function ChapterHeading({ chapter, title, day, dayTitle }: { chapter: num
 }
 
 /**
+ * Effets d'ambiance décoratifs sur une image de ligne : lueur ciblée sur un élément brillant déjà
+ * présent dans l'illustration (lanterne, orbe...) et/ou brume déjà peinte en arrière-plan, tous
+ * deux en boucle continue (voir src/content/ambiance.ts pour la détection, et .ui-glow/.ui-fog
+ * dans styles.css pour l'animation). Totalement silencieux si l'image n'a aucune entrée dans les
+ * manifestes — jamais obligatoire, jamais d'erreur. Respecte prefers-reduced-motion (CSS seul).
+ */
+function EffetsImage({ src }: { src: string }) {
+  const glows = glowPoints(src);
+  const fog = fogZone(src);
+  if (!glows.length && !fog) return null;
+  return (
+    <>
+      {glows.map((g, i) => (
+        <div
+          key={i}
+          class="ui-glow"
+          style={{
+            left: `${g.x}%`,
+            top: `${g.y}%`,
+            width: `${g.r * 2}%`,
+            '--dur': `${2.6 + (i % 3) * 0.5}s`,
+            '--delay': `${i * 0.4}s`
+          }}
+        />
+      ))}
+      {fog && (
+        <div class="ui-fog" style={{ left: `${fog.x}%`, top: `${fog.y}%`, width: `${fog.w}%`, height: `${fog.h}%` }} />
+      )}
+    </>
+  );
+}
+
+/**
  * Dialogue ligne par ligne, lu à voix haute automatiquement (le conteur, toujours actif).
  * Mise en page scindée image/texte (50/50), le côté de l'image basculant à chaque ligne —
  * `images` donne une image par ligne (voir src/content/images.ts:lineImages, chantier en cours
@@ -185,7 +219,10 @@ export function Dialogue({
   return (
     <div class={`ui-dialogue-split${inverse ? ' ui-dialogue-inverse' : ''}`}>
       <div class="ui-dialogue-image" aria-hidden="true">
-        <img src={images[i]} alt="" />
+        <div class="ui-dialogue-image-frame">
+          <img src={images[i]} alt="" />
+          <EffetsImage src={images[i]!} />
+        </div>
       </div>
       <div class={`ui-dialogue-text${narrator ? ' ui-dialogue-narrator' : ''}`} ref={textRef}>
         {header}
