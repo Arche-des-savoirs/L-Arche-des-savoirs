@@ -47,6 +47,25 @@ const FIN_ARG = (() => {
 })(); // 'F1'..'F5', ou 'all' pour les 5 d'affilée
 const PROLOGUE_ARG = process.argv.includes('--prologue');
 const EPILOGUE_ARG = process.argv.includes('--epilogue');
+/** Régénération ciblée (06/12, demande de Hasina, budget API limité) : uniquement les répliques
+ * narrateur dont le texte désigne sans ambiguïté un des personnages listés (voir
+ * personnageCentralDeNarration), sur TOUS les chapitres + fins d'un coup — contrairement à
+ * --chapitre qui traite un chapitre entier (donc aussi des répliques déjà correctes, coût inutile).
+ * Écrase systématiquement l'image existante pour ces répliques précises uniquement (on sait
+ * qu'elle est fausse, voir scripts/audit-personnages-lignes.mjs) ; ne touche à rien d'autre, même
+ * avec --force absent. */
+const NARRATEUR_SUR_ARG = (() => {
+  const i = process.argv.indexOf('--narrateur-sur');
+  return i >= 0 ? new Set(process.argv[i + 1].split(',').map((s) => s.trim())) : undefined;
+})();
+/** Reprise après coupure (06/12, l'environnement a tué le process entre deux tours) : saute les
+ * chapitres déjà entièrement traités par --narrateur-sur pour ne pas repayer des régénérations
+ * déjà bonnes. Le chapitre de reprise lui-même est refait en entier (perte négligeable de 1-2
+ * images déjà bonnes, mais simple et sûr). */
+const DEPUIS_CHAPITRE_ARG = (() => {
+  const i = process.argv.indexOf('--depuis-chapitre');
+  return i >= 0 ? Number(process.argv[i + 1]) : 1;
+})();
 
 // Style global, répété à chaque appel pour ancrer le rendu sur celui des 31 illustrations de
 // chapitre déjà produites par Hasina (voir public/images/chapitres/*.webp) : dessin numérique
@@ -157,6 +176,38 @@ const PERSONNAGES = {
  * dessinée (cohérent avec le texte — un pont qui parle, une présence dans le noir). */
 const SANS_PERSONNAGE = new Set(['narrateur', 'gardien', 'devoreuse']);
 
+/** Bug constaté le 06/12 (signalement de Hasina, confirmé par audit visuel — voir
+ * scripts/audit-images-lignes.mjs) : une réplique `who: narrateur` ne recevait JAMAIS de fiche-
+ * personnage, même quand le texte nomme et décrit explicitement un personnage précis (ex. « Thessaly
+ * ne dit rien. Mais elle regarde la carte de Nilo un long moment, et son visage devient soucieux »).
+ * Sans ancrage visuel, le modèle improvise et retombe souvent sur une des trois sœurs (vérifié : 5
+ * cas sur 12 répliques narrateur centrées sur Thessaly affichaient une des sœurs à sa place). Cette
+ * table associe à chaque personnage incarné le nom exact tel qu'il apparaît dans le texte des
+ * chapitres (accents inclus), pour détecter qui une réplique narrateur désigne. */
+const NOM_AFFICHE = {
+  axelle: 'Axelle', maelle: 'Maelle', rafaelle: 'Rafaelle', thessaly: 'Thessaly', pataplouf: 'Pataplouf',
+  mouf: 'Mouf', nilo: 'Nilo', epouvantail: 'Épouvantail', veilleur: 'Veilleur', passeur: 'Passeur',
+  pigeon: 'Pigeon', fil: 'Fil', habitant: 'habitant', reine: 'Reine', scribe: 'Scribe', trame: 'Trame',
+  cartea: 'Cartéa', albin: 'Albin', marchand: 'Marchand', peseur: 'Peseur', rouage: 'Rouage',
+  chrono: 'Chrono', capitaine: 'Capitaine', vera: 'Véra', alambic: 'Alambic', architecte: 'Architecte',
+  solen: 'Solen'
+};
+
+/** Repère, dans le texte d'une réplique narrateur, le ou les personnages dont le nom apparaît
+ * comme sujet de la scène (il agit, on le voit), et PAS comme simple possessif d'un objet qu'un
+ * autre personnage porte ou utilise (« la canne de Thessaly », « la voix de Nilo » — Thessaly ou
+ * Nilo n'est alors pas forcément à l'image). Une occurrence précédée de « de » est donc exclue. Si
+ * un seul personnage ressort sans ambiguïté, sa fiche peut être injectée en toute confiance ; en
+ * cas de doublon ou d'absence, mieux vaut l'ancienne consigne neutre (pas de faux ancrage) que de
+ * deviner et risquer d'imposer le mauvais personnage. */
+function personnageCentralDeNarration(text) {
+  const trouves = Object.entries(NOM_AFFICHE).filter(([key, nom]) => {
+    const re = new RegExp(`(?<!\\bde )\\b${nom}\\b`, 'iu');
+    return re.test(text);
+  });
+  return trouves.length === 1 ? trouves[0][0] : null;
+}
+
 function readApiKey() {
   if (!existsSync(API_KEY_PATH)) {
     console.error(`Clé API introuvable : ${API_KEY_PATH} (voir étapes de création avec Claude).`);
@@ -189,6 +240,24 @@ function buildPrompt(l, chapterTitle, hash, finNote, contextOverride) {
   const cadrage = compositionFor(hash);
   const avant = noteDeScene(l);
   if (SANS_PERSONNAGE.has(who) || !fiche) {
+    // Réplique narrateur (ou personnage sans fiche) : si le texte désigne sans ambiguïté un seul
+    // personnage incarné comme sujet de la scène, on ancre quand même sur sa fiche (voir
+    // personnageCentralDeNarration ci-dessus) plutôt que de laisser le modèle deviner qui dessiner.
+    const central = who === 'narrateur' ? personnageCentralDeNarration(text) : null;
+    const ficheCentrale = central ? PERSONNAGES[central] : null;
+    // 06/12 (demande de Hasina, « tous les détails donnés pour éviter toute erreur ») : une scène
+    // narrateur centrée sur un personnage peut quand même montrer un second personnage identifié
+    // (interlocuteur déduit, voir withInterlocutors) — avant ce correctif, sa fiche n'était JAMAIS
+    // injectée dans ce cas (seule la branche dialogue direct ci-dessous le faisait), laissant le
+    // modèle deviner son apparence (risque exact qu'on corrige par ailleurs : mauvaise couleur de
+    // cape/cheveux). On applique donc la même logique duo que pour le dialogue direct.
+    const ficheInterlocuteurNarr = central && interlocutor && interlocutor !== central ? PERSONNAGES[interlocutor] : null;
+    if (ficheCentrale) {
+      const duoNarr = ficheInterlocuteurNarr
+        ? `\nAutre personnage identifié présent dans la scène : ${ficheInterlocuteurNarr}\nSi ce second personnage est bien présent selon le texte, montre-le avec une apparence rigoureusement conforme à SA fiche ci-dessus (ne pas confondre ses couleurs/attributs avec ceux du personnage central).`
+        : '';
+      return `${contexte} ${ficheCentrale}${duoNarr}\nLe narrateur décrit une scène centrée sur ce personnage précis, qui doit être clairement reconnaissable à l'image (apparence rigoureusement conforme à sa fiche ci-dessus, sans rien emprunter à l'apparence d'un autre personnage) : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
+    }
     return `${contexte} Illustre cette scène (sans personnage nommé si narrateur) : ${text}${avant}\n${cadrage}\n${STYLE_GLOBAL}\n${DETAIL_PRECISION}`;
   }
   const ficheInterlocuteur = interlocutor && interlocutor !== who ? PERSONNAGES[interlocutor] : null;
@@ -458,12 +527,25 @@ async function finaliseTaille(buffer) {
   return out;
 }
 
+/** Personnage à utiliser pour le portrait-référence d'une réplique : le locuteur lui-même en
+ * dialogue, ou — depuis le correctif du 06/12 — le personnage que désigne sans ambiguïté une
+ * réplique narrateur (voir personnageCentralDeNarration), plutôt que `l.who` ('narrateur') qui ne
+ * correspond à aucun fichier et ne fournissait donc jamais de portrait pour ces répliques, même
+ * pour celles déjà correctement ancrées textuellement dans le prompt. */
+function personnagePourPortrait(l) {
+  if (l.who !== 'narrateur') return l.who;
+  return personnageCentralDeNarration(l.text);
+}
+
 /** Boucle de génération partagée entre un chapitre et une fin : pour chaque ligne, calcule la clé
  * (via keyFn), reprend le fichier déjà sur le disque si un run précédent l'a produit, sinon appelle
  * l'API avec le prompt construit par promptFn. La clé n'est écrite dans le manifeste qu'une fois le
  * fichier réellement sur le disque (généré à l'instant, ou déjà présent) — jamais en cas d'échec,
- * pour ne jamais pointer vers une image qui n'existe pas. */
-async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
+ * pour ne jamais pointer vers une image qui n'existe pas.
+ * `forceAll` (06/12) : ignore le filet « déjà présent » pour CES lignes précises, utilisé par le
+ * mode --narrateur-sur pour écraser uniquement des images déjà identifiées comme fausses, sans
+ * toucher au reste du chapitre (contrairement à --force qui vaudrait pour tout le chapitre). */
+async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest, forceAll = false) {
   let done = 0, skipped = 0, failed = 0;
   for (let idx = 0; idx < lines.length; idx++) {
     if (idx < FROM_ARG) continue;
@@ -471,7 +553,7 @@ async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
     const key = keyFn(l);
     const hash = hashOf(key, l.text);
     const outPath = join(LINE_IMG_DIR, `${hash}.webp`);
-    if (!DRY_RUN && !FORCE && existsSync(outPath)) {
+    if (!DRY_RUN && !FORCE && !forceAll && existsSync(outPath)) {
       manifest[key] = hash;
       writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
       skipped++;
@@ -484,7 +566,8 @@ async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
       continue;
     }
     try {
-      const refPortrait = existsSync(referencePortraitPath(l.who)) ? readFileSync(referencePortraitPath(l.who)) : null;
+      const portraitPerso = personnagePourPortrait(l);
+      const refPortrait = portraitPerso && existsSync(referencePortraitPath(portraitPerso)) ? readFileSync(referencePortraitPath(portraitPerso)) : null;
       const brut = await callImagesEdit(apiKey, prompt, [refImg, refPortrait]);
       const image = await finaliseTaille(brut);
       writeFileSync(outPath, image);
@@ -502,14 +585,51 @@ async function processLines(lines, keyFn, promptFn, refImg, apiKey, manifest) {
 }
 
 async function main() {
-  if (!CHAPITRE_ARG && !FIN_ARG && !PROLOGUE_ARG && !EPILOGUE_ARG) {
-    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> | --prologue | --epilogue [--force]');
+  if (!CHAPITRE_ARG && !FIN_ARG && !PROLOGUE_ARG && !EPILOGUE_ARG && !NARRATEUR_SUR_ARG) {
+    console.error('Usage : node scripts/generate-images-lignes.mjs --chapitre <numéro> | --fin <F1..F5|all> | --prologue | --epilogue | --narrateur-sur <perso1,perso2,...> [--force] [--dry-run]');
     process.exit(1);
   }
   mkdirSync(LINE_IMG_DIR, { recursive: true });
   mkdirSync(REF_IMG_DIR, { recursive: true });
   const apiKey = DRY_RUN ? null : readApiKey();
   const manifest = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, 'utf8')) : {};
+
+  if (NARRATEUR_SUR_ARG) {
+    // Balaie tous les chapitres + toutes les fins, ne retient que les répliques narrateur centrées
+    // sans ambiguïté sur un des personnages ciblés (même détection que buildPrompt), et régénère
+    // UNIQUEMENT celles-ci, en écrasant l'image existante (voir forceAll de processLines) — sans
+    // jamais retoucher aux autres répliques du même chapitre. But : corriger un lot précis et
+    // chiffré (voir scripts/audit-personnages-lignes.mjs) sans dépasser le budget API disponible.
+    let totalDone = 0, totalSkipped = 0, totalFailed = 0;
+    for (let n = DEPUIS_CHAPITRE_ARG; n <= 30; n++) {
+      const file = join(CHAPTERS_DIR, `ch${String(n).padStart(2, '0')}.yaml`);
+      if (!existsSync(file)) continue;
+      const chapter = parse(readFileSync(file, 'utf8'));
+      const cibles = extractLines(chapter).filter((l) => l.who === 'narrateur' && NARRATEUR_SUR_ARG.has(personnageCentralDeNarration(l.text) ?? ''));
+      if (cibles.length === 0) continue;
+      console.log(`Chapitre ${n} — ${cibles.length} réplique(s) narrateur ciblée(s).`);
+      const chapterImg = chapterImageBuffer(n);
+      const keyFn = (l) => manifestKey(n, l.dayN, l.part, l.index);
+      const promptFn = (l, hash) => buildPrompt(l, chapter.title, hash);
+      const { done, skipped, failed } = await processLines(cibles, keyFn, promptFn, chapterImg, apiKey, manifest, true);
+      totalDone += done; totalSkipped += skipped; totalFailed += failed;
+    }
+    const allFins = parse(readFileSync(join(ROOT, 'content', 'fins.yaml'), 'utf8'));
+    for (const finEntry of allFins) {
+      const cibles = extractLinesForFin(finEntry).filter((l) => l.who === 'narrateur' && NARRATEUR_SUR_ARG.has(personnageCentralDeNarration(l.text) ?? ''));
+      if (cibles.length === 0) continue;
+      console.log(`Fin ${finEntry.id} — ${cibles.length} réplique(s) narrateur ciblée(s).`);
+      const refImg = chapterImageBuffer(30);
+      const keyFn = (l) => manifestKeyFin(finEntry.id, l.part, l.index);
+      const promptFn = (l, hash) => buildPrompt(l, finEntry.title, hash, finNoteFor(finEntry.id));
+      const { done, skipped, failed } = await processLines(cibles, keyFn, promptFn, refImg, apiKey, manifest, true);
+      totalDone += done; totalSkipped += skipped; totalFailed += failed;
+    }
+    writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 0));
+    console.log(`\nTerminé : ${totalDone} régénéré(s), ${totalSkipped} ignoré(s) (dry-run), ${totalFailed} échec(s).`);
+    if (totalFailed > 0) process.exitCode = 1;
+    return;
+  }
 
   if (FIN_ARG) {
     const allFins = parse(readFileSync(join(ROOT, 'content', 'fins.yaml'), 'utf8'));
